@@ -1,0 +1,87 @@
+# CLAUDE.md
+
+Operating manual for working in this repo. Read `PROJECT.md` for the full spec (what to build); this file is **how to build it**. When the two conflict, ask.
+
+## What this is
+NekoClub — a minimal local PoC of an agent-curated cat site. Python agents fetch & score cat content into Supabase; a Next.js app reads it. Plus a Japanese-post recreator and a daily word game. **Localhost only. No auth, no scheduling, no Docker, no deploy.**
+
+## North-star (why this exists)
+Owner's goal: a cat content/info/news hub that **aggregates content and engages users** to generate **passive income** (affiliate marketing, SEO, viral reach). The PoC below is deliberately tiny — it proves the agent-curation + recreation loop. Revenue surfaces (affiliate recs, blog/SEO, breed wiki) live in PROJECT.md's post-PoC roadmap; **don't build them now** (see Scope discipline).
+
+## Repo docs (what's a spec vs. what isn't)
+- `PROJECT.md` — the build spec (what to build). Authoritative for the PoC.
+- `CLAUDE.md` (this file) — how to build it, plus the north-star above.
+- `cats.md` — background cat reference material. **Not a spec; don't build from it.**
+
+## Step zero (before any secrets)
+This repo is git-initialized with a `.gitignore` covering `.env*`, `.venv/`, `node_modules/`, `.next/`. Keep secrets in `agents/.env` and `web/.env.local` only — there is **no** root `.env`.
+
+## Architecture (two halves, one contract)
+- `agents/` (Python) **writes** curated rows to Supabase.
+- `web/` (Next.js) **reads** those rows.
+- They share **only the Supabase schema** — there is no API between them. Don't create one.
+
+## Tech stack (do not substitute without asking)
+- Agents: **Python 3.12 + uv**, **Anthropic SDK**, **Pydantic** (typed LLM outputs), **Langfuse** (tracing), `httpx`, `feedparser`, `supabase`.
+- Models: **`claude-haiku-4-5`** for scoring, **`claude-sonnet-4-6`** for translate/rewrite. Never guess other model names.
+- Web: **Next.js 15** (App Router, TypeScript), **Tailwind**, `@supabase/supabase-js`. No extra UI/component library unless asked.
+- DB: **Supabase** (free cloud project).
+
+## Commands
+```bash
+# agents (run manually, in order — there is no scheduler)
+cd agents && uv sync
+uv run python -m newsroom.scout      # fetch images + 1 YouTube channel -> items
+uv run python -m newsroom.judge      # score items -> item_scores
+uv run python -m newsroom.japan      # 1 JP post -> translate -> rewrite -> articles
+uv run ruff check . && uv run ruff format .
+
+# web
+cd web && pnpm install && pnpm dev   # http://localhost:3000
+```
+Use `uv add <pkg>` (never edit deps by hand or use pip). Use `pnpm` (never npm/yarn).
+
+## Repo structure
+```
+supabase/schema.sql            # the contract (items, item_scores, articles)
+agents/newsroom/{clients,scout,judge,japan}.py
+web/src/app/{page,japan/page,catdle/page}.tsx
+web/src/components/{ContentCard,ArticleCard,CatdleBoard}.tsx
+web/src/lib/{supabase.ts,words.ts}
+```
+
+## Data contract (Supabase)
+- `items`: source, external_id, title, url, thumbnail, media_type (`image`|`video`), embed_html, UNIQUE(source, external_id).
+- `item_scores`: item_id PK, viral_potential, family_friendly, ai_title, ai_blurb, safe.
+- `articles`: slug, title, body_md, source_url.
+Changing this schema is a breaking change to both halves — call it out explicitly.
+
+## Agent rules
+- Each agent is a standalone module, runnable on its own. **Fail soft**: wrap each source in try/except so one bad feed never aborts the run.
+- **Idempotent**: upsert on `(source, external_id)`; re-running scout must not duplicate rows.
+- Define every LLM output as a **Pydantic model** and use the SDK's structured-output / tool-use to fill it — don't parse free-text JSON by hand.
+- **Wrap every Claude call with Langfuse** (`@observe()` or the Langfuse-wrapped client in `clients.py`). No untraced model calls.
+- `scout` content sources for the PoC: **TheCatAPI** (images, keyless) + **one** YouTube channel (RSS → YouTube oEmbed for `embed_html`). Nothing else.
+- `judge` returns: viral_potential 0–100, family_friendly, ai_title (≤8 words), ai_blurb (≤200 chars, **original wording — never copy source text**), safe.
+- `japan` does two Sonnet calls: (1) translate to English as raw material, (2) **rewrite into an original English post** that **cites and links `source_url`**. Never store/publish a verbatim translation.
+
+## Web conventions
+- Server Components by default; fetch from Supabase server-side. Client Components only for interactivity (Catdle board, vote buttons).
+- `ContentCard` renders by `media_type`: `video` → inject `embed_html` (oEmbed iframes are trusted here), `image` → `next/image`.
+- Tailwind utilities only; keep components small and typed. No `localStorage`/`sessionStorage` reliance beyond Catdle's local state.
+- Catdle uses **no DB** — words live in `web/src/lib/words.ts`.
+
+## Guardrails (non-negotiable)
+- **Embeds + licensed APIs only.** Never scrape-and-rehost third-party images/videos/article bodies. Link out for RSS; embed (don't download) for video.
+- **Japanese posts are recreated, not republished.**
+- **Secrets** live in `agents/.env` and `web/.env.local` (both gitignored). No root `.env`. Never hardcode keys, never commit env files.
+- **Fail soft everywhere** — a dead feed or LLM timeout must not crash the site or the whole agent run.
+
+## Scope discipline — do NOT build (parked)
+Auth/accounts · scheduling/cron · Docker · Vercel/any deploy · Pexels or extra feeds (Reddit/News/KYM) · Meme Battle/voting · uploads/Cat of the Week · blog/Writer · Editor agent · the entire Phase 1–4 roadmap in PROJECT.md's appendix. If a change seems to need one of these, stop and ask first.
+
+## Build order
+schema → `clients.py` → `scout` (verify rows) → `judge` (verify scores) → web **Living Feed** → `japan` (verify article) → **/japan** → **Catdle**. Get each step working before the next.
+
+## Definition of done (PoC)
+Run the three agents, then `pnpm dev`, and on localhost see: a feed of scored cat images + at least one embedded YouTube video, a `/japan` page with one original English post linking its source, and a playable Catdle. That's it — stop there.

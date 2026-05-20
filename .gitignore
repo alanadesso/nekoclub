@@ -1,0 +1,22 @@
+# Secrets — never commit (templates ending in .example are kept)
+.env
+.env.*
+agents/.env
+web/.env.local
+!*.example
+
+# Python (agents)
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# Node / Next.js (web)
+node_modules/
+.next/
+out/
+.pnpm-store/
+
+# Misc
+.DS_Store
+*.log

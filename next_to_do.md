@@ -1,0 +1,1 @@
+- researcher/web search agent that search news about cats worldwide
