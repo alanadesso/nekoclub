@@ -2,17 +2,18 @@
 
 A minimal, **localhost-only** proof-of-concept for an agent-curated cat site.
 
-- **Python agents** fetch and score cat content into Supabase, and recreate a Japanese cat post as an original English article.
-- A **Next.js app** reads those rows and renders a curated feed, a Japan Corner, and a daily cat word game.
+- **Python agents** fetch and score cat content into Supabase, summarise worldwide cat news, and recreate a Japanese cat post as an original English article.
+- A **Next.js app** reads those rows and renders a curated feed, a news desk, a Japan Corner, and a daily cat word game.
 
 The two halves share **only the Supabase schema** — there is no API between them.
 
 | Surface | What it shows |
 |---|---|
 | **Living Feed** (`/`) | Cat photos (TheCatAPI) + an embedded YouTube video, scored by AI for virality, safety, and family-friendliness. |
+| **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. |
 | **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). |
 | **Catdle** (`/catdle`) | A daily 5-letter cat-themed Wordle with a shareable emoji grid. No database. |
-| **Langfuse** | Every Claude call (scoring, translate, rewrite) is traced. |
+| **Langfuse** | Every LLM call (scoring, translate, rewrite, news) is traced. |
 
 ---
 
@@ -27,7 +28,7 @@ The two halves share **only the Supabase schema** — there is no API between th
 
 1. Create a free project at [supabase.com](https://supabase.com).
 2. Open the project's **SQL Editor** and run the contents of [`supabase/schema.sql`](supabase/schema.sql).
-   This creates `items`, `item_scores`, and `articles`.
+   This creates `items`, `item_scores`, `articles`, and `news`.
 
 ## 2. Configure secrets
 
@@ -48,39 +49,49 @@ cp .env.example .env   # then fill in the blanks
 
 ## 3. Run the agents (manually, in order — there is no scheduler)
 
+From the repo root, the `Makefile` wraps everything:
+
 ```bash
-cd agents
-uv sync
+make setup     # uv sync + pnpm install
+make agents    # runs scout -> judge -> japan -> news, in order
+make web       # Next.js dev server at http://localhost:3000
+# or individually: make scout | make judge | make japan | make news | make lint
+```
+
+Equivalently, by hand:
+
+```bash
+cd agents && uv sync
 uv run python -m newsroom.scout   # TheCatAPI images + 1 YouTube channel -> items
-uv run python -m newsroom.judge   # score items with Claude Haiku -> item_scores
-uv run python -m newsroom.japan   # recreate 1 Japanese post with Claude Sonnet -> articles
+uv run python -m newsroom.judge   # score items -> item_scores
+uv run python -m newsroom.japan   # recreate 1 Japanese post -> articles
+uv run python -m newsroom.news    # summarise worldwide cat news -> news
 ```
 
 Each agent is idempotent (safe to re-run) and fails soft (one bad feed won't abort the run).
-Lint with `uv run ruff check . && uv run ruff format .`.
+Lint with `make lint`.
 
 ## 4. Run the web app
 
 ```bash
-cd web
-pnpm install
-pnpm dev          # http://localhost:3000
+make web          # (or: cd web && pnpm install && pnpm dev)
 ```
 
-You should see a scored cat feed with at least one embedded YouTube video at `/`,
-one original English post linking its Japanese source at `/japan`, and a playable
-game at `/catdle`. Claude calls appear as traces in your Langfuse dashboard.
+You should see a scored cat feed with embedded YouTube videos at `/`, wholesome cat
+news at `/news`, one original English post linking its Japanese source at `/japan`,
+and a playable game at `/catdle`. LLM calls appear as traces in your Langfuse dashboard.
 
 ---
 
 ## Repo structure
 
 ```
-supabase/schema.sql                       # the contract (items, item_scores, articles)
-agents/newsroom/{clients,scout,judge,japan}.py
-web/src/app/{page,japan/page,catdle/page}.tsx
-web/src/components/{ContentCard,ArticleCard,CatdleBoard}.tsx
-web/src/lib/{supabase.ts,words.ts}
+Makefile                                  # make agents / scout / judge / japan / news / web
+supabase/schema.sql                       # the contract (items, item_scores, articles, news)
+agents/newsroom/{clients,scout,judge,japan,news}.py
+web/src/app/{page,news/page,japan/page,catdle/page}.tsx
+web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard}.tsx
+web/src/lib/{supabase.ts,words.ts,markdown.ts}
 ```
 
 ## Content & licensing rules
@@ -91,8 +102,9 @@ web/src/lib/{supabase.ts,words.ts}
 
 ## Configuration knobs
 
-- Default YouTube channel: `"I am Maru."` — override with `YOUTUBE_CHANNEL_ID` in `agents/.env`.
-- Default Japanese feed: the `猫だらけ` blog — override with `JAPAN_RSS_URL` in `agents/.env`.
+- Default YouTube channel: `"I am Maru."` — override with `YOUTUBE_CHANNEL_ID` in `.env`.
+- Default Japanese feed: the `猫だらけ` blog — override with `JAPAN_RSS_URL` in `.env`.
+- Default news source: Google News search for "cats" — override with `NEWS_RSS_URL` in `.env`.
 - LLM via **Adesso AI Hub** (LangChain `ChatOpenAI`). Model set by `AIHUB_MODEL`; optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` to use different models for scoring vs. writing.
 
 This is a PoC. Auth, scheduling, Docker, and deploy are intentionally out of scope.

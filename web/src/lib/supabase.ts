@@ -45,3 +45,14 @@ export type Article = {
   source_url: string;
   created_at: string;
 };
+
+export type News = {
+  id: number;
+  external_id: string;
+  headline: string;
+  summary_md: string;
+  source_name: string | null;
+  source_url: string;
+  published_at: string | null;
+  created_at: string;
+};

@@ -1,1 +1,4 @@
-- researcher/web search agent that search news about cats worldwide
+- researcher/web search agent that search news about cats worldwide and find top 5 interesting
+- summarizer agent  for blogs
+- put placeholder for tool embedding and social media links or other key parts
+- make agent, make api, make web single commands

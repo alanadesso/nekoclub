@@ -33,3 +33,14 @@ create table if not exists articles (   -- recreated Japanese post
   source_url text not null,             -- cited + linked
   created_at timestamptz default now()
 );
+
+create table if not exists news (       -- worldwide cat news, AI-summarised (wholesome only)
+  id           bigint generated always as identity primary key,
+  external_id  text not null unique,    -- Google News guid
+  headline     text not null,           -- ORIGINAL AI headline, never copied
+  summary_md   text not null,           -- ORIGINAL short summary, never copied
+  source_name  text,                    -- publisher
+  source_url   text not null,           -- link out (never rehost the article body)
+  published_at timestamptz,
+  created_at   timestamptz default now()
+);

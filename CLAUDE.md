@@ -29,31 +29,37 @@ This repo is git-initialized with a single root `.gitignore` covering `.env*`, `
 
 ## Commands
 ```bash
-# agents (run manually, in order — there is no scheduler)
+# from the repo root, the Makefile wraps everything:
+make setup     # uv sync + pnpm install
+make agents    # scout -> judge -> japan -> news, in order (no scheduler; just sequential)
+make web       # Next.js dev server at http://localhost:3000
+make lint      # ruff check + format
+# individual agents: make scout | make judge | make japan | make news
+
+# or by hand:
 cd agents && uv sync
 uv run python -m newsroom.scout      # fetch images + 1 YouTube channel -> items
 uv run python -m newsroom.judge      # score items -> item_scores
 uv run python -m newsroom.japan      # 1 JP post -> translate -> rewrite -> articles
-uv run ruff check . && uv run ruff format .
-
-# web
-cd web && pnpm install && pnpm dev   # http://localhost:3000
+uv run python -m newsroom.news       # worldwide cat news -> wholesome summaries -> news
 ```
 Use `uv add <pkg>` (never edit deps by hand or use pip). Use `pnpm` (never npm/yarn).
 
 ## Repo structure
 ```
-supabase/schema.sql            # the contract (items, item_scores, articles)
-agents/newsroom/{clients,scout,judge,japan}.py
-web/src/app/{page,japan/page,catdle/page}.tsx
-web/src/components/{ContentCard,ArticleCard,CatdleBoard}.tsx
-web/src/lib/{supabase.ts,words.ts}
+Makefile                       # make agents / scout / judge / japan / news / web / lint
+supabase/schema.sql            # the contract (items, item_scores, articles, news)
+agents/newsroom/{clients,scout,judge,japan,news}.py
+web/src/app/{page,news/page,japan/page,catdle/page}.tsx
+web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard}.tsx
+web/src/lib/{supabase.ts,words.ts,markdown.ts}
 ```
 
 ## Data contract (Supabase)
 - `items`: source, external_id, title, url, thumbnail, media_type (`image`|`video`), embed_html, UNIQUE(source, external_id).
 - `item_scores`: item_id PK, viral_potential, family_friendly, ai_title, ai_blurb, safe.
 - `articles`: slug, title, body_md, source_url.
+- `news`: external_id (UNIQUE), headline, summary_md, source_name, source_url, published_at — worldwide cat news, original AI summaries, wholesome only.
 Changing this schema is a breaking change to both halves — call it out explicitly.
 
 ## Agent rules
@@ -64,6 +70,7 @@ Changing this schema is a breaking change to both halves — call it out explici
 - `scout` content sources for the PoC: **TheCatAPI** (images, keyless) + **one** YouTube channel (RSS → YouTube oEmbed for `embed_html`). Nothing else.
 - `judge` returns: viral_potential 0–100, family_friendly, ai_title (≤8 words), ai_blurb (≤200 chars, **original wording — never copy source text**), safe.
 - `japan` does two LLM calls: (1) translate to English as raw material, (2) **rewrite into an original English post** that **cites and links `source_url`**. Never store/publish a verbatim translation.
+- `news` searches **Google News RSS** for cat stories worldwide; one LLM call per story writes an **original** headline + summary and judges tone. **Store only wholesome items** (skip cruelty/death/distressing). Link out to the source — never rehost the article body.
 
 ## Web conventions
 - Server Components by default; fetch from Supabase server-side. Client Components only for interactivity (Catdle board, vote buttons).
@@ -78,7 +85,9 @@ Changing this schema is a breaking change to both halves — call it out explici
 - **Fail soft everywhere** — a dead feed or LLM timeout must not crash the site or the whole agent run.
 
 ## Scope discipline — do NOT build (parked)
-Auth/accounts · scheduling/cron · Docker · Vercel/any deploy · Pexels or extra feeds (Reddit/News/KYM) · Meme Battle/voting · uploads/Cat of the Week · blog/Writer · Editor agent · the entire Phase 1–4 roadmap in PROJECT.md's appendix. If a change seems to need one of these, stop and ask first.
+Auth/accounts · scheduling/cron · Docker · Vercel/any deploy · Pexels or extra feeds (Reddit/KYM) · Meme Battle/voting · uploads/Cat of the Week · blog/Writer · Editor agent · the entire Phase 1–4 roadmap in PROJECT.md's appendix. If a change seems to need one of these, stop and ask first.
+
+**Built beyond the original PoC:** `news` agent + `/news` News Desk (worldwide cat-news researcher via Google News). Added post-PoC at the owner's direction.
 
 ## Build order
 schema → `clients.py` → `scout` (verify rows) → `judge` (verify scores) → web **Living Feed** → `japan` (verify article) → **/japan** → **Catdle**. Get each step working before the next.
