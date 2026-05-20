@@ -18,6 +18,9 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 
+# Agent tooling installed locally (e.g. `npx skills add ...`) — not part of the app
+.agents/
+
 # Misc
 .DS_Store
 *.log
