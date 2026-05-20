@@ -82,6 +82,7 @@ def main() -> None:
         user_content=f"Source URL: {source_url}\n\nEnglish translation (raw material):\n{english_raw}",
         schema=ArticleDraft,
         name="japan-rewrite",
+        temperature=0.7,
         max_tokens=1500,
     )
 

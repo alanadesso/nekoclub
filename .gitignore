@@ -1,8 +1,6 @@
 # Secrets — never commit (templates ending in .example are kept)
 .env
 .env.*
-agents/.env
-web/.env.local
 !*.example
 
 # Python (agents)
@@ -16,7 +14,11 @@ node_modules/
 .next/
 out/
 .pnpm-store/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
 
 # Misc
 .DS_Store
 *.log
+*.pem

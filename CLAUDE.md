@@ -14,7 +14,7 @@ Owner's goal: a cat content/info/news hub that **aggregates content and engages 
 - `cats.md` — background cat reference material. **Not a spec; don't build from it.**
 
 ## Step zero (before any secrets)
-This repo is git-initialized with a `.gitignore` covering `.env*`, `.venv/`, `node_modules/`, `.next/`. Keep secrets in `agents/.env` and `web/.env.local` only — there is **no** root `.env`.
+This repo is git-initialized with a single root `.gitignore` covering `.env*`, `.venv/`, `node_modules/`, `.next/`. **All secrets live in one root `.env`** (gitignored): the agents load it (`agents/newsroom/clients.py`) and the web app loads it too (`web/next.config.ts` via `process.loadEnvFile`). Copy `.env.example` → `.env`. There are no per-app env files.
 
 ## Architecture (two halves, one contract)
 - `agents/` (Python) **writes** curated rows to Supabase.
@@ -22,8 +22,8 @@ This repo is git-initialized with a `.gitignore` covering `.env*`, `.venv/`, `no
 - They share **only the Supabase schema** — there is no API between them. Don't create one.
 
 ## Tech stack (do not substitute without asking)
-- Agents: **Python 3.12 + uv**, **Anthropic SDK**, **Pydantic** (typed LLM outputs), **Langfuse** (tracing), `httpx`, `feedparser`, `supabase`.
-- Models: **`claude-haiku-4-5`** for scoring, **`claude-sonnet-4-6`** for translate/rewrite. Never guess other model names.
+- Agents: **Python 3.12 + uv**, **LangChain** (`langchain-openai` `ChatOpenAI`) pointed at the **Adesso AI Hub** (OpenAI-compatible endpoint), **Pydantic** (typed LLM outputs via `with_structured_output`), **Langfuse** (tracing via its LangChain callback), `httpx`, `feedparser`, `supabase`. **No vendor LLM SDK** — all LLM calls go through AI Hub/LangChain.
+- LLM model: configured via env (`AIHUB_MODEL`, default `gpt-oss-120b-sovereign`), with optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` overrides. Don't hardcode model names in code.
 - Web: **Next.js 15** (App Router, TypeScript), **Tailwind**, `@supabase/supabase-js`. No extra UI/component library unless asked.
 - DB: **Supabase** (free cloud project).
 
@@ -59,11 +59,11 @@ Changing this schema is a breaking change to both halves — call it out explici
 ## Agent rules
 - Each agent is a standalone module, runnable on its own. **Fail soft**: wrap each source in try/except so one bad feed never aborts the run.
 - **Idempotent**: upsert on `(source, external_id)`; re-running scout must not duplicate rows.
-- Define every LLM output as a **Pydantic model** and use the SDK's structured-output / tool-use to fill it — don't parse free-text JSON by hand.
-- **Wrap every Claude call with Langfuse** (`@observe()` or the Langfuse-wrapped client in `clients.py`). No untraced model calls.
+- Define every LLM output as a **Pydantic model** and fill it via LangChain's `with_structured_output(Model)` (in `clients.structured_call`) — don't parse free-text JSON by hand.
+- **All LLM calls go through the traced helpers** in `clients.py` (`structured_call` / `text_call`), which attach the Langfuse LangChain callback. No untraced model calls, no direct SDK calls.
 - `scout` content sources for the PoC: **TheCatAPI** (images, keyless) + **one** YouTube channel (RSS → YouTube oEmbed for `embed_html`). Nothing else.
 - `judge` returns: viral_potential 0–100, family_friendly, ai_title (≤8 words), ai_blurb (≤200 chars, **original wording — never copy source text**), safe.
-- `japan` does two Sonnet calls: (1) translate to English as raw material, (2) **rewrite into an original English post** that **cites and links `source_url`**. Never store/publish a verbatim translation.
+- `japan` does two LLM calls: (1) translate to English as raw material, (2) **rewrite into an original English post** that **cites and links `source_url`**. Never store/publish a verbatim translation.
 
 ## Web conventions
 - Server Components by default; fetch from Supabase server-side. Client Components only for interactivity (Catdle board, vote buttons).

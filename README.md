@@ -20,7 +20,7 @@ The two halves share **only the Supabase schema** — there is no API between th
 
 - **uv** (Python 3.12 toolchain) — `curl -LsSf https://astral.sh/uv/install.sh | sh`
 - **Node 20+** with **pnpm** — `corepack enable && corepack prepare pnpm@latest --activate`
-- Free accounts: **Supabase**, **Anthropic** (API key with a little credit), **Langfuse**.
+- Free accounts: **Supabase** and **Langfuse**, plus **Adesso AI Hub** access (base URL + API key) for the LLM calls.
   TheCatAPI and YouTube need no key.
 
 ## 1. Database
@@ -31,18 +31,20 @@ The two halves share **only the Supabase schema** — there is no API between th
 
 ## 2. Configure secrets
 
-Copy the example files and fill them in (all three are gitignored):
+There is **one** secrets file at the repo root, `.env` (gitignored), shared by both
+halves — the agents load it directly, and the web app loads it in `next.config.ts`.
 
 ```bash
-cp .env.example .env                       # optional: your master notes copy
-cp agents/.env.example agents/.env         # read by the Python agents
-cp web/.env.local.example web/.env.local   # read by the Next.js app
+cp .env.example .env   # then fill in the blanks
 ```
 
-| File | Keys | Where to find them |
-|---|---|---|
-| `agents/.env` | `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `ANTHROPIC_API_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` | Supabase → Settings → API (use the **service_role** key); console.anthropic.com; cloud.langfuse.com |
-| `web/.env.local` | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Settings → API (use the **anon** key) |
+| Variable | Where to find it |
+|---|---|
+| `SUPABASE_URL` | Supabase → Settings → API → Project URL |
+| `SUPABASE_SERVICE_KEY` | same page → **service_role** key (agents write) |
+| `SUPABASE_ANON_KEY` | same page → **anon** key (web reads) |
+| `AIHUB_BASE_URL`, `AIHUB_API_KEY`, `AIHUB_MODEL` | your Adesso AI Hub access (OpenAI-compatible endpoint) |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` | cloud.langfuse.com → project settings |
 
 ## 3. Run the agents (manually, in order — there is no scheduler)
 
@@ -91,6 +93,6 @@ web/src/lib/{supabase.ts,words.ts}
 
 - Default YouTube channel: `"I am Maru."` — override with `YOUTUBE_CHANNEL_ID` in `agents/.env`.
 - Default Japanese feed: the `猫だらけ` blog — override with `JAPAN_RSS_URL` in `agents/.env`.
-- Models (per spec, do not substitute): `claude-haiku-4-5` for scoring, `claude-sonnet-4-6` for translate/rewrite.
+- LLM via **Adesso AI Hub** (LangChain `ChatOpenAI`). Model set by `AIHUB_MODEL`; optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` to use different models for scoring vs. writing.
 
 This is a PoC. Auth, scheduling, Docker, and deploy are intentionally out of scope.

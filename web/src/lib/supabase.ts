@@ -1,17 +1,15 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-// Web only READS. Public anon key + URL come from web/.env.local.
-// Created lazily so a build without env vars doesn't crash at import time.
+// Web only READS, server-side. URL + anon key come from the shared root .env
+// (loaded by next.config.ts). Created lazily so a build without env vars is fine.
 let client: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient {
   if (client) return client;
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = process.env.SUPABASE_URL;
+  const anonKey = process.env.SUPABASE_ANON_KEY;
   if (!url || !anonKey) {
-    throw new Error(
-      "Missing Supabase env. Copy web/.env.local.example to web/.env.local and fill it in.",
-    );
+    throw new Error("Missing Supabase env. Copy .env.example to .env (repo root) and fill it in.");
   }
   client = createClient(url, anonKey);
   return client;

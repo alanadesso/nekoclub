@@ -1,8 +1,10 @@
-"""Shared clients + traced Claude helpers.
+"""Shared clients + traced LLM helpers.
 
-Every Claude call goes through `structured_call` or `text_call` here, so all of
-them are wrapped in a Langfuse generation. No agent should call the Anthropic
-SDK directly.
+LLM calls go through the Adesso AI Hub (an OpenAI-compatible endpoint) using
+LangChain's ChatOpenAI, wrapped with a Langfuse callback so every call is traced.
+No agent calls an LLM SDK directly.
+
+Secrets are read from the single root `.env` (see README).
 """
 
 from __future__ import annotations
@@ -13,18 +15,22 @@ from typing import TypeVar
 
 from dotenv import load_dotenv
 
-# Load env BEFORE importing Langfuse so get_client() sees the credentials.
-_ENV_PATH = Path(__file__).resolve().parents[1] / ".env"
+# Load the single root .env BEFORE importing Langfuse so it sees the credentials.
+_ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 load_dotenv(_ENV_PATH)
 
-import anthropic  # noqa: E402
+from langchain_openai import ChatOpenAI  # noqa: E402
 from langfuse import get_client  # noqa: E402
+from langfuse.langchain import CallbackHandler  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 from supabase import Client, create_client  # noqa: E402
 
-# Models per CLAUDE.md — do not substitute.
-MODEL_SCORING = "claude-haiku-4-5"  # judge
-MODEL_WRITER = "claude-sonnet-4-6"  # japan translate + rewrite
+# Models are whatever your AI Hub exposes. One default for all calls, with
+# optional per-task overrides via env. Set these to a Claude model if AI Hub
+# offers one (e.g. for scoring vs. writing).
+_DEFAULT_MODEL = os.environ.get("AIHUB_MODEL", "gpt-oss-120b-sovereign")
+MODEL_SCORING = os.environ.get("AIHUB_MODEL_SCORING", _DEFAULT_MODEL)
+MODEL_WRITER = os.environ.get("AIHUB_MODEL_WRITER", _DEFAULT_MODEL)
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -33,18 +39,27 @@ def _require(name: str) -> str:
     val = os.environ.get(name)
     if not val:
         raise RuntimeError(
-            f"Missing env var {name}. Copy agents/.env.example to agents/.env and fill it in."
+            f"Missing env var {name}. Copy .env.example to .env and fill it in."
         )
     return val
 
 
-def _make_supabase() -> Client:
-    return create_client(_require("SUPABASE_URL"), _require("SUPABASE_SERVICE_KEY"))
-
-
-supabase: Client = _make_supabase()
-anthropic_client = anthropic.Anthropic(api_key=_require("ANTHROPIC_API_KEY"))
+supabase: Client = create_client(
+    _require("SUPABASE_URL"), _require("SUPABASE_SERVICE_KEY")
+)
 langfuse = get_client()
+_callback = CallbackHandler()
+
+
+def _chat(model: str, temperature: float, max_tokens: int) -> ChatOpenAI:
+    return ChatOpenAI(
+        base_url=_require("AIHUB_BASE_URL"),
+        api_key=_require("AIHUB_API_KEY"),
+        model=model,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        timeout=60,
+    )
 
 
 def structured_call(
@@ -54,35 +69,16 @@ def structured_call(
     user_content: str,
     schema: type[T],
     name: str,
+    temperature: float = 0.0,
     max_tokens: int = 1024,
 ) -> T:
-    """One Claude call forced through a tool so the reply fills `schema`. Traced."""
-    tool = {
-        "name": schema.__name__,
-        "description": f"Record the result as a {schema.__name__}.",
-        "input_schema": schema.model_json_schema(),
-    }
-    with langfuse.start_as_current_generation(
-        name=name, model=model, input={"system": system, "user": user_content}
-    ) as gen:
-        resp = anthropic_client.messages.create(
-            model=model,
-            max_tokens=max_tokens,
-            system=system,
-            messages=[{"role": "user", "content": user_content}],
-            tools=[tool],
-            tool_choice={"type": "tool", "name": schema.__name__},
-        )
-        block = next(b for b in resp.content if b.type == "tool_use")
-        result = schema.model_validate(block.input)
-        gen.update(
-            output=result.model_dump(),
-            usage_details={
-                "input": resp.usage.input_tokens,
-                "output": resp.usage.output_tokens,
-            },
-        )
-        return result
+    """One LLM call whose reply is parsed into `schema` (Pydantic). Traced."""
+    llm = _chat(model, temperature, max_tokens).with_structured_output(schema)
+    result = llm.invoke(
+        [("system", system), ("human", user_content)],
+        config={"callbacks": [_callback], "run_name": name},
+    )
+    return result  # type: ignore[return-value]
 
 
 def text_call(
@@ -91,27 +87,15 @@ def text_call(
     system: str,
     user_content: str,
     name: str,
+    temperature: float = 0.3,
     max_tokens: int = 2048,
 ) -> str:
-    """One plain-text Claude call. Traced. Used for the Japanese translation pass."""
-    with langfuse.start_as_current_generation(
-        name=name, model=model, input={"system": system, "user": user_content}
-    ) as gen:
-        resp = anthropic_client.messages.create(
-            model=model,
-            max_tokens=max_tokens,
-            system=system,
-            messages=[{"role": "user", "content": user_content}],
-        )
-        text = "".join(b.text for b in resp.content if b.type == "text")
-        gen.update(
-            output=text,
-            usage_details={
-                "input": resp.usage.input_tokens,
-                "output": resp.usage.output_tokens,
-            },
-        )
-        return text
+    """One plain-text LLM call. Traced. Used for the Japanese translation pass."""
+    result = _chat(model, temperature, max_tokens).invoke(
+        [("system", system), ("human", user_content)],
+        config={"callbacks": [_callback], "run_name": name},
+    )
+    return str(result.content)
 
 
 def flush() -> None:
