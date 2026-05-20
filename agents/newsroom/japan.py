@@ -16,6 +16,7 @@ import os
 import re
 
 import feedparser
+import httpx
 from pydantic import BaseModel, Field
 
 from .clients import MODEL_WRITER, flush, structured_call, supabase, text_call
@@ -49,7 +50,9 @@ def _strip_html(text: str) -> str:
 
 def _latest_post() -> tuple[str, str, str]:
     """Return (title, body_text, source_url) of the most recent entry."""
-    feed = feedparser.parse(JAPAN_RSS_URL)
+    # Fetch via httpx (proper TLS certs); feedparser's own urllib fetch fails SSL here.
+    rss = httpx.get(JAPAN_RSS_URL, timeout=20, follow_redirects=True).raise_for_status()
+    feed = feedparser.parse(rss.content)
     if not feed.entries:
         raise RuntimeError(f"No entries in feed: {JAPAN_RSS_URL}")
     entry = feed.entries[0]

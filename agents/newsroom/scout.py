@@ -54,7 +54,9 @@ def scout_images() -> int:
 
 def scout_videos() -> int:
     """One YouTube channel: RSS -> oEmbed iframe."""
-    feed = feedparser.parse(YT_RSS.format(cid=YT_CHANNEL_ID))
+    # Fetch via httpx (proper TLS certs); feedparser's own urllib fetch fails SSL here.
+    rss = httpx.get(YT_RSS.format(cid=YT_CHANNEL_ID), timeout=20).raise_for_status()
+    feed = feedparser.parse(rss.content)
     rows: list[dict] = []
     for entry in feed.entries[:VIDEO_LIMIT]:
         try:
