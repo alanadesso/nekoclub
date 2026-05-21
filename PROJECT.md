@@ -159,7 +159,7 @@ Living Feed · AI Curator (Scout + Judge) · Japan Corner · Catdle · Langfuse.
 - **Cat tools & content** (no-DB, client): `/quiz` (trivia + personality), `/breeds` (breed picker + mini-wiki), `/legends` (myth, internet-famous, cartoon cats), `/sounds` (Web Audio purr generator), `/cat-years` (age calculator), `/can-cats-eat` (food safety checker), `/body-language` (behaviour decoder). High-intent SEO/GEO topics; decorative photos via fail-soft TheCatAPI.
 - **Design**: warm light/dark theme toggle; gradient hero; SEO (per-page metadata, JSON-LD, sitemap/robots).
 - **Post images**: `/japan` and `/news` cards now show a decorative cat photo on top (fail-soft `getCatImages`, no schema change).
-- **Feed split + TikTok**: the Living Feed is split into `/` (photos) and `/videos` (YouTube + **TikTok** embeds) by `media_type`; `scout` gained a keyless TikTok-oEmbed source (`TIKTOK_VIDEO_URLS`).
+- **Feed split + social embeds**: the Living Feed is split into `/` (photos) and `/videos` (YouTube + **TikTok** + **Instagram** embeds) by `media_type`; `scout` gained keyless TikTok-oEmbed (`TIKTOK_VIDEO_URLS`) and Instagram blockquote (`INSTAGRAM_POST_URLS`, no Meta token) sources.
 - **Quiz & legends polish**: `/quiz` randomises question order each play; `/legends` shows freely-licensed (PD/CC) Wikimedia photos on historical entries, emoji elsewhere.
 - **Platform**: upgraded to **Next.js 16**; **Supabase RLS** (`supabase/rls.sql`) ready to apply; **Vercel** deploy (private first); a **scaffolded-but-inactive** GitHub Actions daily refresh. See `steps.md`.
 - **TODO (later)**: use the **responsive-craft** skill to make the website fully mobile- and tablet-friendly (responsive layouts, breakpoints, touch targets) across all tabs.
