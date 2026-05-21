@@ -41,6 +41,25 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  /* Subtle original (CC0) cat cursor. Static — no trail/animation. SVG cursors
+     work in Chrome/Firefox/Edge; Safari ignores them and falls back to `auto`. */
+  cursor: url("/cat-cursor.svg") 5 4, auto;
+}
+
+/* Preserve normal affordances over the cat cursor: hand on interactive
+   elements, text caret in text fields (a directly-set cursor always beats the
+   value inherited from body). */
+a,
+button,
+[role="button"],
+summary,
+select,
+label[for] {
+  cursor: pointer;
+}
+input:where([type="text"], [type="search"], [type="email"], [type="url"], [type="number"], [type="password"]),
+textarea {
+  cursor: text;
 }
 
 /* Gentle entrance for cards/sections. */
