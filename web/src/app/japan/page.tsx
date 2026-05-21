@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import ArticleCard from "@/components/ArticleCard";
 import { getSupabase, type Article } from "@/lib/supabase";
+
+export const metadata: Metadata = {
+  title: "Japan Corner",
+  description: "Japanese cat stories, recreated as original English write-ups that credit and link the source.",
+};
 
 export const dynamic = "force-dynamic";
 

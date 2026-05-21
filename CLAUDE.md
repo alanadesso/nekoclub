@@ -50,9 +50,11 @@ Use `uv add <pkg>` (never edit deps by hand or use pip). Use `pnpm` (never npm/y
 Makefile                       # make agents / scout / judge / japan / news / web / lint
 supabase/schema.sql            # the contract (items, item_scores, articles, news)
 agents/newsroom/{clients,scout,judge,japan,news}.py
-web/src/app/{page,news/page,japan/page,catdle/page}.tsx
-web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard}.tsx
-web/src/lib/{supabase.ts,words.ts,markdown.ts}
+web/src/app/{page,news,japan,catdle,quiz,legends,sounds,breeds}/page.tsx
+web/src/app/{sitemap,robots}.ts                          # SEO
+web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard,QuizBoard,
+                    LegendCard,PurrPlayer,BreedPicker,AffiliateCard,Hero,Footer,ThemeToggle}.tsx
+web/src/lib/{supabase,words,markdown,quiz,legends,breeds}.ts
 ```
 
 ## Data contract (Supabase)
@@ -77,6 +79,10 @@ Changing this schema is a breaking change to both halves — call it out explici
 - `ContentCard` renders by `media_type`: `video` → inject `embed_html` (oEmbed iframes are trusted here), `image` → `next/image`.
 - Tailwind utilities only; keep components small and typed. No `localStorage`/`sessionStorage` reliance beyond Catdle's local state.
 - Catdle uses **no DB** — words live in `web/src/lib/words.ts`.
+- The `/quiz`, `/legends`, `/sounds`, `/breeds` tabs are **client/static, no DB** — content curated (original wording) in `lib/{quiz,legends,breeds}.ts`; cat sounds are synthesised via Web Audio (no audio files).
+- **Theme**: warm light + warm dark via a `.dark` class (class-based variant in `globals.css`); `ThemeToggle` + no-flash inline script in `layout.tsx`. **No kitschy easter eggs** (no Nyan-cat cursor etc.) — keep it clean/modern.
+- **Affiliate** links are clearly-labelled placeholders (`AffiliateCard`, dummy `href`, `rel="sponsored nofollow"`); the `Footer` social/newsletter/sign-in items are placeholders too.
+- **SEO/GEO**: per-page `metadata`, root JSON-LD (`WebSite`), `app/sitemap.ts` + `app/robots.ts`. Render JSON-LD as a `<script type="application/ld+json">{string}</script>` text child (no raw-HTML injection).
 
 ## Guardrails (non-negotiable)
 - **Embeds + licensed APIs only.** Never scrape-and-rehost third-party images/videos/article bodies. Link out for RSS; embed (don't download) for video.
@@ -87,7 +93,7 @@ Changing this schema is a breaking change to both halves — call it out explici
 ## Scope discipline — do NOT build (parked)
 Auth/accounts · scheduling/cron · Docker · Vercel/any deploy · Pexels or extra feeds (Reddit/KYM) · Meme Battle/voting · uploads/Cat of the Week · blog/Writer · Editor agent · the entire Phase 1–4 roadmap in PROJECT.md's appendix. If a change seems to need one of these, stop and ask first.
 
-**Built beyond the original PoC:** `news` agent + `/news` News Desk (worldwide cat-news researcher via Google News). Added post-PoC at the owner's direction.
+**Built beyond the original PoC:** `news` agent + `/news` News Desk (worldwide cat-news researcher via Google News); content/tool tabs `/quiz`, `/legends`, `/sounds`, `/breeds` (client, no-DB); a warm light/dark theme toggle; SEO (sitemap/robots/JSON-LD); and affiliate + social/newsletter **placeholders**. Added post-PoC at the owner's direction.
 
 ## Build order
 schema → `clients.py` → `scout` (verify rows) → `judge` (verify scores) → web **Living Feed** → `japan` (verify article) → **/japan** → **Catdle**. Get each step working before the next.

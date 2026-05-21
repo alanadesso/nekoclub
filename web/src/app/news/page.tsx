@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import NewsCard from "@/components/NewsCard";
 import { getSupabase, type News } from "@/lib/supabase";
+
+export const metadata: Metadata = {
+  title: "Cat News",
+  description: "Wholesome cat news from around the world, summarised by AI — always linking the source.",
+};
 
 export const dynamic = "force-dynamic";
 

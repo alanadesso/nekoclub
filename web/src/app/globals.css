@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
+/* Class-based dark variant, off by default → consistent warm light theme
+   (the old auto dark-mode read as "too black"). */
+@variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff7f1; /* warm cream */
+  --surface: #ffffff; /* cards */
+  --foreground: #2a2025; /* warm near-black */
+  --muted: #8a7d77;
+  --accent: #ec4899; /* pink-500 */
+  --accent-2: #f59e0b; /* amber-500 */
+  --border: #efe1d6;
+}
+
+/* Warm dark theme (charcoal, not pure black). Toggled via .dark on <html>. */
+.dark {
+  --background: #1b1417;
+  --surface: #241d21;
+  --foreground: #f3e9e3;
+  --muted: #b3a39c;
+  --accent: #f472b6; /* pink-400 */
+  --accent-2: #fbbf24; /* amber-400 */
+  --border: #3a3034;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Gentle entrance for cards/sections. */
+@keyframes neko-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.neko-fade-in {
+  animation: neko-fade-in 0.4s ease both;
 }

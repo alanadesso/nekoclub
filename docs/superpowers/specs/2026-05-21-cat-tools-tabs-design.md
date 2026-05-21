@@ -109,5 +109,4 @@ its client component(s). JSON-LD is rendered with the existing pattern: a
 
 ## Execution
 
-Spec → `writing-plans` → implement with **feature-dev** → **3 ralph-loop iterations**
-to refine → commit to **main** along the way.
+Spec → `writing-plans` → implement with **feature-dev** (single-pass) → commit to **main**.

@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import CatdleBoard from "@/components/CatdleBoard";
 import { dayNumber, wordOfTheDay } from "@/lib/words";
+
+export const metadata: Metadata = {
+  title: "Catdle — daily cat word game",
+  description: "A daily 5-letter cat-themed word game with a shareable emoji grid. New word every day.",
+};
 
 export default function CatdlePage() {
   const solution = wordOfTheDay();

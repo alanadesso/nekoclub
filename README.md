@@ -12,8 +12,15 @@ The two halves share **only the Supabase schema** — there is no API between th
 | **Living Feed** (`/`) | Cat photos (TheCatAPI) + an embedded YouTube video, scored by AI for virality, safety, and family-friendliness. |
 | **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. |
 | **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). |
+| **Breed Picker** (`/breeds`) | Answer 3 questions → matched cat breeds (mini-wiki) + placeholder affiliate gear. No database. |
+| **Legends & Culture** (`/legends`) | Cat myth, internet-famous cats, record-holders, the *Cats* musical, and cartoon icons. No database. |
+| **Cat Sounds** (`/sounds`) | A purr/meow/chirp/trill generator synthesised live with the Web Audio API. No database. |
+| **Cat Quiz** (`/quiz`) | Trivia + a "which cat are you?" personality quiz, both shareable. No database. |
 | **Catdle** (`/catdle`) | A daily 5-letter cat-themed Wordle with a shareable emoji grid. No database. |
 | **Langfuse** | Every LLM call (scoring, translate, rewrite, news) is traced. |
+
+The site has a **warm light/dark theme toggle** (header, top-right). Affiliate links and the
+social/newsletter/sign-in items are **placeholders** for now.
 
 ---
 
@@ -89,9 +96,12 @@ and a playable game at `/catdle`. LLM calls appear as traces in your Langfuse da
 Makefile                                  # make agents / scout / judge / japan / news / web
 supabase/schema.sql                       # the contract (items, item_scores, articles, news)
 agents/newsroom/{clients,scout,judge,japan,news}.py
-web/src/app/{page,news/page,japan/page,catdle/page}.tsx
-web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard}.tsx
-web/src/lib/{supabase.ts,words.ts,markdown.ts}
+web/src/app/{page,news,japan,catdle,quiz,legends,sounds,breeds}/page.tsx
+web/src/app/{sitemap,robots}.ts           # SEO
+web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard,
+                    QuizBoard,LegendCard,PurrPlayer,BreedPicker,
+                    AffiliateCard,Hero,Footer,ThemeToggle}.tsx
+web/src/lib/{supabase,words,markdown,quiz,legends,breeds}.ts
 ```
 
 ## Content & licensing rules

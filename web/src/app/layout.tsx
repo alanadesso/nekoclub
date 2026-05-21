@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Footer from "@/components/Footer";
+import ThemeToggle from "@/components/ThemeToggle";
+
+// Runs before paint to set the theme class (no flash of the wrong theme).
+const noFlashTheme = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,16 +18,42 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NekoClub 🐱",
-  description: "An agent-curated cat feed, a recreated Japanese cat post, and a daily cat word game.",
+  metadataBase: new URL("http://localhost:3000"),
+  title: {
+    default: "NekoClub 🐱 — the home for cat people",
+    template: "%s · NekoClub",
+  },
+  description:
+    "An AI-curated cat feed, worldwide cat news, recreated Japanese cat stories, a daily word game, quizzes, legends, cat sounds, and a breed picker.",
+  keywords: ["cats", "cat news", "cat breeds", "cat quiz", "cat facts", "kittens"],
+  openGraph: {
+    title: "NekoClub 🐱 — the home for cat people",
+    description:
+      "AI-curated cat content: feed, news, Japan corner, games, legends, sounds, and a breed picker.",
+    siteName: "NekoClub",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: "NekoClub 🐱", description: "The home for cat people." },
 };
 
 const navLinks = [
-  { href: "/", label: "Living Feed" },
+  { href: "/", label: "Feed" },
   { href: "/news", label: "News" },
-  { href: "/japan", label: "Japan Corner" },
+  { href: "/japan", label: "Japan" },
+  { href: "/breeds", label: "Breeds" },
+  { href: "/legends", label: "Legends" },
+  { href: "/sounds", label: "Sounds" },
+  { href: "/quiz", label: "Quiz" },
   { href: "/catdle", label: "Catdle" },
 ];
+
+const websiteLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "NekoClub",
+  url: "http://localhost:3000",
+  description: "The home for cat people — AI-curated cat content.",
+};
 
 export default function RootLayout({
   children,
@@ -31,24 +62,32 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`}
-      >
-        <header className="border-b border-black/10 dark:border-white/15 sticky top-0 backdrop-blur bg-background/80 z-10">
-          <nav className="max-w-5xl mx-auto flex items-center gap-6 px-4 h-14">
-            <a href="/" className="font-bold text-lg">
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
+        <script suppressHydrationWarning>{noFlashTheme}</script>
+        <script type="application/ld+json" suppressHydrationWarning>
+          {JSON.stringify(websiteLd).replace(/</g, "\\u003c")}
+        </script>
+        <header className="border-b border-border sticky top-0 backdrop-blur bg-background/85 z-10">
+          <nav className="max-w-5xl mx-auto flex items-center gap-4 px-4 h-14 overflow-x-auto">
+            <a href="/" className="font-extrabold text-lg shrink-0 text-accent">
               NekoClub <span aria-hidden>🐱</span>
             </a>
-            <div className="flex gap-4 text-sm">
+            <div className="flex gap-3 text-sm">
               {navLinks.map((l) => (
-                <a key={l.href} href={l.href} className="opacity-70 hover:opacity-100 transition">
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="opacity-70 hover:opacity-100 hover:text-accent transition whitespace-nowrap"
+                >
                   {l.label}
                 </a>
               ))}
             </div>
+            <ThemeToggle />
           </nav>
         </header>
-        <main className="max-w-5xl mx-auto px-4 py-8">{children}</main>
+        <main className="max-w-5xl mx-auto px-4 py-8 w-full flex-1">{children}</main>
+        <Footer />
       </body>
     </html>
   );
