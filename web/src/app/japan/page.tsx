@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ArticleCard from "@/components/ArticleCard";
+import { getCatImages } from "@/lib/catImages";
 import { getSupabase, type Article } from "@/lib/supabase";
 
 export const metadata: Metadata = {
@@ -20,6 +21,8 @@ async function getArticles(): Promise<Article[]> {
 
 export default async function JapanPage() {
   const articles = await getArticles();
+  // Decorative photos, one per article (fail-soft: [] ⇒ cards render text-only).
+  const photos = articles.length ? await getCatImages(articles.length) : [];
   return (
     <section>
       <h1 className="text-2xl font-bold mb-1">Japan Corner 🇯🇵</h1>
@@ -32,8 +35,8 @@ export default async function JapanPage() {
         </p>
       ) : (
         <div className="flex flex-col gap-6">
-          {articles.map((a) => (
-            <ArticleCard key={a.id} article={a} />
+          {articles.map((a, i) => (
+            <ArticleCard key={a.id} article={a} photo={photos[i]} />
           ))}
         </div>
       )}

@@ -10,8 +10,8 @@ The two halves share **only the Supabase schema** — there is no API between th
 | Surface | What it shows |
 |---|---|
 | **Living Feed** (`/`) | Cat photos (TheCatAPI) + an embedded YouTube video, scored by AI for virality, safety, and family-friendliness. |
-| **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. |
-| **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). |
+| **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. Each card shows a decorative cat photo (TheCatAPI, fail-soft). |
+| **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). Each article shows a decorative cat photo (TheCatAPI, fail-soft). |
 | **Breed Picker** (`/breeds`) | Answer 3 questions → matched cat breeds (mini-wiki) + placeholder affiliate gear. No database. |
 | **Cat Age Calculator** (`/cat-years`) | Convert cat years → human years and show the life stage (kitten → geriatric). No database. |
 | **Can Cats Eat This?** (`/can-cats-eat`) | Search a food to see if it's safe, caution, or toxic for cats — not vet advice. No database. |
