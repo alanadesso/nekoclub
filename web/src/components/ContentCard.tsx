@@ -7,10 +7,11 @@ export default function ContentCard({ row }: { row: ScoredItem }) {
   return (
     <article className="rounded-xl border border-black/10 dark:border-white/15 overflow-hidden flex flex-col">
       <div className="aspect-video bg-black/5 dark:bg-white/5">
-        {item.media_type === "video" && item.embed_html ? (
-          // oEmbed iframes are trusted here (YouTube). Scaled to fill the card.
+        {item.embed_html ? (
+          // Trusted official embeds (YouTube/TikTok/Instagram/Pinterest), hydrated
+          // client-side by their widget scripts. Iframes are scaled to fill the card.
           <div
-            className="w-full h-full [&>iframe]:w-full [&>iframe]:h-full"
+            className="w-full h-full overflow-auto [&>iframe]:w-full [&>iframe]:h-full"
             dangerouslySetInnerHTML={{ __html: item.embed_html }}
           />
         ) : (
