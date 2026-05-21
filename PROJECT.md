@@ -21,7 +21,7 @@
 | Agents | **Python 3.12 + uv** | Three scripts, run **by hand**. No scheduler. |
 | LLM | **Anthropic SDK** — `claude-haiku-4-5` (scoring), `claude-sonnet-4-6` (translate + rewrite) + **Pydantic** | |
 | Tracing | **Langfuse** (free cloud) | Wraps every Claude call. |
-| Frontend | **Next.js 15** (App Router, TS) + **Tailwind** | |
+| Frontend | **Next.js 16** (App Router, TS) + **Tailwind** | |
 | DB | **Supabase** (free cloud) | App on localhost; DB in Supabase. |
 | Sources | **TheCatAPI** (images) · **one YouTube channel** (oEmbed) · **one JP website** (RSS) | One per type — keep it simple. |
 

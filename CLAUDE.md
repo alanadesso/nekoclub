@@ -24,7 +24,7 @@ This repo is git-initialized with a single root `.gitignore` covering `.env*`, `
 ## Tech stack (do not substitute without asking)
 - Agents: **Python 3.12 + uv**, **LangChain** (`langchain-openai` `ChatOpenAI`) pointed at the **Adesso AI Hub** (OpenAI-compatible endpoint), **Pydantic** (typed LLM outputs via `with_structured_output`), **Langfuse** (tracing via its LangChain callback), `httpx`, `feedparser`, `supabase`. **No vendor LLM SDK** — all LLM calls go through AI Hub/LangChain.
 - LLM model: configured via env (`AIHUB_MODEL`, default `gpt-oss-120b-sovereign`), with optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` overrides. Don't hardcode model names in code.
-- Web: **Next.js 15** (App Router, TypeScript), **Tailwind**, `@supabase/supabase-js`. No extra UI/component library unless asked.
+- Web: **Next.js 16** (App Router, TypeScript, Turbopack-default), **Tailwind**, `@supabase/supabase-js`. No extra UI/component library unless asked.
 - DB: **Supabase** (free cloud project).
 
 ## Commands
