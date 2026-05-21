@@ -10,10 +10,20 @@ The two halves share **only the Supabase schema** — there is no API between th
 | Surface | What it shows |
 |---|---|
 | **Living Feed** (`/`) | Cat photos (TheCatAPI) + an embedded YouTube video, scored by AI for virality, safety, and family-friendliness. |
-| **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. |
-| **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). |
+| **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. Each card shows a decorative cat photo (TheCatAPI, fail-soft). |
+| **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). Each article shows a decorative cat photo (TheCatAPI, fail-soft). |
+| **Breed Picker** (`/breeds`) | Answer 3 questions → matched cat breeds (mini-wiki) + placeholder affiliate gear. No database. |
+| **Cat Age Calculator** (`/cat-years`) | Convert cat years → human years and show the life stage (kitten → geriatric). No database. |
+| **Can Cats Eat This?** (`/can-cats-eat`) | Search a food to see if it's safe, caution, or toxic for cats — not vet advice. No database. |
+| **Body Language Decoder** (`/body-language`) | What a cat's tail, ears, eyes, posture, and sounds mean. No database. |
+| **Legends & Culture** (`/legends`) | Cat myth, internet-famous cats, record-holders, the *Cats* musical, and cartoon icons. No database. |
+| **Cat Sounds** (`/sounds`) | A purr/meow/chirp/trill generator synthesised live with the Web Audio API. No database. |
+| **Cat Quiz** (`/quiz`) | Trivia + a "which cat are you?" personality quiz, both shareable. No database. |
 | **Catdle** (`/catdle`) | A daily 5-letter cat-themed Wordle with a shareable emoji grid. No database. |
 | **Langfuse** | Every LLM call (scoring, translate, rewrite, news) is traced. |
+
+The site has a **warm light/dark theme toggle** (header, top-right). Affiliate links and the
+social/newsletter/sign-in items are **placeholders** for now.
 
 ---
 
@@ -89,9 +99,13 @@ and a playable game at `/catdle`. LLM calls appear as traces in your Langfuse da
 Makefile                                  # make agents / scout / judge / japan / news / web
 supabase/schema.sql                       # the contract (items, item_scores, articles, news)
 agents/newsroom/{clients,scout,judge,japan,news}.py
-web/src/app/{page,news/page,japan/page,catdle/page}.tsx
-web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard}.tsx
-web/src/lib/{supabase.ts,words.ts,markdown.ts}
+web/src/app/{page,news,japan,catdle,quiz,legends,sounds,breeds,
+             cat-years,can-cats-eat,body-language}/page.tsx
+web/src/app/{sitemap,robots}.ts           # SEO
+web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard,QuizBoard,LegendCard,
+                    PurrPlayer,BreedPicker,CatAgeCalculator,FoodChecker,BodyLanguageGuide,
+                    AffiliateCard,Hero,Footer,ThemeToggle}.tsx
+web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLanguage,catImages}.ts
 ```
 
 ## Content & licensing rules

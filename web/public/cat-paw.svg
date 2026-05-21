@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Original CC0 cat-paw cursor for NekoClub — shown on clickable elements in
+       place of the OS hand. Pink fill + white outline so it stays visible on
+       both warm-light and warm-dark themes. Static (no animation). Hotspot is
+       the top of the paw (~16,5). -->
+  <g fill="#ec4899" stroke="#ffffff" stroke-width="1.2">
+    <!-- four toe beans -->
+    <ellipse cx="8.5" cy="13" rx="2.6" ry="3.3"/>
+    <ellipse cx="13.5" cy="9" rx="2.8" ry="3.6"/>
+    <ellipse cx="19" cy="9" rx="2.8" ry="3.6"/>
+    <ellipse cx="23.5" cy="13" rx="2.6" ry="3.3"/>
+    <!-- main pad -->
+    <path d="M16 14 Q23 14 23 21 Q23 27 16 27 Q9 27 9 21 Q9 14 16 14 Z"/>
+  </g>
+</svg>

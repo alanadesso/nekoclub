@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import NewsCard from "@/components/NewsCard";
+import { getCatImages } from "@/lib/catImages";
 import { getSupabase, type News } from "@/lib/supabase";
+
+export const metadata: Metadata = {
+  title: "Cat News",
+  description: "Wholesome cat news from around the world, summarised by AI — always linking the source.",
+};
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +21,8 @@ async function getNews(): Promise<News[]> {
 
 export default async function NewsPage() {
   const news = await getNews();
+  // Decorative photos, one per item (fail-soft: [] ⇒ cards render text-only).
+  const photos = news.length ? await getCatImages(news.length) : [];
   return (
     <section>
       <h1 className="text-2xl font-bold mb-1">News Desk 📰</h1>
@@ -26,8 +35,8 @@ export default async function NewsPage() {
         </p>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2">
-          {news.map((item) => (
-            <NewsCard key={item.id} item={item} />
+          {news.map((item, i) => (
+            <NewsCard key={item.id} item={item} photo={photos[i]} />
           ))}
         </div>
       )}

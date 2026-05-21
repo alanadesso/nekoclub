@@ -154,6 +154,15 @@ Content, recommendations, wiki, and tools deliver value + revenue with no audien
 ### Phase 0 — PoC (now)
 Living Feed · AI Curator (Scout + Judge) · Japan Corner · Catdle · Langfuse.
 
+### Phase 0.5 — Shipped quick wins (built post-PoC)
+- **News Desk** (`news` agent + `/news`): worldwide cat news, AI-summarised, wholesome only.
+- **Cat tools & content** (no-DB, client): `/quiz` (trivia + personality), `/breeds` (breed picker + mini-wiki), `/legends` (myth, internet-famous, cartoon cats), `/sounds` (Web Audio purr generator), `/cat-years` (age calculator), `/can-cats-eat` (food safety checker), `/body-language` (behaviour decoder). High-intent SEO/GEO topics; decorative photos via fail-soft TheCatAPI.
+- **Design**: warm light/dark theme toggle; gradient hero; SEO (per-page metadata, JSON-LD, sitemap/robots).
+- **Post images**: `/japan` and `/news` cards now show a decorative cat photo on top (fail-soft `getCatImages`, no schema change).
+- **TODO (later)**: use the **responsive-craft** skill to make the website fully mobile- and tablet-friendly (responsive layouts, breakpoints, touch targets) across all tabs.
+- **TODO (later — Phase 1b)**: make those post images *relevant* (not just decorative): add a nullable `image_url` to `articles`/`news` (a contract change) and have the `japan`/`news` agents pick a fitting, **license-safe** image (CatAPI or a CC source like Openverse — never the source article's own image). Cards prefer `image_url`, then fall back to the decorative photo, then text-only.
+- **Placeholders** (not yet wired): affiliate product cards (dummy links + disclosure), social links, newsletter signup, sign-in. These mark where Phase 1–3 monetisation/identity will plug in.
+
 ### Phase 1 — Content & discovery (no users needed; SEO + affiliate revenue)
 - **Blog** (Writer agent): care guides, breed deep-dives, news.
 - **Breed wiki / encyclopedia**: programmatic pages with real data.
