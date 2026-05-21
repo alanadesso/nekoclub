@@ -1,5 +1,6 @@
 -- NekoClub PoC schema — the contract shared by agents (write) and web (read).
 -- Run this once in the Supabase SQL editor. Localhost PoC: RLS left off.
+-- Before any PUBLIC deploy, enable RLS — see rls.sql + RLS.md (not applied here).
 -- Changing this file is a breaking change to BOTH halves.
 
 create table if not exists items (
