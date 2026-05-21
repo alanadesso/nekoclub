@@ -1,8 +1,23 @@
-- need to start working on a separate branch, can I run bopth locally for easy switch ? or better to deploy current version for example with vercel / fly.io and work on localhost for dev? 
-- want to embed content for platforms
-- add always a picture on top of existing blog post and content (i.e. not emojis but a image relavant) an agent could search for a passing image (or for now could be just from catapi)
-- mouse pointer (i.e. when the user move the mouse / hoover is a cat for example a nyan cat)
-- always use feature-dev plugin and update claude.md, project.md and read.md
-- use also seo/geo skills for the design of this website
+# Next steps
 
+The owner's idea backlog has been distilled into an approved **post-PoC roadmap**, delivered as
+**two PRs** (the breaking Next.js 16 upgrade is isolated; everything else is bundled and tested
+end-to-end on a Vercel branch preview before merge).
 
+## Roadmap
+
+- **Prep** — reconcile `feat/posts-hero-images` → `main` (hero photos, cat cursor + logo/favicon,
+  legend reference links, RLS scaffold). Shared base for both PRs.
+- **PR A — Next.js 16 upgrade** (isolated breaking change; verified with ralph-loop across every
+  route; goes first so PR B is built natively on 16).
+- **PR B — everything else** on one branch, validated on a Vercel branch preview:
+  1. Supabase **RLS** — apply + verify (`supabase/rls.sql`); manual steps recorded in `steps.md`.
+  2. **Vercel deploy** — private first (deployment protection), public after RLS verified.
+  3. **Daily-refresh** GitHub Actions workflow — **scaffold only, not activated** (manual
+     `workflow_dispatch`; `schedule:` cron committed but commented out).
+  4. **TikTok embeds** in `scout` via keyless oEmbed (Pinterest deferred).
+  5. Web polish — Wikimedia legend images, photo/video feed split, randomized quiz.
+
+Decisions: Vercel host, private-first visibility, GitHub Actions scheduler, no new API keys.
+Every branch ships as a PR (never pushed straight to `main`); each PR updates CLAUDE.md /
+PROJECT.md / README.md as it lands.
