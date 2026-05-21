@@ -1,3 +1,7 @@
+## Done (2026-05-21)
+- [x] new quick-win tabs: /cat-years (age calculator), /can-cats-eat (food safety checker), /body-language (behaviour decoder) — client/static, no DB, photos via fail-soft TheCatAPI. Spec+plan in docs/superpowers/.
+
+## Open
 - think about other quickwin features
 - put placeholder for future social medica, user interactions and additional features
 - need probably to go with affiliate marketing so already think about placeholder dummy link ,...
