@@ -16,12 +16,13 @@ export default async function Videos() {
   const feed = await getScoredFeed("video");
   return (
     <>
-      {/* Hydrates any TikTok <blockquote> embeds into players (YouTube uses iframes, no script needed). */}
+      {/* Hydrate TikTok + Instagram <blockquote> embeds into players (YouTube uses iframes, no script needed). */}
       <Script src="https://www.tiktok.com/embed.js" strategy="lazyOnload" />
+      <Script src="https://www.instagram.com/embed.js" strategy="lazyOnload" />
       <section>
         <h1 className="text-2xl font-bold mb-1">Cat Videos</h1>
         <p className="opacity-60 mb-6 text-sm">
-          Embedded YouTube &amp; TikTok cat clips, scored by AI for virality.
+          Embedded YouTube, TikTok &amp; Instagram cat clips, scored by AI for virality.
           Prefer stills? See the <a href="/" className="text-accent hover:underline">Photo Feed</a>.
         </p>
         {feed.length === 0 ? (

@@ -14,6 +14,7 @@ Run:  uv run python -m newsroom.scout
 from __future__ import annotations
 
 import os
+import re
 
 import feedparser
 import httpx
@@ -35,6 +36,19 @@ TIKTOK_OEMBED = "https://www.tiktok.com/oembed"
 TIKTOK_URLS = [
     u.strip() for u in os.environ.get("TIKTOK_VIDEO_URLS", "").split(",") if u.strip()
 ]
+
+# Curated cat Instagram post/reel URLs (comma-separated). Instagram's oEmbed API
+# needs a Meta access token, so instead we build the official embed blockquote
+# ourselves (keyless, no scraping) and let embed.js hydrate it client-side.
+# Defaults to one stable @nala_cat post so /videos shows an example out of the box.
+INSTAGRAM_URLS = [
+    u.strip()
+    for u in os.environ.get(
+        "INSTAGRAM_POST_URLS", "https://www.instagram.com/p/B1RMyufg6dT/"
+    ).split(",")
+    if u.strip()
+]
+_IG_RE = re.compile(r"instagram\.com/(?:[^/]+/)?(p|reel|tv)/([\w-]+)")
 
 
 def _upsert(rows: list[dict]) -> None:
@@ -133,11 +147,47 @@ def scout_tiktok() -> int:
     return len(rows)
 
 
+def scout_instagram() -> int:
+    """Curated cat Instagram post/reel URLs -> official embed blockquotes.
+
+    Keyless: we build the embed blockquote ourselves (Instagram's oEmbed API needs
+    a Meta token); embed.js hydrates it client-side on /videos. Set INSTAGRAM_POST_URLS
+    to override the @nala_cat default.
+    """
+    rows: list[dict] = []
+    for url in INSTAGRAM_URLS:
+        match = _IG_RE.search(url)
+        if not match:
+            print(f"  ! skipped an instagram (no post id): {url}")
+            continue
+        kind, shortcode = match.group(1), match.group(2)
+        permalink = f"https://www.instagram.com/{kind}/{shortcode}/"
+        embed_html = (
+            f'<blockquote class="instagram-media" data-instgrm-permalink="{permalink}" '
+            f'data-instgrm-version="14">'
+            f'<a href="{permalink}">View this post on Instagram</a></blockquote>'
+        )
+        rows.append(
+            {
+                "source": "instagram",
+                "external_id": shortcode,
+                "title": "Cat on Instagram",
+                "url": permalink,
+                "thumbnail": None,
+                "media_type": "video",
+                "embed_html": embed_html,
+            }
+        )
+    _upsert(rows)
+    return len(rows)
+
+
 def main() -> None:
     for label, fn in (
         ("images", scout_images),
         ("videos", scout_videos),
         ("tiktok", scout_tiktok),
+        ("instagram", scout_instagram),
     ):
         try:
             n = fn()

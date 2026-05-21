@@ -10,7 +10,7 @@
 #   AIHUB_BASE_URL, AIHUB_API_KEY, AIHUB_MODEL
 #   LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_HOST
 # Optional secrets (override the in-code defaults):
-#   YOUTUBE_CHANNEL_ID, JAPAN_RSS_URL, NEWS_RSS_URL, TIKTOK_VIDEO_URLS
+#   YOUTUBE_CHANNEL_ID, JAPAN_RSS_URL, NEWS_RSS_URL, TIKTOK_VIDEO_URLS, INSTAGRAM_POST_URLS
 
 name: refresh-content
 
@@ -40,6 +40,7 @@ jobs:
       JAPAN_RSS_URL: ${{ secrets.JAPAN_RSS_URL }}
       NEWS_RSS_URL: ${{ secrets.NEWS_RSS_URL }}
       TIKTOK_VIDEO_URLS: ${{ secrets.TIKTOK_VIDEO_URLS }}
+      INSTAGRAM_POST_URLS: ${{ secrets.INSTAGRAM_POST_URLS }}
     steps:
       - uses: actions/checkout@v4
 
