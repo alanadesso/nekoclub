@@ -66,7 +66,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the no-flash script below sets the theme class on
+    // <html> before hydration, so its className legitimately differs from SSR.
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}>
         <script suppressHydrationWarning>{noFlashTheme}</script>
         <script type="application/ld+json" suppressHydrationWarning>
