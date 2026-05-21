@@ -158,6 +158,7 @@ Living Feed · AI Curator (Scout + Judge) · Japan Corner · Catdle · Langfuse.
 - **News Desk** (`news` agent + `/news`): worldwide cat news, AI-summarised, wholesome only.
 - **Cat tools & content** (no-DB, client): `/quiz` (trivia + personality), `/breeds` (breed picker + mini-wiki), `/legends` (myth, internet-famous, cartoon cats), `/sounds` (Web Audio purr generator), `/cat-years` (age calculator), `/can-cats-eat` (food safety checker), `/body-language` (behaviour decoder). High-intent SEO/GEO topics; decorative photos via fail-soft TheCatAPI.
 - **Design**: warm light/dark theme toggle; gradient hero; SEO (per-page metadata, JSON-LD, sitemap/robots).
+- **TODO (later)**: use the **responsive-craft** skill to make the website fully mobile- and tablet-friendly (responsive layouts, breakpoints, touch targets) across all tabs.
 - **Placeholders** (not yet wired): affiliate product cards (dummy links + disclosure), social links, newsletter signup, sign-in. These mark where Phase 1–3 monetisation/identity will plug in.
 
 ### Phase 1 — Content & discovery (no users needed; SEO + affiliate revenue)
