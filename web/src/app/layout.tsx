@@ -38,7 +38,8 @@ export const metadata: Metadata = {
 };
 
 const navLinks = [
-  { href: "/", label: "Feed" },
+  { href: "/", label: "Photos" },
+  { href: "/videos", label: "Videos" },
   { href: "/news", label: "News" },
   { href: "/japan", label: "Japan" },
   { href: "/breeds", label: "Breeds" },

@@ -37,6 +37,20 @@ export type ScoredItem = {
   items: Item;
 };
 
+// The Living Feed, split by media type so photos (/) and videos (/videos) each
+// get their own tab. Safe + family-friendly only, highest virality first.
+export async function getScoredFeed(mediaType: "image" | "video"): Promise<ScoredItem[]> {
+  const { data, error } = await getSupabase()
+    .from("item_scores")
+    .select("*, items!inner(*)")
+    .eq("safe", true)
+    .eq("family_friendly", true)
+    .eq("items.media_type", mediaType)
+    .order("viral_potential", { ascending: false });
+  if (error) throw error;
+  return (data ?? []) as unknown as ScoredItem[];
+}
+
 export type Article = {
   id: number;
   slug: string;

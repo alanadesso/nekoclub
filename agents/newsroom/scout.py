@@ -1,8 +1,9 @@
 """scout — fetch cat content into `items`.
 
-Sources (one per type, per CLAUDE.md):
+Sources (keyless / licensed embeds only):
   - TheCatAPI images (keyless)
   - one YouTube channel: RSS -> oEmbed iframe for embed_html
+  - curated TikTok video URLs (env TIKTOK_VIDEO_URLS): oEmbed blockquote
 
 Fail-soft: each source is wrapped so one bad feed never aborts the run.
 Idempotent: upsert on (source, external_id), so re-running adds no duplicates.
@@ -26,6 +27,14 @@ YT_CHANNEL_ID = os.environ.get(
 YT_RSS = "https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
 YT_OEMBED = "https://www.youtube.com/oembed"
 VIDEO_LIMIT = 5
+
+# Curated cat TikTok video URLs (comma-separated). No public RSS exists for a
+# TikTok creator, so we oEmbed specific video URLs the owner chooses. Keyless,
+# official embed (no scraping). Empty by default -> the source is skipped.
+TIKTOK_OEMBED = "https://www.tiktok.com/oembed"
+TIKTOK_URLS = [
+    u.strip() for u in os.environ.get("TIKTOK_VIDEO_URLS", "").split(",") if u.strip()
+]
 
 
 def _upsert(rows: list[dict]) -> None:
@@ -88,8 +97,48 @@ def scout_videos() -> int:
     return len(rows)
 
 
+def scout_tiktok() -> int:
+    """Curated cat TikTok video URLs -> oEmbed blockquote embeds.
+
+    Set TIKTOK_VIDEO_URLS (comma-separated video URLs) to enable; unset = skip.
+    """
+    if not TIKTOK_URLS:
+        print("  · no TIKTOK_VIDEO_URLS set — skipping TikTok")
+        return 0
+    rows: list[dict] = []
+    for url in TIKTOK_URLS:
+        try:
+            oembed = (
+                httpx.get(TIKTOK_OEMBED, params={"url": url}, timeout=20)
+                .raise_for_status()
+                .json()
+            )
+            external_id = str(
+                oembed.get("embed_product_id") or url.rstrip("/").rsplit("/", 1)[-1]
+            )
+            rows.append(
+                {
+                    "source": "tiktok",
+                    "external_id": external_id,
+                    "title": oembed.get("title") or "Cat on TikTok",
+                    "url": url,
+                    "thumbnail": oembed.get("thumbnail_url"),
+                    "media_type": "video",
+                    "embed_html": oembed["html"],
+                }
+            )
+        except Exception as exc:  # one bad URL must not drop the rest
+            print(f"  ! skipped a tiktok: {exc}")
+    _upsert(rows)
+    return len(rows)
+
+
 def main() -> None:
-    for label, fn in (("images", scout_images), ("videos", scout_videos)):
+    for label, fn in (
+        ("images", scout_images),
+        ("videos", scout_videos),
+        ("tiktok", scout_tiktok),
+    ):
         try:
             n = fn()
             print(f"scout: {label} -> upserted {n} item(s)")

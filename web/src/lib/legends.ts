@@ -1,9 +1,26 @@
 // Cat legends & culture. Original/paraphrased blurbs (from cats.md + general
-// knowledge). Text only — no copyrighted images. Emoji for flavour.
+// knowledge). Emoji for flavour.
 
+// Images are used ONLY where a freely-licensed (PD / CC-BY / CC-BY-SA) photo
+// exists on Wikimedia Commons — the historical/mythological entries. The
+// internet-famous, on-screen and cartoon cats are copyrighted, so they stay
+// emoji-only (per the project's "embeds + licensed only" guardrail). `image`
+// is the hot-linkable file URL; `imageCredit`/`imageHref` give CC attribution
+// (linking the Commons file page, which carries full author + licence terms).
+//
 // `source_url` links out to a real reference (Wikipedia where available) for
-// what the card quotes. Optional so a card without one still renders cleanly.
-export type Legend = { name: string; emoji: string; tag: string; blurb: string; source_url?: string };
+// what the card quotes. All image/source fields are optional so a card without
+// them still renders cleanly.
+export type Legend = {
+  name: string;
+  emoji: string;
+  tag: string;
+  blurb: string;
+  source_url?: string;
+  image?: string;
+  imageCredit?: string; // e.g. "CC BY-SA 3.0"
+  imageHref?: string; // Commons file page (full attribution + licence)
+};
 export type LegendCategory = { title: string; emoji: string; items: Legend[] };
 
 export const LEGENDS: LegendCategory[] = [
@@ -11,10 +28,10 @@ export const LEGENDS: LegendCategory[] = [
     title: "Myth & history",
     emoji: "🏛️",
     items: [
-      { name: "Bastet", emoji: "🐈‍⬛", tag: "Ancient Egypt", blurb: "Goddess of home, fertility and protection, pictured as a cat — cats were sacred and mummified in her honour.", source_url: "https://en.wikipedia.org/wiki/Bastet" },
-      { name: "Maneki-neko", emoji: "🪙", tag: "Japan", blurb: "The 'beckoning cat' charm that waves in good fortune; you'll spot it by shop doorways everywhere.", source_url: "https://en.wikipedia.org/wiki/Maneki-neko" },
-      { name: "Freyja's cats", emoji: "⚔️", tag: "Norse myth", blurb: "The goddess Freyja was said to ride a chariot pulled by two large cats.", source_url: "https://en.wikipedia.org/wiki/Freyja" },
-      { name: "Ship's cats", emoji: "⛵", tag: "Seafaring", blurb: "For centuries sailors kept cats aboard for luck — and to keep rats out of the stores.", source_url: "https://en.wikipedia.org/wiki/Ship%27s_cat" },
+      { name: "Bastet", emoji: "🐈‍⬛", tag: "Ancient Egypt", blurb: "Goddess of home, fertility and protection, pictured as a cat — cats were sacred and mummified in her honour.", source_url: "https://en.wikipedia.org/wiki/Bastet", image: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Gayer-Anderson_Cat_01-black.jpg", imageCredit: "CC BY 2.5", imageHref: "https://commons.wikimedia.org/wiki/File:Gayer-Anderson_Cat_01-black.jpg" },
+      { name: "Maneki-neko", emoji: "🪙", tag: "Japan", blurb: "The 'beckoning cat' charm that waves in good fortune; you'll spot it by shop doorways everywhere.", source_url: "https://en.wikipedia.org/wiki/Maneki-neko", image: "https://upload.wikimedia.org/wikipedia/commons/d/d6/Maneki-neko-ja.jpg", imageCredit: "CC BY-SA 3.0", imageHref: "https://commons.wikimedia.org/wiki/File:Maneki-neko-ja.jpg" },
+      { name: "Freyja's cats", emoji: "⚔️", tag: "Norse myth", blurb: "The goddess Freyja was said to ride a chariot pulled by two large cats.", source_url: "https://en.wikipedia.org/wiki/Freyja", image: "https://upload.wikimedia.org/wikipedia/commons/a/ab/Freyja_by_Emil_Doepler.JPG", imageCredit: "Public domain", imageHref: "https://commons.wikimedia.org/wiki/File:Freyja_by_Emil_Doepler.JPG" },
+      { name: "Ship's cats", emoji: "⛵", tag: "Seafaring", blurb: "For centuries sailors kept cats aboard for luck — and to keep rats out of the stores.", source_url: "https://en.wikipedia.org/wiki/Ship%27s_cat", image: "https://upload.wikimedia.org/wikipedia/commons/6/62/Gourock_pier%2C_Ali_Cat_and_Lara_1_crane_ship%2C_HMS_Spey_%28P234%29.jpg", imageCredit: "CC BY-SA 4.0", imageHref: "https://commons.wikimedia.org/wiki/File:Gourock_pier,_Ali_Cat_and_Lara_1_crane_ship,_HMS_Spey_(P234).jpg" },
     ],
   },
   {
@@ -32,7 +49,7 @@ export const LEGENDS: LegendCategory[] = [
     emoji: "🏆",
     items: [
       { name: "Creme Puff", emoji: "🎂", tag: "Oldest ever", blurb: "Lived 38 years and 3 days (1967–2005) in Texas — the oldest cat on record.", source_url: "https://en.wikipedia.org/wiki/Creme_Puff_(cat)" },
-      { name: "Stewie", emoji: "📏", tag: "Longest", blurb: "A Maine Coon once recognised as the longest domestic cat — the breed routinely tops a metre.", source_url: "https://en.wikipedia.org/wiki/Maine_Coon" },
+      { name: "Stewie", emoji: "📏", tag: "Longest", blurb: "A Maine Coon once recognised as the longest domestic cat — the breed routinely tops a metre.", source_url: "https://en.wikipedia.org/wiki/Maine_Coon", image: "https://upload.wikimedia.org/wikipedia/commons/d/d0/Maine_Coon_female.jpg", imageCredit: "CC BY-SA 3.0", imageHref: "https://commons.wikimedia.org/wiki/File:Maine_Coon_female.jpg" },
       { name: "Creme of the crop", emoji: "⚖️", tag: "Heavy hitters", blurb: "Maine Coons can exceed 10 kg, dwarfing the average 4 kg house cat.", source_url: "https://en.wikipedia.org/wiki/Maine_Coon" },
     ],
   },
