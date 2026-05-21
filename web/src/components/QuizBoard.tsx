@@ -1,9 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ARCHETYPES, PERSONALITY, TRIVIA } from "@/lib/quiz";
 
 type Mode = "trivia" | "personality";
+
+// Fisher-Yates: a fresh random order each play, so the quiz isn't the same twice.
+function shuffle<T>(arr: readonly T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
 function ShareButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
@@ -23,23 +33,27 @@ function ShareButton({ text }: { text: string }) {
 }
 
 function Trivia() {
+  // SSR renders the original order; shuffle after mount to avoid a hydration mismatch.
+  const [questions, setQuestions] = useState<typeof TRIVIA>(TRIVIA);
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [results, setResults] = useState<boolean[]>([]);
+  useEffect(() => setQuestions(shuffle(TRIVIA)), []);
 
-  if (step >= TRIVIA.length) {
+  if (step >= questions.length) {
     const score = results.filter(Boolean).length;
     const grid = results.map((r) => (r ? "✅" : "❌")).join("");
     return (
       <div className="text-center flex flex-col items-center gap-3">
         <p className="text-2xl font-bold">
-          {score} / {TRIVIA.length} 🐱
+          {score} / {questions.length} 🐱
         </p>
         <p className="opacity-70">{grid}</p>
         <div className="flex gap-2">
-          <ShareButton text={`NekoClub Cat Quiz: ${score}/${TRIVIA.length}\n${grid}\nplay at /quiz`} />
+          <ShareButton text={`NekoClub Cat Quiz: ${score}/${questions.length}\n${grid}\nplay at /quiz`} />
           <button
             onClick={() => {
+              setQuestions(shuffle(TRIVIA));
               setStep(0);
               setPicked(null);
               setResults([]);
@@ -53,11 +67,11 @@ function Trivia() {
     );
   }
 
-  const q = TRIVIA[step];
+  const q = questions[step];
   return (
     <div>
       <p className="text-sm opacity-50 mb-1">
-        Question {step + 1} of {TRIVIA.length}
+        Question {step + 1} of {questions.length}
       </p>
       <h3 className="font-semibold text-lg mb-4">{q.q}</h3>
       <div className="grid gap-2">
@@ -96,7 +110,7 @@ function Trivia() {
             }}
             className="shrink-0 rounded-full bg-foreground text-background px-4 py-2 text-sm font-semibold"
           >
-            {step + 1 === TRIVIA.length ? "See score" : "Next"}
+            {step + 1 === questions.length ? "See score" : "Next"}
           </button>
         </div>
       )}
@@ -105,10 +119,13 @@ function Trivia() {
 }
 
 function Personality() {
+  // SSR renders the original order; shuffle after mount to avoid a hydration mismatch.
+  const [questions, setQuestions] = useState<typeof PERSONALITY>(PERSONALITY);
   const [step, setStep] = useState(0);
   const [tally, setTally] = useState<Record<string, number>>({});
+  useEffect(() => setQuestions(shuffle(PERSONALITY)), []);
 
-  if (step >= PERSONALITY.length) {
+  if (step >= questions.length) {
     const top = Object.entries(tally).sort((a, b) => b[1] - a[1])[0]?.[0] ?? "loaf";
     const a = ARCHETYPES[top];
     return (
@@ -122,6 +139,7 @@ function Personality() {
           <ShareButton text={`I'm ${a.name} ${a.emoji} — which cat are you? /quiz`} />
           <button
             onClick={() => {
+              setQuestions(shuffle(PERSONALITY));
               setStep(0);
               setTally({});
             }}
@@ -134,11 +152,11 @@ function Personality() {
     );
   }
 
-  const q = PERSONALITY[step];
+  const q = questions[step];
   return (
     <div>
       <p className="text-sm opacity-50 mb-1">
-        Question {step + 1} of {PERSONALITY.length}
+        Question {step + 1} of {questions.length}
       </p>
       <h3 className="font-semibold text-lg mb-4">{q.q}</h3>
       <div className="grid gap-2">

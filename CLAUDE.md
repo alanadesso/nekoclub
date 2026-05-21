@@ -3,7 +3,7 @@
 Operating manual for working in this repo. Read `PROJECT.md` for the full spec (what to build); this file is **how to build it**. When the two conflict, ask.
 
 ## What this is
-NekoClub — a minimal local PoC of an agent-curated cat site. Python agents fetch & score cat content into Supabase; a Next.js app reads it. Plus a Japanese-post recreator and a daily word game. **Localhost only. No auth, no scheduling, no Docker, no deploy.**
+NekoClub — an agent-curated cat site (originally a local PoC, now growing post-PoC at the owner's direction). Python agents fetch & score cat content into Supabase; a Next.js app reads it. Plus a Japanese-post recreator and a daily word game. **Still: no auth, no Docker.** Now in scope (owner-directed): a **Vercel** deploy of the web app and a **scaffolded-but-inactive** GitHub Actions daily refresh. The agents still run by hand locally.
 
 ## North-star (why this exists)
 Owner's goal: a cat content/info/news hub that **aggregates content and engages users** to generate **passive income** (affiliate marketing, SEO, viral reach). The PoC below is deliberately tiny — it proves the agent-curation + recreation loop. Revenue surfaces (affiliate recs, blog/SEO, breed wiki) live in PROJECT.md's post-PoC roadmap; **don't build them now** (see Scope discipline).
@@ -70,7 +70,7 @@ Changing this schema is a breaking change to both halves — call it out explici
 - **Idempotent**: upsert on `(source, external_id)`; re-running scout must not duplicate rows.
 - Define every LLM output as a **Pydantic model** and fill it via LangChain's `with_structured_output(Model)` (in `clients.structured_call`) — don't parse free-text JSON by hand.
 - **All LLM calls go through the traced helpers** in `clients.py` (`structured_call` / `text_call`), which attach the Langfuse LangChain callback. No untraced model calls, no direct SDK calls.
-- `scout` content sources for the PoC: **TheCatAPI** (images, keyless) + **one** YouTube channel (RSS → YouTube oEmbed for `embed_html`). Nothing else.
+- `scout` content sources: **TheCatAPI** (images, keyless) + **one** YouTube channel (RSS → YouTube oEmbed for `embed_html`) + **curated TikTok video URLs** (env `TIKTOK_VIDEO_URLS` → TikTok oEmbed; empty by default = skipped). All keyless, official embeds — no scraping.
 - `judge` returns: viral_potential 0–100, family_friendly, ai_title (≤8 words), ai_blurb (≤200 chars, **original wording — never copy source text**), safe.
 - `japan` does two LLM calls: (1) translate to English as raw material, (2) **rewrite into an original English post** that **cites and links `source_url`**. Never store/publish a verbatim translation.
 - `news` searches **Google News RSS** for cat stories worldwide; one LLM call per story writes an **original** headline + summary and judges tone. **Store only wholesome items** (skip cruelty/death/distressing). Link out to the source — never rehost the article body.
@@ -88,13 +88,13 @@ Changing this schema is a breaking change to both halves — call it out explici
 ## Guardrails (non-negotiable)
 - **Embeds + licensed APIs only.** Never scrape-and-rehost third-party images/videos/article bodies. Link out for RSS; embed (don't download) for video.
 - **Japanese posts are recreated, not republished.**
-- **Secrets** live in `agents/.env` and `web/.env.local` (both gitignored). No root `.env`. Never hardcode keys, never commit env files.
+- **Secrets** live in a single **root `.env`** (gitignored), shared by the agents and the web app (see Step zero). On Vercel, the web app's `SUPABASE_URL`/`SUPABASE_ANON_KEY` come from the dashboard; CI gets them as GitHub Actions secrets. Never hardcode keys, never commit env files, never expose the service key client-side.
 - **Fail soft everywhere** — a dead feed or LLM timeout must not crash the site or the whole agent run.
 
 ## Scope discipline — do NOT build (parked)
-Auth/accounts · scheduling/cron · Docker · Vercel/any deploy · Pexels or extra feeds (Reddit/KYM) · Meme Battle/voting · uploads/Cat of the Week · blog/Writer · Editor agent · the entire Phase 1–4 roadmap in PROJECT.md's appendix. If a change seems to need one of these, stop and ask first.
+Auth/accounts · Docker · Pexels or extra feeds (Reddit/KYM) · Meme Battle/voting · uploads/Cat of the Week · blog/Writer · Editor agent · the entire Phase 1–4 roadmap in PROJECT.md's appendix. If a change seems to need one of these, stop and ask first. (No longer parked, owner-directed: a Vercel deploy and a *scaffolded, inactive* GitHub Actions daily refresh — see `steps.md`.)
 
-**Built beyond the original PoC:** `news` agent + `/news` News Desk (worldwide cat-news researcher via Google News); content/tool tabs `/quiz`, `/legends`, `/sounds`, `/breeds`, `/cat-years` (age calculator), `/can-cats-eat` (food safety checker), `/body-language` (behaviour decoder) (client, no-DB; decorative photos via fail-soft TheCatAPI); a warm light/dark theme toggle; SEO (sitemap/robots/JSON-LD); and affiliate + social/newsletter **placeholders**. Added post-PoC at the owner's direction.
+**Built beyond the original PoC:** `news` agent + `/news` News Desk (worldwide cat-news researcher via Google News); content/tool tabs `/quiz` (randomised each play), `/legends` (PD/CC Wikimedia images where licensing allows, else emoji), `/sounds`, `/breeds`, `/cat-years` (age calculator), `/can-cats-eat` (food safety checker), `/body-language` (behaviour decoder) (client, no-DB; decorative photos via fail-soft TheCatAPI); the Living Feed **split into `/` (photos) and `/videos`** by `media_type`; **TikTok** embeds in `scout`; a warm light/dark theme toggle; SEO (sitemap/robots/JSON-LD); affiliate + social/newsletter **placeholders**; **Supabase RLS** (`supabase/rls.sql`), a **Vercel** deploy, and a **scaffolded-inactive** daily-refresh workflow (`.github/workflows/refresh.yml`) — see `steps.md`. Added post-PoC at the owner's direction.
 
 ## Build order
 schema → `clients.py` → `scout` (verify rows) → `judge` (verify scores) → web **Living Feed** → `japan` (verify article) → **/japan** → **Catdle**. Get each step working before the next.

@@ -1,8 +1,21 @@
+import Image from "next/image";
 import type { Legend } from "@/lib/legends";
 
 export default function LegendCard({ legend }: { legend: Legend }) {
   return (
     <article className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1 hover:shadow-md transition">
+      {legend.image && (
+        // Freely-licensed Commons photo (PD/CC). Bleeds to the card edges.
+        <div className="relative -mx-4 -mt-4 mb-2 aspect-[16/10] overflow-hidden rounded-t-xl bg-black/5 dark:bg-white/5">
+          <Image
+            src={legend.image}
+            alt={legend.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover"
+          />
+        </div>
+      )}
       <div className="flex items-center gap-2">
         <span className="text-2xl" aria-hidden>
           {legend.emoji}
@@ -13,6 +26,16 @@ export default function LegendCard({ legend }: { legend: Legend }) {
         </div>
       </div>
       <p className="text-sm opacity-75 mt-1">{legend.blurb}</p>
+      {legend.imageCredit && (
+        <a
+          href={legend.imageHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[10px] opacity-40 hover:underline w-fit"
+        >
+          Image: {legend.imageCredit} · Wikimedia Commons
+        </a>
+      )}
       {legend.source_url && (
         <a
           href={legend.source_url}

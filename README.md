@@ -9,16 +9,17 @@ The two halves share **only the Supabase schema** — there is no API between th
 
 | Surface | What it shows |
 |---|---|
-| **Living Feed** (`/`) | Cat photos (TheCatAPI) + an embedded YouTube video, scored by AI for virality, safety, and family-friendliness. |
+| **Photo Feed** (`/`) | Cat photos (TheCatAPI), scored by AI for virality, safety, and family-friendliness. |
+| **Videos** (`/videos`) | Embedded YouTube + TikTok cat clips, same AI scoring. (The Living Feed is split from `/` by `media_type`.) |
 | **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. Each card shows a decorative cat photo (TheCatAPI, fail-soft). |
 | **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). Each article shows a decorative cat photo (TheCatAPI, fail-soft). |
 | **Breed Picker** (`/breeds`) | Answer 3 questions → matched cat breeds (mini-wiki) + placeholder affiliate gear. No database. |
 | **Cat Age Calculator** (`/cat-years`) | Convert cat years → human years and show the life stage (kitten → geriatric). No database. |
 | **Can Cats Eat This?** (`/can-cats-eat`) | Search a food to see if it's safe, caution, or toxic for cats — not vet advice. No database. |
 | **Body Language Decoder** (`/body-language`) | What a cat's tail, ears, eyes, posture, and sounds mean. No database. |
-| **Legends & Culture** (`/legends`) | Cat myth, internet-famous cats, record-holders, the *Cats* musical, and cartoon icons. No database. |
+| **Legends & Culture** (`/legends`) | Cat myth, internet-famous cats, record-holders, the *Cats* musical, and cartoon icons. Historical entries show freely-licensed (PD/CC) Wikimedia photos; copyrighted ones stay emoji. No database. |
 | **Cat Sounds** (`/sounds`) | A purr/meow/chirp/trill generator synthesised live with the Web Audio API. No database. |
-| **Cat Quiz** (`/quiz`) | Trivia + a "which cat are you?" personality quiz, both shareable. No database. |
+| **Cat Quiz** (`/quiz`) | Trivia + a "which cat are you?" personality quiz, both shareable — questions are randomised each play. No database. |
 | **Catdle** (`/catdle`) | A daily 5-letter cat-themed Wordle with a shareable emoji grid. No database. |
 | **Langfuse** | Every LLM call (scoring, translate, rewrite, news) is traced. |
 
@@ -97,9 +98,12 @@ and a playable game at `/catdle`. LLM calls appear as traces in your Langfuse da
 
 ```
 Makefile                                  # make agents / scout / judge / japan / news / web
+steps.md                                  # go-live runbook (RLS apply, Vercel deploy, cron)
 supabase/schema.sql                       # the contract (items, item_scores, articles, news)
+supabase/{rls.sql,RLS.md}                 # row-level security (apply before any deploy)
+.github/workflows/refresh.yml             # daily agent refresh — SCAFFOLD ONLY, not activated
 agents/newsroom/{clients,scout,judge,japan,news}.py
-web/src/app/{page,news,japan,catdle,quiz,legends,sounds,breeds,
+web/src/app/{page,videos,news,japan,catdle,quiz,legends,sounds,breeds,
              cat-years,can-cats-eat,body-language}/page.tsx
 web/src/app/{sitemap,robots}.ts           # SEO
 web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard,QuizBoard,LegendCard,
@@ -119,6 +123,9 @@ web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLangua
 - Default YouTube channel: `"I am Maru."` — override with `YOUTUBE_CHANNEL_ID` in `.env`.
 - Default Japanese feed: the `猫だらけ` blog — override with `JAPAN_RSS_URL` in `.env`.
 - Default news source: Google News search for "cats" — override with `NEWS_RSS_URL` in `.env`.
+- Cat **TikTok** embeds: set `TIKTOK_VIDEO_URLS` (comma-separated video URLs) in `.env`; unset = TikTok skipped. They appear on `/videos`.
 - LLM via **Adesso AI Hub** (LangChain `ChatOpenAI`). Model set by `AIHUB_MODEL`; optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` to use different models for scoring vs. writing.
 
-This is a PoC. Auth, scheduling, Docker, and deploy are intentionally out of scope.
+## Going live
+
+To put NekoClub online, follow [`steps.md`](steps.md): **apply Supabase RLS** (`supabase/rls.sql`) → **deploy the web app to Vercel** (private first) → optionally **activate the daily refresh** (the `.github/workflows/refresh.yml` schedule is committed but commented out). The agents still run by hand locally; auth and Docker remain out of scope.

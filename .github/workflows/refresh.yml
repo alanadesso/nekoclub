@@ -1,0 +1,70 @@
+# NekoClub — daily content refresh (scout -> judge -> japan -> news).
+#
+# ⚠️ SCAFFOLD ONLY — NOT ACTIVATED. The `schedule:` trigger below is intentionally
+# commented out, so this workflow NEVER runs on its own. It can only be started
+# manually from the Actions tab ("Run workflow"). To turn on the daily schedule
+# later, uncomment the `schedule:` block — see steps.md ("Activate the daily refresh").
+#
+# Required GitHub repo secrets (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_URL, SUPABASE_SERVICE_KEY        (agents write with the service key)
+#   AIHUB_BASE_URL, AIHUB_API_KEY, AIHUB_MODEL
+#   LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_HOST
+# Optional secrets (override the in-code defaults):
+#   YOUTUBE_CHANNEL_ID, JAPAN_RSS_URL, NEWS_RSS_URL, TIKTOK_VIDEO_URLS
+
+name: refresh-content
+
+on:
+  workflow_dispatch: {} # manual run only
+  # schedule:
+  #   - cron: "0 6 * * *" # 06:00 UTC daily — UNCOMMENT to activate (see steps.md)
+
+# Avoid overlapping runs writing to the same DB.
+concurrency:
+  group: refresh-content
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+      AIHUB_BASE_URL: ${{ secrets.AIHUB_BASE_URL }}
+      AIHUB_API_KEY: ${{ secrets.AIHUB_API_KEY }}
+      AIHUB_MODEL: ${{ secrets.AIHUB_MODEL }}
+      LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+      LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      LANGFUSE_HOST: ${{ secrets.LANGFUSE_HOST }}
+      YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+      JAPAN_RSS_URL: ${{ secrets.JAPAN_RSS_URL }}
+      NEWS_RSS_URL: ${{ secrets.NEWS_RSS_URL }}
+      TIKTOK_VIDEO_URLS: ${{ secrets.TIKTOK_VIDEO_URLS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync agent deps
+        run: cd agents && uv sync
+
+      # Each agent is fail-soft internally; run them as independent steps so one
+      # failing agent never blocks the rest (mirrors `make agents` order).
+      - name: scout (fetch images + videos)
+        if: always()
+        run: cd agents && uv run python -m newsroom.scout
+
+      - name: judge (score items)
+        if: always()
+        run: cd agents && uv run python -m newsroom.judge
+
+      - name: japan (recreate one JP post)
+        if: always()
+        run: cd agents && uv run python -m newsroom.japan
+
+      - name: news (summarise worldwide cat news)
+        if: always()
+        run: cd agents && uv run python -m newsroom.news
