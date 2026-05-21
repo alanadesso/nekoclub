@@ -1,0 +1,4 @@
+- on next.js I have a button on the left for settings would like to remove it
+- also domain logo on the browser instead of next.js better a cat emoji (could be replaced with my logo later)
+- japan corner and legend need to have a link to the original content and more details
+- cat breed other than find your best breed, or shows breed wikis

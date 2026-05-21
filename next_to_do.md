@@ -1,17 +1,8 @@
-## Done (2026-05-21)
-- [x] new quick-win tabs: /cat-years (age calculator), /can-cats-eat (food safety checker), /body-language (behaviour decoder) — client/static, no DB, photos via fail-soft TheCatAPI. Spec+plan in docs/superpowers/.
-
-## Open
-- think about other quickwin features
-- put placeholder for future social medica, user interactions and additional features
-- need probably to go with affiliate marketing so already think about placeholder dummy link ,...
-- think about other quick win features in new tabs that could be added (cats.md offer a lot potential content direction)
-- thinking meme, cat legends, songs, wiki, quiz, ...
-- cat brand picker
-- cat sounds and noises,...
-- make the website a little more dynamic, now a little bit too black
+- need to start working on a separate branch, can I run bopth locally for easy switch ? or better to deploy current version for example with vercel / fly.io and work on localhost for dev? 
+- want to embed content for platforms
+- add always a picture on top of existing blog post and content (i.e. not emojis but a image relavant) an agent could search for a passing image (or for now could be just from catapi)
+- mouse pointer (i.e. when the user move the mouse / hoover is a cat for example a nyan cat)
 - always use feature-dev plugin and update claude.md, project.md and read.md
 - use also seo/geo skills for the design of this website
-- in the news would be nice to have a picture as well
-- japan section make sure that news is actually relevant to cats
+
 
