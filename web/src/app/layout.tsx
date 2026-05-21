@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
@@ -72,8 +73,9 @@ export default function RootLayout({
         </script>
         <header className="border-b border-border sticky top-0 backdrop-blur bg-background/85 z-10">
           <nav className="max-w-5xl mx-auto flex items-center gap-4 px-4 h-14 overflow-x-auto">
-            <a href="/" className="font-extrabold text-lg shrink-0 text-accent">
-              NekoClub <span aria-hidden>🐱</span>
+            <a href="/" className="font-extrabold text-lg shrink-0 text-accent inline-flex items-center gap-1.5">
+              NekoClub
+              <Image src="/cat-cursor.svg" alt="" width={22} height={22} aria-hidden priority />
             </a>
             <div className="flex gap-3 text-sm">
               {navLinks.map((l) => (

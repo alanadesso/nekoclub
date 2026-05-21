@@ -46,16 +46,17 @@ body {
   cursor: url("/cat-cursor.svg") 5 4, auto;
 }
 
-/* Preserve normal affordances over the cat cursor: hand on interactive
-   elements, text caret in text fields (a directly-set cursor always beats the
-   value inherited from body). */
+/* Keep it cat-themed even on clickables: a cat paw (not the OS hand) on
+   interactive elements, text caret in text fields (a directly-set cursor always
+   beats the value inherited from body). `pointer` is the fallback where SVG
+   cursors aren't supported (e.g. Safari). */
 a,
 button,
 [role="button"],
 summary,
 select,
 label[for] {
-  cursor: pointer;
+  cursor: url("/cat-paw.svg") 16 5, pointer;
 }
 input:where([type="text"], [type="search"], [type="email"], [type="url"], [type="number"], [type="password"]),
 textarea {

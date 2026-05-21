@@ -1,10 +1,13 @@
+import Image from "next/image";
+
 export default function Hero() {
   return (
     <section className="neko-fade-in rounded-3xl overflow-hidden mb-8 bg-gradient-to-br from-amber-100 via-pink-100 to-rose-200 border border-border">
       <div className="px-6 py-12 sm:px-10 sm:py-16 text-center">
         <p className="text-sm font-semibold tracking-wide uppercase text-accent">The home for cat people</p>
-        <h1 className="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight">
-          NekoClub <span aria-hidden>🐱</span>
+        <h1 className="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight inline-flex items-center justify-center gap-2">
+          NekoClub
+          <Image src="/cat-cursor.svg" alt="" width={44} height={44} aria-hidden priority className="w-9 h-9 sm:w-11 sm:h-11" />
         </h1>
         <p className="mt-3 max-w-xl mx-auto opacity-70">
           An AI-curated cat feed, worldwide cat news, recreated Japanese stories, games,

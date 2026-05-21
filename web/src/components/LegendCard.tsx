@@ -13,6 +13,16 @@ export default function LegendCard({ legend }: { legend: Legend }) {
         </div>
       </div>
       <p className="text-sm opacity-75 mt-1">{legend.blurb}</p>
+      {legend.source_url && (
+        <a
+          href={legend.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 text-sm text-pink-600 dark:text-pink-300 hover:underline w-fit"
+        >
+          Learn more →
+        </a>
+      )}
     </article>
   );
 }
