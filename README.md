@@ -9,7 +9,7 @@ The two halves share **only the Supabase schema** — there is no API between th
 
 | Surface | What it shows |
 |---|---|
-| **Photo Feed** (`/`) | Cat photos (TheCatAPI), scored by AI for virality, safety, and family-friendliness. |
+| **Photo Feed** (`/`) | Cat photos (TheCatAPI) + embedded Pinterest pins, scored by AI for virality, safety, and family-friendliness. |
 | **Videos** (`/videos`) | Embedded YouTube + TikTok + Instagram cat clips, same AI scoring. (The Living Feed is split from `/` by `media_type`.) |
 | **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. Each card shows a decorative cat photo (TheCatAPI, fail-soft). |
 | **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). Each article shows a decorative cat photo (TheCatAPI, fail-soft). |
@@ -125,6 +125,7 @@ web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLangua
 - Default news source: Google News search for "cats" — override with `NEWS_RSS_URL` in `.env`.
 - Cat **TikTok** embeds: set `TIKTOK_VIDEO_URLS` (comma-separated video URLs) in `.env`; unset = TikTok skipped. They appear on `/videos`.
 - Cat **Instagram** embeds: set `INSTAGRAM_POST_URLS` (comma-separated post/reel URLs) in `.env`; defaults to one @nala_cat post. Keyless (we build the embed blockquote; no Meta token). Also on `/videos`.
+- Cat **Pinterest** pins: set `PINTEREST_PIN_URLS` (comma-separated pin URLs) in `.env`; defaults to one cat pin. Keyless `embedPin` widget (`pinit.js`). Pins are images, so they appear on the **Photo Feed** (`/`).
 - LLM via **Adesso AI Hub** (LangChain `ChatOpenAI`). Model set by `AIHUB_MODEL`; optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` to use different models for scoring vs. writing.
 
 ## Going live

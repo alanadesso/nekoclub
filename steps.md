@@ -76,7 +76,7 @@ The workflow [`.github/workflows/refresh.yml`](./.github/workflows/refresh.yml) 
 
 ---
 
-## 4. (Optional) Embed cat TikToks & Instagram posts
+## 4. (Optional) Embed cat TikToks, Instagram posts & Pinterest pins
 
 The `scout` agent embeds any **TikTok** video URLs you give it (keyless oEmbed): set
 `TIKTOK_VIDEO_URLS` (comma-separated) in `.env` and/or as a CI secret, then run `make scout`.
@@ -85,5 +85,9 @@ Leave it unset to skip TikTok.
 **Instagram** works the same way via `INSTAGRAM_POST_URLS` (comma-separated post/reel URLs) —
 keyless, since we build the embed blockquote ourselves rather than using Instagram's
 token-gated oEmbed API. It **defaults to one @nala_cat post** so the tab isn't empty; override
-with your own cat URLs. Both appear on the **/videos** tab (Instagram renders client-side via
-`embed.js`; if a post is removed it falls back to a "View on Instagram" link).
+with your own cat URLs. TikTok + Instagram appear on the **/videos** tab (Instagram renders
+client-side via `embed.js`; if a post is removed it falls back to a "View on Instagram" link).
+
+**Pinterest** uses `PINTEREST_PIN_URLS` (comma-separated pin URLs) — keyless `embedPin` widget
+hydrated by `pinit.js`, **defaulting to one cat pin**. Pins are images, so they appear on the
+**Photo Feed** (`/`) alongside the cat photos, not on /videos.

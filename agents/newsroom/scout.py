@@ -50,6 +50,18 @@ INSTAGRAM_URLS = [
 ]
 _IG_RE = re.compile(r"instagram\.com/(?:[^/]+/)?(p|reel|tv)/([\w-]+)")
 
+# Curated cat Pinterest pin URLs (comma-separated). We build Pinterest's keyless
+# "embedPin" widget anchor ourselves; pinit.js hydrates it client-side. Pins are
+# images, so they join the photo feed (/). Defaults to one cat pin out of the box.
+PINTEREST_URLS = [
+    u.strip()
+    for u in os.environ.get(
+        "PINTEREST_PIN_URLS", "https://www.pinterest.com/pin/838795499329477527/"
+    ).split(",")
+    if u.strip()
+]
+_PIN_RE = re.compile(r"pinterest\.[\w.]+/pin/(?:[\w-]*-)?(\d+)")
+
 
 def _upsert(rows: list[dict]) -> None:
     if rows:
@@ -182,12 +194,46 @@ def scout_instagram() -> int:
     return len(rows)
 
 
+def scout_pinterest() -> int:
+    """Curated cat Pinterest pins -> keyless "embedPin" widget anchors.
+
+    Pins are images, so they're stored as media_type='image' and join the photo
+    feed (/). pinit.js hydrates the anchor client-side. Set PINTEREST_PIN_URLS to
+    override the default cat pin.
+    """
+    rows: list[dict] = []
+    for url in PINTEREST_URLS:
+        match = _PIN_RE.search(url)
+        if not match:
+            print(f"  ! skipped a pinterest (no pin id): {url}")
+            continue
+        pin_id = match.group(1)
+        permalink = f"https://www.pinterest.com/pin/{pin_id}/"
+        embed_html = (
+            f'<a data-pin-do="embedPin" data-pin-width="medium" href="{permalink}"></a>'
+        )
+        rows.append(
+            {
+                "source": "pinterest",
+                "external_id": pin_id,
+                "title": "Cat on Pinterest",
+                "url": permalink,
+                "thumbnail": None,
+                "media_type": "image",
+                "embed_html": embed_html,
+            }
+        )
+    _upsert(rows)
+    return len(rows)
+
+
 def main() -> None:
     for label, fn in (
         ("images", scout_images),
         ("videos", scout_videos),
         ("tiktok", scout_tiktok),
         ("instagram", scout_instagram),
+        ("pinterest", scout_pinterest),
     ):
         try:
             n = fn()

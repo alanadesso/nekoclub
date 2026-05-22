@@ -1,3 +1,4 @@
+import Script from "next/script";
 import ContentCard from "@/components/ContentCard";
 import Hero from "@/components/Hero";
 import AffiliateCard, { type AffiliateProduct } from "@/components/AffiliateCard";
@@ -16,6 +17,8 @@ export default async function Home() {
   const feed = await getScoredFeed("image");
   return (
     <>
+      {/* Hydrates any Pinterest "embedPin" anchors in the feed (cat Pins are images). */}
+      <Script src="//assets.pinterest.com/js/pinit.js" strategy="lazyOnload" />
       <Hero />
       <section>
         <h2 className="text-2xl font-bold mb-1">Photo Feed</h2>
