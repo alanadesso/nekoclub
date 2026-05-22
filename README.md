@@ -17,14 +17,15 @@ The two halves share **only the Supabase schema** — there is no API between th
 | **Cat Age Calculator** (`/cat-years`) | Cat years → human years + life stage. No database. |
 | **Can Cats Eat This?** (`/can-cats-eat`) | Search a food → safe / caution / toxic. Not vet advice. No database. |
 | **Body Language Decoder** (`/body-language`) | What a cat's tail, ears, eyes, posture, and sounds mean. No database. |
-| **Legends & Culture** (`/legends`) | Cat myth, internet-famous cats, record-holders, *Cats* the musical, cartoon icons. No database. |
-| **Cat Sounds** (`/sounds`) | A purr/meow/chirp/trill generator synthesised live with the Web Audio API. No database. |
+| **Legends & Culture** (`/legends`) | Cat myth, internet-famous cats, record-holders, *Cats* the musical, cartoon icons — with freely-licensed Wikimedia photos where one exists (emoji otherwise). No database. |
+| **Cat Sounds** (`/sounds`) | Real CC/CC0 cat recordings (Wikimedia Commons) + a synthesised purr/meow/chirp/trill generator (Web Audio API). No database. |
 | **Cat Quiz** (`/quiz`) | Trivia + a "which cat are you?" personality quiz, both shareable — randomised each play. No database. |
 | **Catdle** (`/catdle`) | A daily 5-letter cat-themed Wordle with a shareable emoji grid. No database. |
 | **Langfuse** | Every LLM call (scoring, translate, rewrite, news) is traced. |
 
-Warm light/dark theme toggle (header, top-right). Affiliate links and the social/newsletter/sign-in
-items are **placeholders**. See [`PROJECT.md`](PROJECT.md) for the spec and
+Warm light/dark theme toggle (header, top-right). Affiliate cards link to **real products** (not
+yet monetised — add a retailer tag in `web/src/lib/products.ts`); social/newsletter/sign-in items
+are still **placeholders**. See [`PROJECT.md`](PROJECT.md) for the spec and
 [`proposed_next_steps.md`](proposed_next_steps.md) for what's next.
 
 ---
@@ -119,7 +120,7 @@ web/src/app/{sitemap,robots}.ts           # SEO
 web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard,QuizBoard,LegendCard,
                     PurrPlayer,BreedPicker,CatAgeCalculator,FoodChecker,BodyLanguageGuide,
                     AffiliateCard,Hero,Footer,ThemeToggle}.tsx
-web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLanguage,catImages}.ts
+web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLanguage,catImages,products}.ts
 ```
 
 ## Content & licensing rules

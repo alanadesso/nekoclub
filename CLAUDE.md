@@ -55,7 +55,7 @@ web/src/app/{sitemap,robots}.ts                          # SEO
 web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard,QuizBoard,LegendCard,
                     PurrPlayer,BreedPicker,CatAgeCalculator,FoodChecker,BodyLanguageGuide,
                     AffiliateCard,Hero,Footer,ThemeToggle}.tsx
-web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLanguage,catImages}.ts
+web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLanguage,catImages,products}.ts
 ```
 
 ## Data contract (Supabase)
@@ -82,7 +82,7 @@ Changing this schema is a breaking change to both halves — call it out explici
 - Catdle uses **no DB** — words live in `web/src/lib/words.ts`.
 - The `/quiz`, `/legends`, `/sounds`, `/breeds`, `/cat-years`, `/can-cats-eat`, `/body-language` tabs are **client/static, no DB** — content curated (original wording) in `lib/{quiz,legends,breeds,catAge,foods,bodyLanguage}.ts`; cat sounds are synthesised via Web Audio (no audio files). Tool tabs may fetch decorative photos from **TheCatAPI** (keyless) via the **fail-soft** `lib/catImages.ts` helper — it returns `[]` on any error so a dead API never breaks a page; pages degrade to text-only. The `/japan` (`ArticleCard`) and `/news` (`NewsCard`) cards also show a decorative `getCatImages` photo on top via the same fail-soft path (the `articles`/`news` rows carry no image yet — see PROJECT.md for the future agent-picked-image step).
 - **Theme**: warm light + warm dark via a `.dark` class (class-based variant in `globals.css`); `ThemeToggle` + no-flash inline script in `layout.tsx`. Keep it clean/modern: **two tasteful, original cat cursors are allowed** — an idle cat head on `body` (`web/public/cat-cursor.svg`) and a cat paw on interactive elements (`web/public/cat-paw.svg`), both set in `globals.css` with native `auto`/`pointer` fallbacks (Safari ignores SVG cursors); text fields keep the text caret. The same cat-head mark is the site **logo** (next to the "NekoClub" wordmark in `layout.tsx` + `Hero.tsx`) and the **favicon** (`web/src/app/icon.svg`). Still **no copyrighted characters** (e.g. the actual Nyan Cat sprite) and **no animated cursor trails / kitschy easter eggs**.
-- **Affiliate** links are clearly-labelled placeholders (`AffiliateCard`, dummy `href`, `rel="sponsored nofollow"`); the `Footer` social/newsletter/sign-in items are placeholders too.
+- **Affiliate** cards (`AffiliateCard`) link to **real product pages** (data in `lib/products.ts`) with freely-licensed representative images and `rel="sponsored nofollow"` + a disclosure; **not yet monetised** (no retailer tag). The `Footer` social/newsletter/sign-in items are still placeholders.
 - **SEO/GEO**: per-page `metadata`, root JSON-LD (`WebSite`), `app/sitemap.ts` + `app/robots.ts`. Render JSON-LD as a `<script type="application/ld+json">{string}</script>` text child (no raw-HTML injection).
 
 ## Guardrails (non-negotiable)

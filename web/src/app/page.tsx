@@ -1,17 +1,14 @@
 import Script from "next/script";
 import ContentCard from "@/components/ContentCard";
 import Hero from "@/components/Hero";
-import AffiliateCard, { type AffiliateProduct } from "@/components/AffiliateCard";
+import AffiliateCard from "@/components/AffiliateCard";
 import { getScoredFeed } from "@/lib/supabase";
+import { CAT_PRODUCTS } from "@/lib/products";
 
 // Server Component: read curated photo items server-side, highest virality first.
 export const dynamic = "force-dynamic";
 
-const RECOMMENDS: AffiliateProduct[] = [
-  { title: "Self-Cleaning Litter Box", blurb: "Less scooping, happier weekends.", priceHint: "$$$" },
-  { title: "Wand Teaser Toy", blurb: "Triggers the hunt — endless zoomies.", priceHint: "$" },
-  { title: "Window Perch Hammock", blurb: "Front-row seat for bird TV.", priceHint: "$$" },
-];
+const RECOMMENDS = CAT_PRODUCTS.slice(0, 3);
 
 export default async function Home() {
   const feed = await getScoredFeed("image");
@@ -42,7 +39,7 @@ export default async function Home() {
       <section className="mt-12">
         <h2 className="text-xl font-bold">Cat-parent picks</h2>
         <p className="opacity-60 mb-4 text-sm">
-          Gear our AI curators would paw at. Sample affiliate links — we may earn a commission.
+          Real, well-reviewed cat gear. Affiliate links — we may earn a commission (disclosure).
         </p>
         <div className="grid gap-4 sm:grid-cols-3">
           {RECOMMENDS.map((p) => (

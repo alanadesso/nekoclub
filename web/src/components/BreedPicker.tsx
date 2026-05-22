@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { BREEDS, LEVEL_NUM, type Breed, type Level } from "@/lib/breeds";
-import AffiliateCard, { type AffiliateProduct } from "@/components/AffiliateCard";
+import AffiliateCard from "@/components/AffiliateCard";
+import { CAT_PRODUCTS } from "@/lib/products";
 
 type Prefs = { activity?: Level; affection?: Level; grooming?: Level };
 
@@ -37,11 +38,7 @@ const QUESTIONS: { key: keyof Prefs; q: string; options: { label: string; value:
   },
 ];
 
-const GEAR: AffiliateProduct[] = [
-  { title: "Tall Cat Tree", blurb: "Climbing + scratching + a lookout perch in one.", priceHint: "$$" },
-  { title: "Interactive Wand Toy", blurb: "Burns energy and builds your bond.", priceHint: "$" },
-  { title: "De-shedding Brush", blurb: "Tames loose fur and hairballs.", priceHint: "$" },
-];
+const GEAR = CAT_PRODUCTS.slice(3, 6);
 
 function score(breed: Breed, prefs: Required<Prefs>): number {
   return -(["activity", "affection", "grooming"] as const).reduce(
@@ -53,9 +50,10 @@ function score(breed: Breed, prefs: Required<Prefs>): number {
 function BreedCard({ breed, match }: { breed: Breed; match?: boolean }) {
   return (
     <article className="rounded-xl border border-border bg-surface overflow-hidden hover:shadow-md transition flex flex-col">
-      <div className="relative aspect-video bg-black/5 dark:bg-white/5">
+      <div className="relative aspect-[4/3] bg-black/5 dark:bg-white/5">
         {breed.image ? (
-          <Image src={breed.image} alt={breed.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+          // object-contain shows the whole cat (no cropping); neutral box keeps cards even.
+          <Image src={breed.image} alt={breed.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-contain" />
         ) : (
           <div className="w-full h-full grid place-items-center text-4xl" aria-hidden>
             {breed.emoji}
@@ -139,7 +137,7 @@ export default function BreedPicker() {
 
       <h2 className="text-xl font-bold mt-10 mb-1">Recommended gear</h2>
       <p className="opacity-60 mb-4 text-sm">
-        Sample affiliate links — as an affiliate we may earn a commission. (Placeholders for now.)
+        Real, well-reviewed cat gear. Affiliate links — we may earn a commission (disclosure).
       </p>
       <div className="grid gap-4 sm:grid-cols-3">
         {GEAR.map((g) => (
