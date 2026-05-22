@@ -4,17 +4,19 @@ NekoClub is **live** at https://nekoclub.vercel.app (Next.js 16 on Vercel, Supab
 public). Everything in the original backlog is shipped except the items below. Ordered roughly by
 value / effort.
 
-## 1. Content & media polish (3 small PRs, planned)
-- **Legend images for every entry** + fix the not-cropped sizing. Myth/history already use PD/CC
-  Wikimedia photos; the rest (Garfield, Nyan, Hello Kitty…) would use Wikipedia images.
-  ⚠️ **Copyright caveat:** those are non-free — fine for a hobby site, but revisit (license or
-  revert to emoji) before any heavy public/commercial push, since the site is now public + headed
-  toward affiliate revenue.
-- **Real cat sounds** — replace/augment the synthesised Web-Audio sounds with CC/PD recordings from
-  Wikimedia Commons (verify each licence), with attribution; keep the synth as a fallback.
-- **Real affiliate products** — swap the placeholder cards for real cat-product links + images
-  (search-and-fill, non-affiliate at first); wire an Amazon Associates tag when you have one. Keep
-  the disclosure + `rel="sponsored nofollow"`.
+## 1. Content & media polish — ✅ DONE
+- **Legend images** — every entry that has a *freely-licensed* Wikimedia Commons image now shows one
+  (Tenniel's Cheshire Cat, Doré's Puss in Boots, PD Felix, real CC photos of Grumpy Cat / Lil Bub /
+  Maine Coons, CC photos of Hello Kitty / Doraemon / Tom & Jerry / *Cats* the musical real-world
+  displays). Copyright-safe: **no Wikipedia fair-use art** — entries with no relevant free image
+  (Maru, Nyan Cat, Garfield, Sylvester, Creme Puff, 'Memory', Cats 2019) stay emoji. Cropping fixed
+  (`object-contain`) on legends **and** breeds.
+- **Real cat sounds** — `/sounds` now plays real CC/CC0 Wikimedia recordings (a Siamese meow, a purr)
+  with attribution, alongside the synthesised set.
+- **Real affiliate products** — cards link to real product pages (Litter-Robot 4, Feandrea cat tree,
+  PetSafe Drinkwell, Go-Cat Da Bird, FURminator, K&H window bed) with freely-licensed representative
+  images. **Not yet monetised** — add an Amazon Associates / retailer tag to `href` in
+  `web/src/lib/products.ts`. Disclosure + `rel="sponsored nofollow"` kept.
 
 ## 2. Turn on the daily refresh (optional)
 Add the agent-side secrets to GitHub Actions and uncomment the `schedule:` cron in

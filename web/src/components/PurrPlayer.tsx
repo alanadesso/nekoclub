@@ -2,8 +2,30 @@
 
 import { useRef, useState } from "react";
 
-// Cat sounds synthesised in-browser with the Web Audio API — nothing is recorded
-// or downloaded, so there's nothing to license. Approximations, not field recordings.
+// Two sources: real CC/CC0 cat recordings from Wikimedia Commons (played via <audio>),
+// and approximations synthesised live with the Web Audio API (no files, nothing to license).
+const REAL: { label: string; emoji: string; url: string; credit: string; href: string }[] = [
+  {
+    label: "Real meow",
+    emoji: "🐱",
+    url: "https://upload.wikimedia.org/wikipedia/commons/8/81/Meow_of_a_Siamese_cat_-_freemaster2.wav",
+    credit: "CC0",
+    href: "https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav",
+  },
+  {
+    label: "Real purr",
+    emoji: "😻",
+    url: "https://upload.wikimedia.org/wikipedia/commons/e/ed/Jupey_purring.wav",
+    credit: "CC BY-SA 4.0",
+    href: "https://commons.wikimedia.org/wiki/File:Jupey_purring.wav",
+  },
+];
+
+function playClip(url: string) {
+  // Fail-soft: a blocked/failed play (autoplay policy, dead URL) just does nothing.
+  new Audio(url).play().catch(() => {});
+}
+
 export default function PurrPlayer() {
   const ctxRef = useRef<AudioContext | null>(null);
   const purrRef = useRef<{ stop: () => void } | null>(null);
@@ -95,13 +117,41 @@ export default function PurrPlayer() {
   );
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl">
-      <Btn onClick={togglePurr} on={purring}>
-        {purring ? "⏹ Purring…" : "😻 Purr"}
-      </Btn>
-      <Btn onClick={meow}>🐱 Meow</Btn>
-      <Btn onClick={chirp}>🐦 Chirp</Btn>
-      <Btn onClick={trill}>✨ Trill</Btn>
+    <div className="flex flex-col gap-8 max-w-xl">
+      <section>
+        <h2 className="font-semibold mb-1">Real recordings 🎙️</h2>
+        <p className="text-xs opacity-60 mb-3">Actual cat recordings, freely licensed from Wikimedia Commons.</p>
+        <div className="grid grid-cols-2 gap-3">
+          {REAL.map((r) => (
+            <div key={r.label} className="flex flex-col gap-1">
+              <Btn onClick={() => playClip(r.url)}>
+                {r.emoji} {r.label}
+              </Btn>
+              <a
+                href={r.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[10px] opacity-40 hover:underline w-fit"
+              >
+                {r.credit} · Wikimedia Commons
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="font-semibold mb-1">Synthesised ✨</h2>
+        <p className="text-xs opacity-60 mb-3">Generated live in your browser with the Web Audio API — no files.</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <Btn onClick={togglePurr} on={purring}>
+            {purring ? "⏹ Purring…" : "😻 Purr"}
+          </Btn>
+          <Btn onClick={meow}>🐱 Meow</Btn>
+          <Btn onClick={chirp}>🐦 Chirp</Btn>
+          <Btn onClick={trill}>✨ Trill</Btn>
+        </div>
+      </section>
     </div>
   );
 }

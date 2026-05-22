@@ -5,14 +5,15 @@ export default function LegendCard({ legend }: { legend: Legend }) {
   return (
     <article className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1 hover:shadow-md transition">
       {legend.image && (
-        // Freely-licensed Commons photo (PD/CC). Bleeds to the card edges.
-        <div className="relative -mx-4 -mt-4 mb-2 aspect-[16/10] overflow-hidden rounded-t-xl bg-black/5 dark:bg-white/5">
+        // Freely-licensed Commons image (PD/CC). object-contain shows it in full
+        // (never cropped); the neutral box keeps card heights consistent.
+        <div className="relative -mx-4 -mt-4 mb-2 aspect-[4/3] overflow-hidden rounded-t-xl bg-black/5 dark:bg-white/5">
           <Image
             src={legend.image}
             alt={legend.name}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover"
+            className="object-contain"
           />
         </div>
       )}
