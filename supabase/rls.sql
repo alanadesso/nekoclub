@@ -1,9 +1,5 @@
--- NekoClub — Row Level Security (PUBLIC-DEPLOY ONLY).
---
--- ⚠️ Do NOT run this for localhost PoC work. The PoC intentionally leaves RLS
--- OFF (see schema.sql). Apply this file ONLY when you are about to expose the
--- Supabase anon key publicly (e.g. a Vercel deploy). See RLS.md for the why,
--- how-to-apply, how-to-verify, and rollback.
+-- NekoClub — Row Level Security. APPLIED in production (the site is public).
+-- See README "Row Level Security" for the why, how-to-apply/verify, and rollback.
 --
 -- Safe by design:
 --   • The web app reads with the ANON key (SELECT only) → covered by the read

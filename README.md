@@ -1,108 +1,118 @@
 # NekoClub 🐱
 
-A minimal, **localhost-only** proof-of-concept for an agent-curated cat site.
+An agent-curated cat site. **Live: https://nekoclub.vercel.app**
 
 - **Python agents** fetch and score cat content into Supabase, summarise worldwide cat news, and recreate a Japanese cat post as an original English article.
-- A **Next.js app** reads those rows and renders a curated feed, a news desk, a Japan Corner, and a daily cat word game.
+- A **Next.js 16 app** reads those rows and renders a curated feed, a news desk, a Japan Corner, cat tools, and a daily word game.
 
 The two halves share **only the Supabase schema** — there is no API between them.
 
 | Surface | What it shows |
 |---|---|
 | **Photo Feed** (`/`) | Cat photos (TheCatAPI) + embedded Pinterest pins, scored by AI for virality, safety, and family-friendliness. |
-| **Videos** (`/videos`) | Embedded YouTube + TikTok + Instagram cat clips, same AI scoring. (The Living Feed is split from `/` by `media_type`.) |
-| **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. Each card shows a decorative cat photo (TheCatAPI, fail-soft). |
-| **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). Each article shows a decorative cat photo (TheCatAPI, fail-soft). |
-| **Breed Picker** (`/breeds`) | Browse all cat breeds (mini-wiki with freely-licensed Wikimedia photos); answer 3 questions to rank them to your lifestyle. + placeholder affiliate gear. No database. |
-| **Cat Age Calculator** (`/cat-years`) | Convert cat years → human years and show the life stage (kitten → geriatric). No database. |
-| **Can Cats Eat This?** (`/can-cats-eat`) | Search a food to see if it's safe, caution, or toxic for cats — not vet advice. No database. |
+| **Videos** (`/videos`) | Embedded YouTube + TikTok + Instagram cat clips, same AI scoring. (The feed is split from `/` by `media_type`.) |
+| **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. Decorative cat photo per card (TheCatAPI, fail-soft). |
+| **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). |
+| **Breed Picker** (`/breeds`) | Browse all cat breeds (mini-wiki with freely-licensed Wikimedia photos); answer 3 questions to rank them to your lifestyle. No database. |
+| **Cat Age Calculator** (`/cat-years`) | Cat years → human years + life stage. No database. |
+| **Can Cats Eat This?** (`/can-cats-eat`) | Search a food → safe / caution / toxic. Not vet advice. No database. |
 | **Body Language Decoder** (`/body-language`) | What a cat's tail, ears, eyes, posture, and sounds mean. No database. |
-| **Legends & Culture** (`/legends`) | Cat myth, internet-famous cats, record-holders, the *Cats* musical, and cartoon icons. Historical entries show freely-licensed (PD/CC) Wikimedia photos; copyrighted ones stay emoji. No database. |
+| **Legends & Culture** (`/legends`) | Cat myth, internet-famous cats, record-holders, *Cats* the musical, cartoon icons. No database. |
 | **Cat Sounds** (`/sounds`) | A purr/meow/chirp/trill generator synthesised live with the Web Audio API. No database. |
-| **Cat Quiz** (`/quiz`) | Trivia + a "which cat are you?" personality quiz, both shareable — questions are randomised each play. No database. |
+| **Cat Quiz** (`/quiz`) | Trivia + a "which cat are you?" personality quiz, both shareable — randomised each play. No database. |
 | **Catdle** (`/catdle`) | A daily 5-letter cat-themed Wordle with a shareable emoji grid. No database. |
 | **Langfuse** | Every LLM call (scoring, translate, rewrite, news) is traced. |
 
-The site has a **warm light/dark theme toggle** (header, top-right). Affiliate links and the
-social/newsletter/sign-in items are **placeholders** for now.
+Warm light/dark theme toggle (header, top-right). Affiliate links and the social/newsletter/sign-in
+items are **placeholders**. See [`PROJECT.md`](PROJECT.md) for the spec and
+[`proposed_next_steps.md`](proposed_next_steps.md) for what's next.
 
 ---
 
-## Prerequisites
+## Quickstart (local dev)
 
-- **uv** (Python 3.12 toolchain) — `curl -LsSf https://astral.sh/uv/install.sh | sh`
-- **Node 20+** with **pnpm** — `corepack enable && corepack prepare pnpm@latest --activate`
-- Free accounts: **Supabase** and **Langfuse**, plus **Adesso AI Hub** access (base URL + API key) for the LLM calls.
-  TheCatAPI and YouTube need no key.
+**Prerequisites:** **uv** (Python 3.12) · **Node 20+** with **pnpm** (`corepack enable`) · free
+**Supabase** + **Langfuse** accounts + **Adesso AI Hub** access. TheCatAPI / YouTube / TikTok /
+Instagram / Pinterest need no key.
 
-## 1. Database
+1. **Database** — create a Supabase project, open the SQL Editor, run
+   [`supabase/schema.sql`](supabase/schema.sql) (creates `items`, `item_scores`, `articles`, `news`).
+2. **Secrets** — `cp .env.example .env` and fill it in (one shared root `.env`, gitignored — see
+   [Environment variables](#environment-variables) below).
+3. **Run** — from the repo root the `Makefile` wraps everything:
+   ```bash
+   make setup     # uv sync + pnpm install
+   make agents    # scout -> judge -> japan -> news, in order
+   make web       # Next.js dev server at http://localhost:3000
+   make lint      # ruff check + format (agents)
+   # individual: make scout | judge | japan | news
+   ```
+   Each agent is idempotent (safe to re-run) and fails soft (one bad feed won't abort the run).
 
-1. Create a free project at [supabase.com](https://supabase.com).
-2. Open the project's **SQL Editor** and run the contents of [`supabase/schema.sql`](supabase/schema.sql).
-   This creates `items`, `item_scores`, `articles`, and `news`.
+---
 
-## 2. Configure secrets
+## Environment variables
 
-There is **one** secrets file at the repo root, `.env` (gitignored), shared by both
-halves — the agents load it directly, and the web app loads it in `next.config.ts`.
+One shared root **`.env`** (gitignored), read by the agents and by the web app
+(`web/next.config.ts`). Copy [`.env.example`](.env.example) — content-source URLs ship with real
+working defaults. **Never commit real values or expose the service key client-side.**
 
-```bash
-cp .env.example .env   # then fill in the blanks
-```
+| Variable | Sensitivity | Notes |
+|---|---|---|
+| `SUPABASE_URL` | public | `https://wpkvoxvhyskfrqllazwr.supabase.co` |
+| `SUPABASE_ANON_KEY` | public | web reads with it; ships to the browser (read-only under RLS) |
+| `SUPABASE_SERVICE_KEY` | **secret** | agents write; **bypasses RLS** — never in Vercel/the client |
+| `AIHUB_BASE_URL` / `AIHUB_API_KEY` / `AIHUB_MODEL` | key is **secret** | Adesso AI Hub (OpenAI-compatible); optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` |
+| `LANGFUSE_PUBLIC_KEY` / `LANGFUSE_SECRET_KEY` / `LANGFUSE_HOST` | secret key | tracing |
+| `YOUTUBE_CHANNEL_ID` · `JAPAN_RSS_URL` · `NEWS_RSS_URL` · `TIKTOK_VIDEO_URLS` · `INSTAGRAM_POST_URLS` · `PINTEREST_PIN_URLS` | public | content sources; real defaults baked in — edit to change |
 
-| Variable | Where to find it |
-|---|---|
-| `SUPABASE_URL` | Supabase → Settings → API → Project URL |
-| `SUPABASE_SERVICE_KEY` | same page → **service_role** key (agents write) |
-| `SUPABASE_ANON_KEY` | same page → **anon** key (web reads) |
-| `AIHUB_BASE_URL`, `AIHUB_API_KEY`, `AIHUB_MODEL` | your Adesso AI Hub access (OpenAI-compatible endpoint) |
-| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST` | cloud.langfuse.com → project settings |
+**Where each goes:** local `.env` = the full set · **Vercel** = only `SUPABASE_URL` + `SUPABASE_ANON_KEY`
+· **GitHub Actions secrets** (for the cron) = the agent-side set (`SUPABASE_*`, `AIHUB_*`, `LANGFUSE_*`,
+optional `*_URLS`).
 
-## 3. Run the agents (manually, in order — there is no scheduler)
+---
 
-From the repo root, the `Makefile` wraps everything:
+## Deployment (Vercel) — live
 
-```bash
-make setup     # uv sync + pnpm install
-make agents    # runs scout -> judge -> japan -> news, in order
-make web       # Next.js dev server at http://localhost:3000
-# or individually: make scout | make judge | make japan | make news | make lint
-```
+Deployed at **https://nekoclub.vercel.app** (public; safe because RLS is on). Set up via the Vercel
+dashboard (the connector can't set env/root/protection):
 
-Equivalently, by hand:
+- **Root Directory:** `web`. **Framework:** Next.js — pinned in [`web/vercel.json`](web/vercel.json)
+  (`{"framework":"nextjs"}`). *Gotcha:* without that, the import detected `framework: null` and every
+  route 404'd despite a clean build.
+- **Env vars:** `SUPABASE_URL` + `SUPABASE_ANON_KEY` only (never the service key). `next.config.ts`
+  guards `process.loadEnvFile`, so the missing root `.env` on Vercel is fine.
+- **Auto-deploys** from `main`. **Visibility:** public; for private, turn on
+  Settings → Deployment Protection → Vercel Authentication.
 
-```bash
-cd agents && uv sync
-uv run python -m newsroom.scout   # TheCatAPI images + 1 YouTube channel -> items
-uv run python -m newsroom.judge   # score items -> item_scores
-uv run python -m newsroom.japan   # recreate 1 Japanese post -> articles
-uv run python -m newsroom.news    # summarise worldwide cat news -> news
-```
+## Row Level Security
 
-Each agent is idempotent (safe to re-run) and fails soft (one bad feed won't abort the run).
-Lint with `make lint`.
+RLS is **ON** (applied 2026-05-22). [`supabase/rls.sql`](supabase/rls.sql) enables RLS on all four
+tables with **public read-only** policies for `anon`/`authenticated`; the **service_role** key
+(agents) bypasses RLS, so writes keep working. Required before exposing the anon key publicly.
 
-## 4. Run the web app
+- **Apply / re-apply:** paste `supabase/rls.sql` in the Supabase SQL Editor (idempotent).
+- **Verify:** anon `select` returns rows; anon `insert` is rejected with an RLS error; agents still write.
+- **Rollback:** `alter table <t> disable row level security;` for each of `items`, `item_scores`,
+  `articles`, `news`.
 
-```bash
-make web          # (or: cd web && pnpm install && pnpm dev)
-```
+## Daily content refresh (scaffolded, OFF)
 
-You should see a scored cat feed with embedded YouTube videos at `/`, wholesome cat
-news at `/news`, one original English post linking its Japanese source at `/japan`,
-and a playable game at `/catdle`. LLM calls appear as traces in your Langfuse dashboard.
+[`.github/workflows/refresh.yml`](.github/workflows/refresh.yml) runs `scout → judge → japan → news`.
+It's **manual-only** (`workflow_dispatch`) until you uncomment the `schedule:` cron. To enable: add the
+agent-side secrets (above) under GitHub → Settings → Secrets → Actions, test via *Run workflow*, then
+uncomment the cron.
 
 ---
 
 ## Repo structure
 
 ```
-Makefile                                  # make agents / scout / judge / japan / news / web
-steps.md                                  # go-live runbook (RLS apply, Vercel deploy, cron)
-supabase/schema.sql                       # the contract (items, item_scores, articles, news)
-supabase/{rls.sql,RLS.md}                 # row-level security (apply before any deploy)
-.github/workflows/refresh.yml             # daily agent refresh — SCAFFOLD ONLY, not activated
+Makefile                                  # make agents / scout / judge / japan / news / web / lint
+supabase/{schema.sql,rls.sql}             # the contract + row-level security
+.github/workflows/refresh.yml             # daily agent refresh — scaffold only, not activated
 agents/newsroom/{clients,scout,judge,japan,news}.py
+web/vercel.json                           # framework: nextjs
 web/src/app/{page,videos,news,japan,catdle,quiz,legends,sounds,breeds,
              cat-years,can-cats-eat,body-language}/page.tsx
 web/src/app/{sitemap,robots}.ts           # SEO
@@ -114,20 +124,9 @@ web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLangua
 
 ## Content & licensing rules
 
-- **Embeds + licensed APIs only** — never scrape-and-rehost images/videos/article bodies. Link out for RSS; embed (don't download) video.
-- **Japanese posts are recreated, not republished** — original English wording that cites and links the source.
-- AI blurbs and titles are original wording, never copied source text.
-
-## Configuration knobs
-
-- Default YouTube channel: `"I am Maru."` — override with `YOUTUBE_CHANNEL_ID` in `.env`.
-- Default Japanese feed: the `猫だらけ` blog — override with `JAPAN_RSS_URL` in `.env`.
-- Default news source: Google News search for "cats" — override with `NEWS_RSS_URL` in `.env`.
-- Cat **TikTok** embeds: set `TIKTOK_VIDEO_URLS` (comma-separated video URLs) in `.env`; defaults to one @orange.cat899 video. They appear on `/videos`.
-- Cat **Instagram** embeds: set `INSTAGRAM_POST_URLS` (comma-separated post/reel URLs) in `.env`; defaults to one @nala_cat post. Keyless (we build the embed blockquote; no Meta token). Also on `/videos`.
-- Cat **Pinterest** pins: set `PINTEREST_PIN_URLS` (comma-separated pin URLs) in `.env`; defaults to one cat pin. Keyless `embedPin` widget (`pinit.js`). Pins are images, so they appear on the **Photo Feed** (`/`).
-- LLM via **Adesso AI Hub** (LangChain `ChatOpenAI`). Model set by `AIHUB_MODEL`; optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` to use different models for scoring vs. writing.
-
-## Going live
-
-To put NekoClub online, follow [`steps.md`](steps.md): **apply Supabase RLS** (`supabase/rls.sql`) → **deploy the web app to Vercel** (private first) → optionally **activate the daily refresh** (the `.github/workflows/refresh.yml` schedule is committed but commented out). The agents still run by hand locally; auth and Docker remain out of scope.
+- **Embeds + licensed APIs only** — never scrape-and-rehost images/videos/article bodies. Link out
+  for RSS; embed (don't download) video. Social embeds (YouTube/TikTok/Instagram/Pinterest) are
+  keyless official widgets.
+- **Japanese posts are recreated, not republished** — original English wording that cites + links the source.
+- AI blurbs/titles/summaries are original wording, never copied source text.
+- Breed/legend images are freely-licensed (PD/CC) Wikimedia photos with attribution.
