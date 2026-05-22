@@ -26,8 +26,9 @@ Full detail — what it does, verify, rollback — is in
 Record here once done:
 
 ```
-RLS applied on: __________  (project ref wpkvoxvhyskfrqllazwr)
-Verified: anon read OK / anon write blocked / service write OK
+RLS applied on: 2026-05-22  (project ref wpkvoxvhyskfrqllazwr, via Supabase MCP)
+Verified: anon read OK (200) / anon write blocked (401 RLS) / service bypasses RLS (agents unaffected)
+Security advisor: clean (0 rls_disabled lints); rows preserved (items 89, item_scores 89, articles 1, news 9)
 ```
 
 ---
