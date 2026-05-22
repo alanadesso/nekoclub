@@ -17,8 +17,9 @@ Every value NekoClub needs, grouped by **where it goes**. Fill these in the righ
 | `LANGFUSE_SECRET_KEY` | **SECRET** | |
 | `LANGFUSE_HOST` | low | e.g. `https://cloud.langfuse.com` |
 
-Optional source overrides (all low-sensitivity): `YOUTUBE_CHANNEL_ID`, `JAPAN_RSS_URL`,
-`NEWS_RSS_URL`, `TIKTOK_VIDEO_URLS`, `INSTAGRAM_POST_URLS`, `PINTEREST_PIN_URLS`.
+Content sources (all low-sensitivity, all keyless): `YOUTUBE_CHANNEL_ID`, `JAPAN_RSS_URL`,
+`NEWS_RSS_URL`, `TIKTOK_VIDEO_URLS`, `INSTAGRAM_POST_URLS`, `PINTEREST_PIN_URLS`. These now ship
+with **real working defaults** in `.env.example` (and the agents) — edit to change, not required.
 
 ---
 
