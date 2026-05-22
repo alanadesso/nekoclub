@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { BREEDS, LEVEL_NUM, type Breed, type Level } from "@/lib/breeds";
 import AffiliateCard, { type AffiliateProduct } from "@/components/AffiliateCard";
 
@@ -49,13 +50,55 @@ function score(breed: Breed, prefs: Required<Prefs>): number {
   );
 }
 
+function BreedCard({ breed, match }: { breed: Breed; match?: boolean }) {
+  return (
+    <article className="rounded-xl border border-border bg-surface overflow-hidden hover:shadow-md transition flex flex-col">
+      <div className="relative aspect-video bg-black/5 dark:bg-white/5">
+        {breed.image ? (
+          <Image src={breed.image} alt={breed.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+        ) : (
+          <div className="w-full h-full grid place-items-center text-4xl" aria-hidden>
+            {breed.emoji}
+          </div>
+        )}
+        {match && (
+          <span className="absolute top-2 left-2 rounded-full bg-accent text-white text-[10px] font-semibold px-2 py-0.5">
+            Top match
+          </span>
+        )}
+      </div>
+      <div className="p-4 flex flex-col gap-1">
+        <div className="flex items-center gap-1.5">
+          <span aria-hidden>{breed.emoji}</span>
+          <h3 className="font-semibold leading-tight">{breed.name}</h3>
+        </div>
+        <p className="text-[10px] uppercase tracking-wide opacity-50">{breed.origin}</p>
+        <p className="text-sm opacity-75 mt-1">{breed.blurb}</p>
+        <div className="flex flex-wrap gap-1.5 mt-2 text-[10px]">
+          <span className="rounded-full bg-black/5 dark:bg-white/10 px-2 py-0.5">energy: {breed.activity}</span>
+          <span className="rounded-full bg-black/5 dark:bg-white/10 px-2 py-0.5">affection: {breed.affection}</span>
+          <span className="rounded-full bg-black/5 dark:bg-white/10 px-2 py-0.5">grooming: {breed.grooming}</span>
+        </div>
+        {breed.imageCredit && (
+          <a href={breed.image} target="_blank" rel="noopener noreferrer" className="text-[10px] opacity-40 hover:underline w-fit mt-1">
+            📷 {breed.imageCredit} · Wikimedia
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
 export default function BreedPicker() {
   const [prefs, setPrefs] = useState<Prefs>({});
   const complete = prefs.activity && prefs.affection && prefs.grooming;
 
-  const matches = complete
-    ? [...BREEDS].sort((a, b) => score(b, prefs as Required<Prefs>) - score(a, prefs as Required<Prefs>)).slice(0, 3)
-    : [];
+  // Always show every breed. When the picker is complete, sort best matches
+  // first and badge the top 3; otherwise keep the natural order.
+  const ranked = complete
+    ? [...BREEDS].sort((a, b) => score(b, prefs as Required<Prefs>) - score(a, prefs as Required<Prefs>))
+    : BREEDS;
+  const topMatches = complete ? new Set(ranked.slice(0, 3).map((b) => b.name)) : new Set<string>();
 
   return (
     <div>
@@ -80,37 +123,29 @@ export default function BreedPicker() {
         ))}
       </div>
 
-      {complete && (
-        <div className="mt-10 neko-fade-in">
-          <h2 className="text-xl font-bold mb-3">Your top matches</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {matches.map((b) => (
-              <article key={b.name} className="rounded-xl border border-border bg-surface p-4 hover:shadow-md transition">
-                <div className="text-3xl" aria-hidden>
-                  {b.emoji}
-                </div>
-                <h3 className="font-semibold mt-1">{b.name}</h3>
-                <p className="text-[10px] uppercase tracking-wide opacity-50">{b.origin}</p>
-                <p className="text-sm opacity-75 mt-1">{b.blurb}</p>
-                <div className="flex gap-1.5 mt-2 text-[10px]">
-                  <span className="rounded-full bg-black/5 px-2 py-0.5">energy: {b.activity}</span>
-                  <span className="rounded-full bg-black/5 px-2 py-0.5">affection: {b.affection}</span>
-                </div>
-              </article>
-            ))}
-          </div>
+      <h2 className="text-xl font-bold mt-10 mb-1">
+        {complete ? "Your matches, best first" : "All cat breeds"}
+      </h2>
+      <p className="opacity-60 mb-4 text-sm">
+        {complete
+          ? "Ranked to your answers — but every breed is here to browse."
+          : "Browse the full line-up, or answer above to rank them to your lifestyle."}
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 neko-fade-in">
+        {ranked.map((b) => (
+          <BreedCard key={b.name} breed={b} match={topMatches.has(b.name)} />
+        ))}
+      </div>
 
-          <h2 className="text-xl font-bold mt-10 mb-1">Recommended gear</h2>
-          <p className="opacity-60 mb-4 text-sm">
-            Sample affiliate links — as an affiliate we may earn a commission. (Placeholders for now.)
-          </p>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {GEAR.map((g) => (
-              <AffiliateCard key={g.title} product={g} />
-            ))}
-          </div>
-        </div>
-      )}
+      <h2 className="text-xl font-bold mt-10 mb-1">Recommended gear</h2>
+      <p className="opacity-60 mb-4 text-sm">
+        Sample affiliate links — as an affiliate we may earn a commission. (Placeholders for now.)
+      </p>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {GEAR.map((g) => (
+          <AffiliateCard key={g.title} product={g} />
+        ))}
+      </div>
     </div>
   );
 }
