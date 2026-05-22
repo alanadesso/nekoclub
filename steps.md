@@ -54,8 +54,14 @@ Protection. (Optional: set a real domain and update the hard-coded
 `metadataBase` for correct SEO/canonical URLs.)
 
 ```
-Vercel project: __________   First deployed: __________   Made public: __________
+Vercel project: nekoclub (team alanadessos-projects)   URL: https://nekoclub.vercel.app
+First deployed: 2026-05-22   Visibility: PUBLIC (anonymous) — safe because RLS is on
 ```
+
+> Gotcha hit during first deploy: the project imported with **Framework Preset = null**, so every
+> route 404'd despite a clean `next build`. Fixed permanently by committing `web/vercel.json` with
+> `{"framework":"nextjs"}` — future deploys auto-detect correctly. Env vars `SUPABASE_URL` +
+> `SUPABASE_ANON_KEY` are set in the Vercel dashboard (see [`ENV.md` §2](ENV.md)).
 
 ---
 
