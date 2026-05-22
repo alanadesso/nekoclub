@@ -13,7 +13,7 @@ The two halves share **only the Supabase schema** — there is no API between th
 | **Videos** (`/videos`) | Embedded YouTube + TikTok + Instagram cat clips, same AI scoring. (The Living Feed is split from `/` by `media_type`.) |
 | **News Desk** (`/news`) | Worldwide cat news (Google News), summarised by AI into original briefs — wholesome stories only, always linking the source. Each card shows a decorative cat photo (TheCatAPI, fail-soft). |
 | **Japan Corner** (`/japan`) | One Japanese cat blog post, recreated as an original English write-up that credits + links the source (never a verbatim translation). Each article shows a decorative cat photo (TheCatAPI, fail-soft). |
-| **Breed Picker** (`/breeds`) | Answer 3 questions → matched cat breeds (mini-wiki) + placeholder affiliate gear. No database. |
+| **Breed Picker** (`/breeds`) | Browse all cat breeds (mini-wiki with freely-licensed Wikimedia photos); answer 3 questions to rank them to your lifestyle. + placeholder affiliate gear. No database. |
 | **Cat Age Calculator** (`/cat-years`) | Convert cat years → human years and show the life stage (kitten → geriatric). No database. |
 | **Can Cats Eat This?** (`/can-cats-eat`) | Search a food to see if it's safe, caution, or toxic for cats — not vet advice. No database. |
 | **Body Language Decoder** (`/body-language`) | What a cat's tail, ears, eyes, posture, and sounds mean. No database. |
