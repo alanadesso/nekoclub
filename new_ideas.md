@@ -1,4 +1,8 @@
-- on next.js I have a button on the left for settings would like to remove it
-- also domain logo on the browser instead of next.js better a cat emoji (could be replaced with my logo later)
-- japan corner and legend need to have a link to the original content and more details
-- cat breed other than find your best breed, or shows breed wikis
+- cat breed should always shows all cat breeds
+- want to see tiktok render as well, use verified @orange.cat899
+- want to see see correct relavant picture for all items on legends place (for example Garfield, Nyan,...) and image should render the right size, i.e. not cutted
+- add real cat product link and product images instead of palceholders
+- add real cat sounds
+- source for images and sounds could be also wiki media
+- work on these features lways with feature-dev plugin
+- tell me clearly what needs to be done / still left to do from next_to_do.md, i.e. vercel and rls on supabase

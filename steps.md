@@ -78,9 +78,9 @@ The workflow [`.github/workflows/refresh.yml`](./.github/workflows/refresh.yml) 
 
 ## 4. (Optional) Embed cat TikToks, Instagram posts & Pinterest pins
 
-The `scout` agent embeds any **TikTok** video URLs you give it (keyless oEmbed): set
-`TIKTOK_VIDEO_URLS` (comma-separated) in `.env` and/or as a CI secret, then run `make scout`.
-Leave it unset to skip TikTok.
+The `scout` agent embeds **TikTok** videos via keyless oEmbed: it **defaults to one
+@orange.cat899 video**, or set `TIKTOK_VIDEO_URLS` (comma-separated) in `.env` and/or as a CI
+secret to use your own, then run `make scout`. Set it to an empty string to skip TikTok.
 
 **Instagram** works the same way via `INSTAGRAM_POST_URLS` (comma-separated post/reel URLs) —
 keyless, since we build the embed blockquote ourselves rather than using Instagram's
