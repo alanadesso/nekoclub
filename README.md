@@ -123,7 +123,7 @@ web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLangua
 - Default YouTube channel: `"I am Maru."` — override with `YOUTUBE_CHANNEL_ID` in `.env`.
 - Default Japanese feed: the `猫だらけ` blog — override with `JAPAN_RSS_URL` in `.env`.
 - Default news source: Google News search for "cats" — override with `NEWS_RSS_URL` in `.env`.
-- Cat **TikTok** embeds: set `TIKTOK_VIDEO_URLS` (comma-separated video URLs) in `.env`; unset = TikTok skipped. They appear on `/videos`.
+- Cat **TikTok** embeds: set `TIKTOK_VIDEO_URLS` (comma-separated video URLs) in `.env`; defaults to one @orange.cat899 video. They appear on `/videos`.
 - Cat **Instagram** embeds: set `INSTAGRAM_POST_URLS` (comma-separated post/reel URLs) in `.env`; defaults to one @nala_cat post. Keyless (we build the embed blockquote; no Meta token). Also on `/videos`.
 - Cat **Pinterest** pins: set `PINTEREST_PIN_URLS` (comma-separated pin URLs) in `.env`; defaults to one cat pin. Keyless `embedPin` widget (`pinit.js`). Pins are images, so they appear on the **Photo Feed** (`/`).
 - LLM via **Adesso AI Hub** (LangChain `ChatOpenAI`). Model set by `AIHUB_MODEL`; optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` to use different models for scoring vs. writing.

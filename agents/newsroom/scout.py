@@ -31,10 +31,16 @@ VIDEO_LIMIT = 5
 
 # Curated cat TikTok video URLs (comma-separated). No public RSS exists for a
 # TikTok creator, so we oEmbed specific video URLs the owner chooses. Keyless,
-# official embed (no scraping). Empty by default -> the source is skipped.
+# official embed (no scraping). Defaults to one @orange.cat899 video so /videos
+# shows a TikTok out of the box (parity with the Instagram/Pinterest defaults).
 TIKTOK_OEMBED = "https://www.tiktok.com/oembed"
 TIKTOK_URLS = [
-    u.strip() for u in os.environ.get("TIKTOK_VIDEO_URLS", "").split(",") if u.strip()
+    u.strip()
+    for u in os.environ.get(
+        "TIKTOK_VIDEO_URLS",
+        "https://www.tiktok.com/@orange.cat899/video/7467923733890534698",
+    ).split(",")
+    if u.strip()
 ]
 
 # Curated cat Instagram post/reel URLs (comma-separated). Instagram's oEmbed API
