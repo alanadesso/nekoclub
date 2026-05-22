@@ -8,6 +8,9 @@ in the repo; these steps activate it.
 > Ordering rule: **apply RLS before the first deploy.** The web app ships the Supabase
 > *anon* key to the browser, so the moment the site is reachable that key is public.
 
+> All variable names, values, and where each one goes live in **[`ENV.md`](ENV.md)** — this
+> file is just the procedure.
+
 ---
 
 ## 1. Apply Supabase RLS  *(required before any deploy)*
@@ -37,10 +40,8 @@ when the root `.env` exists (it won't on Vercel), and images are `unoptimized`.
 1. **Import the repo** at [vercel.com/new](https://vercel.com/new) →
    `alanadesso/nekoclub`.
 2. **Root Directory:** `web` (Vercel auto-detects Next.js 16).
-3. **Environment Variables** (Project → Settings → Environment Variables) — add **only**
-   the read-side keys; never the service key:
-   - `SUPABASE_URL`
-   - `SUPABASE_ANON_KEY`
+3. **Environment Variables** (Project → Settings → Environment Variables) — add **only** the
+   two read-side keys from [`ENV.md` §2](ENV.md); **never** the service key.
 4. **Deployment Protection** (Project → Settings → Deployment Protection): turn on
    **Vercel Authentication** (or a password) so only you/invitees can reach it.
 5. Deploy. Confirm `/`, `/videos`, `/news`, `/japan`, `/catdle` render with live data,
@@ -63,12 +64,7 @@ The workflow [`.github/workflows/refresh.yml`](./.github/workflows/refresh.yml) 
 `scout → judge → japan → news`. It is **manual-only** until you activate the schedule.
 
 1. **Add repo secrets** (GitHub → Settings → Secrets and variables → Actions → *New
-   repository secret*):
-   - Required: `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `AIHUB_BASE_URL`,
-     `AIHUB_API_KEY`, `AIHUB_MODEL`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`,
-     `LANGFUSE_HOST`.
-   - Optional: `YOUTUBE_CHANNEL_ID`, `JAPAN_RSS_URL`, `NEWS_RSS_URL`,
-     `TIKTOK_VIDEO_URLS`.
+   repository secret*) — the list is in [`ENV.md` §3](ENV.md).
 2. **Test it manually:** Actions tab → *refresh-content* → **Run workflow**. Confirm new
    rows in Supabase and traces in Langfuse.
 3. **Activate the daily schedule (only when you want it):** uncomment the `schedule:`
