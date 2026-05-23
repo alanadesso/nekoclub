@@ -45,15 +45,18 @@ export default async function AdoptionPlaceholder() {
   return (
     <section className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-bold mb-1">Adopt a Cat 🏠</h1>
-        <p className="opacity-60 text-sm">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Adopt a Cat 🏠
+        </p>
+        <h1 className="font-display text-3xl font-bold mb-2">Find your new best friend</h1>
+        <p className="text-foreground/70 text-sm">
           A location-aware finder powered by the Petfinder API is coming next.
           Until then, start here.
         </p>
       </header>
 
       {photo && (
-        <div className="relative w-full max-h-72 overflow-hidden rounded-xl border border-border">
+        <div className="dither-frame relative w-full max-h-72 overflow-hidden rounded-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={photo}
@@ -63,11 +66,11 @@ export default async function AdoptionPlaceholder() {
         </div>
       )}
 
-      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm">
+      <div className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-3 text-sm">
         ⚙️ <strong>Coming soon:</strong> live search by location and breed via the{" "}
         <a
           href="https://www.petfinder.com/developers/"
-          className="text-accent hover:underline"
+          className="font-semibold text-primary hover:underline"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -77,25 +80,25 @@ export default async function AdoptionPlaceholder() {
       </div>
 
       <div>
-        <h2 className="text-xl font-bold mb-3">Where to look right now</h2>
+        <h2 className="font-display text-2xl font-semibold mb-3">Where to look right now</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {DIRECT_LINKS.map((entry) => (
             <li
               key={entry.name}
-              className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5"
+              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">{entry.name}</span>
-                <span className="text-[11px] font-semibold uppercase tracking-wide rounded-full px-2 py-0.5 bg-accent/15 text-accent">
+                <span className="font-display text-lg font-semibold">{entry.name}</span>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] rounded-sm border border-border bg-primary/15 text-primary px-2 py-0.5">
                   {entry.region}
                 </span>
               </div>
-              <p className="text-sm opacity-75">{entry.blurb}</p>
+              <p className="text-sm text-foreground/75">{entry.blurb}</p>
               <a
                 href={entry.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm font-semibold text-accent hover:underline mt-auto pt-2"
+                className="text-sm font-semibold text-primary hover:underline mt-auto pt-2"
               >
                 Search adoptable cats →
               </a>
@@ -104,10 +107,10 @@ export default async function AdoptionPlaceholder() {
         </ul>
       </div>
 
-      <p className="text-xs opacity-50 mt-4">
+      <p className="font-mono text-xs text-foreground/55 mt-4">
         Adopting from a reputable shelter saves a life and is usually cheaper
         than buying. Avoid &ldquo;free to good home&rdquo; ads on classifieds —
-        they're one of the main ways animals end up in unsafe situations.
+        they&rsquo;re one of the main ways animals end up in unsafe situations.
       </p>
     </section>
   );

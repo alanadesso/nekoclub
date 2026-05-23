@@ -11,9 +11,9 @@ const URGENCY_META: Record<
   "vet-now" | "vet-today" | "watch-and-call",
   { label: string; className: string }
 > = {
-  "vet-now": { label: "Vet NOW", className: "bg-red-500/15 text-red-700 dark:text-red-300" },
-  "vet-today": { label: "Vet today", className: "bg-amber-500/15 text-amber-700 dark:text-amber-300" },
-  "watch-and-call": { label: "Watch & call", className: "bg-green-500/15 text-green-700 dark:text-green-300" },
+  "vet-now": { label: "Vet NOW", className: "bg-danger/15 text-danger border border-danger" },
+  "vet-today": { label: "Vet today", className: "bg-warning/15 text-warning border border-warning" },
+  "watch-and-call": { label: "Watch & call", className: "bg-success/15 text-success border border-success" },
 };
 
 const faqLd = {
@@ -33,38 +33,41 @@ export default function FirstAidPage() {
   return (
     <section className="flex flex-col gap-8">
       <header>
-        <h1 className="text-2xl font-bold mb-1">Cat First-Aid 🚨</h1>
-        <p className="opacity-60 text-sm">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Cat First-Aid 🚨
+        </p>
+        <h1 className="font-display text-3xl font-bold mb-2">Until you reach the vet</h1>
+        <p className="text-foreground/70 text-sm">
           Quick steps to keep your cat safe until you reach a vet.
         </p>
       </header>
 
-      <p className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm font-medium">
+      <p className="dither-hatch rounded-sm border-2 border-danger bg-danger/10 px-4 py-3 text-sm font-medium">
         🩺 {DISCLAIMER}
       </p>
 
       <div>
-        <h2 className="text-xl font-bold mb-4">Poison hotlines</h2>
+        <h2 className="font-display text-2xl font-semibold mb-4">Poison hotlines</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
           {POISON_HOTLINES.map((h) => (
             <li
               key={`${h.region}-${h.name}`}
-              className="rounded-xl border border-border bg-surface p-3 text-sm"
+              className="dither-frame rounded-md bg-surface p-3 text-sm"
             >
               <div className="flex items-center justify-between mb-0.5">
-                <span className="font-semibold">{h.name}</span>
-                <span className="text-[11px] font-semibold uppercase tracking-wide opacity-60">
+                <span className="font-display font-semibold">{h.name}</span>
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/60">
                   {h.region}
                 </span>
               </div>
-              <a href={`tel:${h.phone.replace(/\s+/g, "")}`} className="font-mono text-accent hover:underline">
+              <a href={`tel:${h.phone.replace(/\s+/g, "")}`} className="font-mono text-primary hover:underline">
                 {h.phone}
               </a>
               <a
                 href={h.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs opacity-60 hover:underline ml-2"
+                className="font-mono text-xs text-foreground/60 hover:underline ml-2"
               >
                 site →
               </a>
@@ -74,38 +77,38 @@ export default function FirstAidPage() {
       </div>
 
       <div>
-        <h2 className="text-xl font-bold mb-4">Emergencies</h2>
+        <h2 className="font-display text-2xl font-semibold mb-4">Emergencies</h2>
         <ul className="grid gap-4 sm:grid-cols-2">
           {EMERGENCIES.map((e) => {
             const u = URGENCY_META[e.urgency];
             return (
               <li
                 key={e.slug}
-                className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-2"
+                className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-2"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold flex items-center gap-1.5">
+                  <span className="font-display text-lg font-semibold flex items-center gap-1.5">
                     <span aria-hidden>{e.emoji}</span> {e.title}
                   </span>
-                  <span className={`text-[11px] font-semibold uppercase tracking-wide rounded-full px-2 py-0.5 ${u.className}`}>
+                  <span className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] rounded-sm px-2 py-0.5 ${u.className}`}>
                     {u.label}
                   </span>
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-wide opacity-50 font-semibold mb-1">
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/55 font-semibold mb-1">
                     Signs
                   </p>
-                  <ul className="text-sm opacity-80 list-disc pl-5">
+                  <ul className="text-sm text-foreground/80 list-disc pl-5">
                     {e.signs.map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <p className="text-xs uppercase tracking-wide opacity-50 font-semibold mb-1">
+                  <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/55 font-semibold mb-1">
                     What to do
                   </p>
-                  <ol className="text-sm opacity-80 list-decimal pl-5">
+                  <ol className="text-sm text-foreground/80 list-decimal pl-5">
                     {e.whatToDo.map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
@@ -113,10 +116,10 @@ export default function FirstAidPage() {
                 </div>
                 {e.whatNotToDo.length > 0 && (
                   <div>
-                    <p className="text-xs uppercase tracking-wide opacity-50 font-semibold mb-1">
+                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/55 font-semibold mb-1">
                       What NOT to do
                     </p>
-                    <ul className="text-sm opacity-80 list-disc pl-5">
+                    <ul className="text-sm text-foreground/80 list-disc pl-5">
                       {e.whatNotToDo.map((s, i) => (
                         <li key={i}>{s}</li>
                       ))}
@@ -130,15 +133,15 @@ export default function FirstAidPage() {
       </div>
 
       <div>
-        <h2 className="text-xl font-bold mb-4">First-aid kit checklist</h2>
+        <h2 className="font-display text-2xl font-semibold mb-4">First-aid kit checklist</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
           {KIT_ITEMS.map((k) => (
             <li
               key={k.item}
-              className="rounded-xl border border-border bg-surface p-3 text-sm flex flex-col"
+              className="dither-frame rounded-md bg-surface p-3 text-sm flex flex-col"
             >
-              <span className="font-semibold">{k.item}</span>
-              <span className="opacity-65 text-xs">{k.why}</span>
+              <span className="font-display font-semibold">{k.item}</span>
+              <span className="text-foreground/65 text-xs">{k.why}</span>
             </li>
           ))}
         </ul>

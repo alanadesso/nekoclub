@@ -25,12 +25,13 @@ export default async function JapanPage() {
   const photos = articles.length ? await getCatImages(articles.length) : [];
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">Japan Corner 🇯🇵</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Japan Corner</p>
+      <h1 className="font-display text-3xl font-bold mb-2">Recreated Japanese cat posts 🇯🇵</h1>
+      <p className="text-sm text-foreground/70 mb-6">
         Japanese cat posts, recreated as original English write-ups — always crediting the source.
       </p>
       {articles.length === 0 ? (
-        <p className="opacity-60">
+        <p className="text-foreground/65">
           No articles yet. Run the agent: <code>japan</code>.
         </p>
       ) : (

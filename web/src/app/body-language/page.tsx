@@ -21,8 +21,9 @@ export default async function BodyLanguagePage() {
   const photos = await getCatImages(SIGNAL_GROUPS.length);
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">Body Language Decoder 🐱</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Body Language</p>
+      <h1 className="font-display text-3xl font-bold mb-2">What your cat is telling you 🐱</h1>
+      <p className="text-sm text-foreground/70 mb-6">
         Tails, ears, eyes, posture, and sounds — here&apos;s what your cat is really saying.
       </p>
       <BodyLanguageGuide photos={photos} />

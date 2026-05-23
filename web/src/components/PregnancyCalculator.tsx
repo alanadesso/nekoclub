@@ -22,20 +22,20 @@ export default function PregnancyCalculator() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-xl border border-border bg-surface p-5 flex flex-col gap-4 max-w-md">
+      <div className="dither-frame rounded-md bg-surface p-5 flex flex-col gap-4 max-w-md">
         <label className="flex flex-col gap-2 text-sm font-medium">
           Approximate conception date
           <input
             type="date"
             value={conception}
             onChange={(e) => setConception(e.target.value)}
-            className="rounded-lg border border-border bg-background px-3 py-2 text-base"
+            className="rounded-sm border-2 border-border bg-background px-3 py-2 font-mono text-base focus:outline-none focus:border-primary"
           />
         </label>
         <div className="text-sm">
           <p>
             Expected due date:{" "}
-            <strong className="text-accent">
+            <strong className="font-display text-lg text-primary">
               {new Date(dueDate).toLocaleDateString(undefined, {
                 weekday: "long",
                 year: "numeric",
@@ -45,18 +45,18 @@ export default function PregnancyCalculator() {
             </strong>
           </p>
           {day >= 0 && day <= 67 && (
-            <p className="opacity-70 mt-1">
+            <p className="text-foreground/75 mt-1">
               Today is day <strong>{day}</strong> of pregnancy.
               {stage ? ` Stage: ${stage.title}.` : ""}
             </p>
           )}
           {day < 0 && (
-            <p className="opacity-70 mt-1">
+            <p className="text-foreground/75 mt-1">
               That conception date is in the future — preparing early!
             </p>
           )}
           {day > 67 && (
-            <p className="opacity-70 mt-1">
+            <p className="text-foreground/75 mt-1">
               That date is more than 67 days ago — the kittens should already
               have arrived. 🐾
             </p>
@@ -70,26 +70,26 @@ export default function PregnancyCalculator() {
           return (
             <li
               key={`${s.title}-${i}`}
-              className={`rounded-xl border bg-surface p-4 flex flex-col gap-2 ${
-                isCurrent ? "border-accent ring-2 ring-accent/40" : "border-border"
+              className={`dither-frame rounded-md bg-surface p-4 flex flex-col gap-2 ${
+                isCurrent ? "bg-primary/10" : ""
               }`}
             >
               <header className="flex items-center justify-between gap-2">
-                <span className="font-semibold">{s.title}</span>
-                <span className="text-[11px] opacity-60">{s.weekRange}</span>
+                <span className="font-display text-lg font-semibold">{s.title}</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/65">{s.weekRange}</span>
               </header>
-              <p className="text-sm opacity-80">{s.what}</p>
+              <p className="text-sm text-foreground/80">{s.what}</p>
               <div>
-                <p className="text-xs uppercase tracking-wide opacity-50 font-semibold mb-1">
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/55 font-semibold mb-1">
                   Signs
                 </p>
-                <ul className="text-sm opacity-80 list-disc pl-5">
+                <ul className="text-sm text-foreground/80 list-disc pl-5">
                   {s.signs.map((sig, j) => (
                     <li key={j}>{sig}</li>
                   ))}
                 </ul>
               </div>
-              <p className="text-xs italic opacity-70">Care: {s.care}</p>
+              <p className="font-mono text-xs italic text-foreground/70">Care: {s.care}</p>
             </li>
           );
         })}

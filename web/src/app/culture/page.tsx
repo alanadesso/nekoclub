@@ -75,8 +75,11 @@ const SECTIONS = [
 export default function CultureHub() {
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">Cats Everywhere 🌍</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+        Cats Everywhere 🌍
+      </p>
+      <h1 className="font-display text-3xl font-bold mb-2">Nine rabbit holes</h1>
+      <p className="text-foreground/70 mb-6 text-sm">
         Cats are absolutely everywhere — in our language, our paintings, our
         music, our science, our naval history, and yes, in heavy machinery.
         Nine little rabbit holes to fall down.
@@ -87,13 +90,13 @@ export default function CultureHub() {
           <li key={s.href}>
             <a
               href={s.href}
-              className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5 hover:border-accent hover:bg-accent/5 transition h-full"
+              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5 h-full hover:bg-primary/5 transition"
             >
               <span className="text-2xl" aria-hidden>
                 {s.emoji}
               </span>
-              <span className="font-semibold leading-tight">{s.title}</span>
-              <p className="text-sm opacity-70">{s.blurb}</p>
+              <span className="font-display text-lg font-semibold leading-tight">{s.title}</span>
+              <p className="text-sm text-foreground/70">{s.blurb}</p>
             </a>
           </li>
         ))}

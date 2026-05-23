@@ -63,7 +63,7 @@ export default function NameGenerator() {
         <select
           value={gender}
           onChange={(e) => setGender(e.target.value as NameGender | "any")}
-          className="rounded-lg border border-border bg-background px-3 py-2 text-sm"
+          className="rounded-sm border-2 border-border bg-background px-3 py-2 text-sm focus:outline-none focus:border-primary"
         >
           <option value="any">Any gender</option>
           <option value="boy">Boy</option>
@@ -72,7 +72,7 @@ export default function NameGenerator() {
         <select
           value={theme}
           onChange={(e) => setTheme(e.target.value as NameTheme | "any")}
-          className="rounded-lg border border-border bg-background px-3 py-2 text-sm"
+          className="rounded-sm border-2 border-border bg-background px-3 py-2 text-sm focus:outline-none focus:border-primary"
         >
           <option value="any">Any theme</option>
           {(Object.entries(THEME_LABELS) as [NameTheme, string][]).map(([key, label]) => (
@@ -84,7 +84,7 @@ export default function NameGenerator() {
         <select
           value={color}
           onChange={(e) => setColor(e.target.value as ColorFilter)}
-          className="rounded-lg border border-border bg-background px-3 py-2 text-sm"
+          className="rounded-sm border-2 border-border bg-background px-3 py-2 text-sm focus:outline-none focus:border-primary"
         >
           {COLOR_OPTIONS.map((c) => (
             <option key={c} value={c}>
@@ -95,24 +95,24 @@ export default function NameGenerator() {
         <button
           type="button"
           onClick={spin}
-          className="rounded-lg bg-accent text-white font-semibold px-4 py-2 hover:opacity-90 active:opacity-80 transition text-sm"
+          className="dither-frame rounded-md bg-primary text-white font-semibold px-4 py-2 text-sm"
         >
           🎲 Spin a name
         </button>
       </div>
 
       {spinnerName && (
-        <div className="rounded-2xl border-2 border-accent bg-accent/5 p-6 text-center">
-          <div className="text-xs uppercase tracking-wide opacity-60 font-semibold mb-1">
+        <div className="dither-panel dither-frame rounded-md p-6 text-center" data-tone="primary">
+          <div className="font-mono text-xs uppercase tracking-[0.18em] opacity-80 font-semibold mb-1">
             Your cat&rsquo;s name might be
           </div>
-          <div className="text-4xl font-extrabold text-accent">{spinnerName.name}</div>
-          <p className="text-sm opacity-80 mt-3">{spinnerName.meaning}</p>
+          <div className="font-display text-5xl font-bold">{spinnerName.name}</div>
+          <p className="text-sm opacity-90 mt-3">{spinnerName.meaning}</p>
           <div className="flex flex-wrap gap-1.5 justify-center mt-3">
             {spinnerName.themes.map((t) => (
               <span
                 key={t}
-                className="text-[10px] uppercase tracking-wide font-semibold rounded-full px-2 py-0.5 bg-accent/15 text-accent"
+                className="font-mono text-[10px] uppercase tracking-[0.14em] font-semibold rounded-sm px-2 py-0.5 bg-white/20 border border-white/40"
               >
                 {THEME_LABELS[t]}
               </span>
@@ -126,10 +126,10 @@ export default function NameGenerator() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Filter names or meanings…"
-        className="rounded-lg border border-border bg-background px-4 py-2.5 text-base"
+        className="rounded-sm border-2 border-border bg-background px-4 py-2.5 text-base focus:outline-none focus:border-primary"
       />
 
-      <p className="text-sm opacity-60">
+      <p className="text-sm text-foreground/65">
         Showing {filtered.length} name{filtered.length === 1 ? "" : "s"}.
       </p>
 
@@ -137,20 +137,20 @@ export default function NameGenerator() {
         {filtered.slice(0, 80).map((n) => (
           <li
             key={n.name}
-            className="rounded-xl border border-border bg-surface p-3 flex flex-col gap-1"
+            className="dither-frame rounded-md bg-surface p-3 flex flex-col gap-1"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold">{n.name}</span>
-              <span className="text-[10px] uppercase tracking-wide opacity-50">
+              <span className="font-display font-semibold text-lg">{n.name}</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/55">
                 {n.gender !== "any" ? n.gender : ""}
               </span>
             </div>
-            <p className="text-sm opacity-75">{n.meaning}</p>
+            <p className="text-sm text-foreground/75">{n.meaning}</p>
             <div className="flex flex-wrap gap-1 mt-1">
               {n.themes.map((t) => (
                 <span
                   key={t}
-                  className="text-[10px] uppercase tracking-wide opacity-60"
+                  className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/60"
                 >
                   #{t}
                 </span>
@@ -160,7 +160,7 @@ export default function NameGenerator() {
         ))}
       </ul>
       {filtered.length > 80 && (
-        <p className="text-xs opacity-50 text-center">
+        <p className="font-mono text-xs text-foreground/55 text-center">
           Showing the first 80 — narrow your filters for more.
         </p>
       )}

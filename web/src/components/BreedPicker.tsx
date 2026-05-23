@@ -49,8 +49,8 @@ function score(breed: Breed, prefs: Required<Prefs>): number {
 
 function BreedCard({ breed, match }: { breed: Breed; match?: boolean }) {
   return (
-    <article className="rounded-xl border border-border bg-surface overflow-hidden hover:shadow-md transition flex flex-col">
-      <div className="relative aspect-[4/3] bg-black/5 dark:bg-white/5">
+    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
+      <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
         {breed.image ? (
           // object-contain shows the whole cat (no cropping); neutral box keeps cards even.
           <Image src={breed.image} alt={breed.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-contain" />
@@ -60,7 +60,7 @@ function BreedCard({ breed, match }: { breed: Breed; match?: boolean }) {
           </div>
         )}
         {match && (
-          <span className="absolute top-2 left-2 rounded-full bg-accent text-white text-[10px] font-semibold px-2 py-0.5">
+          <span className="absolute top-2 left-2 font-mono uppercase tracking-[0.14em] rounded-sm bg-primary text-white text-[10px] font-semibold px-2 py-0.5 border-2 border-border">
             Top match
           </span>
         )}
@@ -68,17 +68,17 @@ function BreedCard({ breed, match }: { breed: Breed; match?: boolean }) {
       <div className="p-4 flex flex-col gap-1">
         <div className="flex items-center gap-1.5">
           <span aria-hidden>{breed.emoji}</span>
-          <h3 className="font-semibold leading-tight">{breed.name}</h3>
+          <h3 className="font-display text-base font-semibold leading-tight">{breed.name}</h3>
         </div>
-        <p className="text-[10px] uppercase tracking-wide opacity-50">{breed.origin}</p>
-        <p className="text-sm opacity-75 mt-1">{breed.blurb}</p>
-        <div className="flex flex-wrap gap-1.5 mt-2 text-[10px]">
-          <span className="rounded-full bg-black/5 dark:bg-white/10 px-2 py-0.5">energy: {breed.activity}</span>
-          <span className="rounded-full bg-black/5 dark:bg-white/10 px-2 py-0.5">affection: {breed.affection}</span>
-          <span className="rounded-full bg-black/5 dark:bg-white/10 px-2 py-0.5">grooming: {breed.grooming}</span>
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/55">{breed.origin}</p>
+        <p className="text-sm text-foreground/75 mt-1">{breed.blurb}</p>
+        <div className="flex flex-wrap gap-1.5 mt-2 font-mono text-[10px]">
+          <span className="rounded-sm border border-border bg-surface-2 px-2 py-0.5">energy: {breed.activity}</span>
+          <span className="rounded-sm border border-border bg-surface-2 px-2 py-0.5">affection: {breed.affection}</span>
+          <span className="rounded-sm border border-border bg-surface-2 px-2 py-0.5">grooming: {breed.grooming}</span>
         </div>
         {breed.imageCredit && (
-          <a href={breed.image} target="_blank" rel="noopener noreferrer" className="text-[10px] opacity-40 hover:underline w-fit mt-1">
+          <a href={breed.image} target="_blank" rel="noopener noreferrer" className="font-mono text-[10px] text-foreground/45 hover:underline w-fit mt-1">
             📷 {breed.imageCredit} · Wikimedia
           </a>
         )}
@@ -103,14 +103,16 @@ export default function BreedPicker() {
       <div className="grid gap-5 sm:grid-cols-3">
         {QUESTIONS.map((row) => (
           <div key={row.key}>
-            <p className="font-semibold text-sm mb-2">{row.q}</p>
+            <p className="font-display font-semibold text-base mb-2">{row.q}</p>
             <div className="flex flex-col gap-2">
               {row.options.map((o) => (
                 <button
                   key={o.value}
                   onClick={() => setPrefs((p) => ({ ...p, [row.key]: o.value }))}
-                  className={`rounded-lg border-2 px-3 py-2 text-sm text-left transition ${
-                    prefs[row.key] === o.value ? "border-accent bg-accent/10" : "border-border hover:border-accent"
+                  className={`rounded-md border-2 px-3 py-2 text-sm text-left transition ${
+                    prefs[row.key] === o.value
+                      ? "border-border bg-primary/15"
+                      : "border-border bg-surface hover:bg-primary/5"
                   }`}
                 >
                   {o.label}
@@ -121,10 +123,10 @@ export default function BreedPicker() {
         ))}
       </div>
 
-      <h2 className="text-xl font-bold mt-10 mb-1">
+      <h2 className="font-display text-2xl font-semibold mt-10 mb-1">
         {complete ? "Your matches, best first" : "All cat breeds"}
       </h2>
-      <p className="opacity-60 mb-4 text-sm">
+      <p className="text-foreground/70 mb-4 text-sm">
         {complete
           ? "Ranked to your answers — but every breed is here to browse."
           : "Browse the full line-up, or answer above to rank them to your lifestyle."}
@@ -135,8 +137,8 @@ export default function BreedPicker() {
         ))}
       </div>
 
-      <h2 className="text-xl font-bold mt-10 mb-1">Recommended gear</h2>
-      <p className="opacity-60 mb-4 text-sm">
+      <h2 className="font-display text-2xl font-semibold mt-10 mb-1">Recommended gear</h2>
+      <p className="text-foreground/70 mb-4 text-sm">
         Real, well-reviewed cat gear. Affiliate links — we may earn a commission (disclosure).
       </p>
       <div className="grid gap-4 sm:grid-cols-3">

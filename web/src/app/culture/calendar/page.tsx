@@ -11,31 +11,36 @@ export default function CalendarPage() {
   return (
     <section className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-bold mb-1">Cat Calendar 📆</h1>
-        <p className="opacity-60 text-sm">
-          {CAT_HOLIDAYS.length} cat holidays, observances and quietly absurd
-          mini-festivals around the world.
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Cat Calendar 📆
+        </p>
+        <h1 className="font-display text-3xl font-bold mb-2">
+          {CAT_HOLIDAYS.length} reasons to celebrate
+        </h1>
+        <p className="text-foreground/70 text-sm">
+          Cat holidays, observances and quietly absurd mini-festivals around
+          the world.
         </p>
       </header>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {CAT_HOLIDAYS.map((h) => (
           <li
             key={h.name}
-            className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5"
+            className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
           >
             <div className="flex items-start gap-2">
               <span aria-hidden className="text-2xl">
                 {h.emoji}
               </span>
               <div className="flex-1 min-w-0">
-                <h3 className="font-semibold leading-tight">{h.name}</h3>
-                <p className="text-xs opacity-60">{h.date}</p>
+                <h3 className="font-display text-lg font-semibold leading-tight">{h.name}</h3>
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-foreground/60">{h.date}</p>
               </div>
             </div>
-            <p className="text-sm opacity-75">{h.blurb}</p>
-            {h.origin && <p className="text-xs italic opacity-60">{h.origin}</p>}
+            <p className="text-sm text-foreground/75">{h.blurb}</p>
+            {h.origin && <p className="font-mono text-xs italic text-foreground/60">{h.origin}</p>}
             {h.founded_by && (
-              <p className="text-xs opacity-60">
+              <p className="text-xs text-foreground/65">
                 Founded by: <strong>{h.founded_by}</strong>
               </p>
             )}
@@ -44,7 +49,7 @@ export default function CalendarPage() {
                 href={h.source_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-accent hover:underline mt-auto pt-1"
+                className="text-xs font-semibold text-primary hover:underline mt-auto pt-1"
               >
                 More →
               </a>

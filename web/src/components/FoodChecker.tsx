@@ -31,7 +31,7 @@ function FoodImage({ food }: { food: Food }) {
     );
   }
   return (
-    <div className="relative w-16 h-16 rounded-lg overflow-hidden shrink-0 bg-black/5 dark:bg-white/5">
+    <div className="relative w-16 h-16 rounded-sm border-2 border-border overflow-hidden shrink-0 bg-surface-2">
       <Image
         src={food.image}
         alt={food.name}
@@ -78,7 +78,7 @@ export default function FoodChecker() {
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-sm">
+      <p className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-2 text-sm">
         ⚠️ General information, not veterinary advice — when in doubt, call your vet.
       </p>
 
@@ -90,18 +90,18 @@ export default function FoodChecker() {
           setAiResult(null);
         }}
         placeholder="Search a food (e.g. chocolate, tuna, lychee, edamame)…"
-        className="rounded-lg border border-border bg-background px-4 py-2.5 text-base"
+        className="rounded-sm border-2 border-border bg-background px-4 py-2.5 text-base focus:outline-none focus:border-primary"
       />
 
       {showAiPrompt && (
-        <div className="rounded-xl border border-accent/40 bg-accent/5 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="dither-frame rounded-md bg-primary/5 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">
             No match for &ldquo;<strong>{query}</strong>&rdquo; in our list. Ask the AI to check?
           </p>
           <button
             type="button"
             onClick={lookupViaAi}
-            className="rounded-lg bg-accent text-white font-semibold px-4 py-2 text-sm hover:opacity-90 active:opacity-80 transition shrink-0"
+            className="dither-frame rounded-md bg-primary text-white font-semibold px-4 py-2 text-sm shrink-0"
           >
             🤖 Ask the AI
           </button>
@@ -109,15 +109,15 @@ export default function FoodChecker() {
       )}
 
       {aiLoading && (
-        <div className="rounded-xl border border-border bg-surface p-4 text-sm opacity-70 animate-pulse">
+        <div className="dither-frame rounded-md bg-surface p-4 text-sm text-foreground/70 animate-pulse">
           Asking the AI…
         </div>
       )}
 
       {aiResult && aiResult.kind === "ok" && (
-        <div className="rounded-xl border-2 border-accent bg-accent/5 p-4 flex gap-4">
+        <div className="dither-frame rounded-md bg-primary/5 p-4 flex gap-4">
           {aiResult.image ? (
-            <div className="relative w-24 h-24 rounded-lg overflow-hidden shrink-0 bg-black/5 dark:bg-white/5">
+            <div className="relative w-24 h-24 rounded-sm border-2 border-border overflow-hidden shrink-0 bg-surface-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={aiResult.image.url}
@@ -130,20 +130,20 @@ export default function FoodChecker() {
           )}
           <div className="flex flex-col gap-1.5 flex-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold capitalize">{aiResult.food}</span>
+              <span className="font-display text-lg font-semibold capitalize">{aiResult.food}</span>
               <span
-                className={`text-[11px] font-semibold uppercase tracking-wide rounded-full px-2 py-0.5 ${SAFETY_META[aiResult.safety].badge}`}
+                className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] rounded-sm border border-border px-2 py-0.5 ${SAFETY_META[aiResult.safety].badge}`}
               >
                 {SAFETY_META[aiResult.safety].label}
               </span>
             </div>
-            <p className="text-sm opacity-85">{aiResult.note}</p>
+            <p className="text-sm text-foreground/85">{aiResult.note}</p>
             {aiResult.altNames.length > 0 && (
-              <p className="text-xs opacity-60">
+              <p className="font-mono text-xs text-foreground/60">
                 Also known as: {aiResult.altNames.join(", ")}
               </p>
             )}
-            <p className="text-[10px] opacity-50 mt-1">
+            <p className="font-mono text-[10px] text-foreground/55 mt-1">
               🤖 AI-generated via Adesso AI Hub{aiResult.cached ? " · cached" : ""}.
               {aiResult.image?.credit && ` Photo: ${aiResult.image.credit}.`}
             </p>
@@ -152,13 +152,13 @@ export default function FoodChecker() {
       )}
 
       {aiResult && (aiResult.kind === "not_configured" || aiResult.kind === "error") && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm">
+        <div className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 p-4 text-sm">
           {aiResult.message}
         </div>
       )}
 
       {results.length === 0 && !showAiPrompt && !aiLoading && !aiResult && (
-        <p className="opacity-60 text-sm">
+        <p className="text-foreground/65 text-sm">
           No match for &ldquo;{query}&rdquo;. Try a simpler word, or ask your vet
           about anything not listed.
         </p>
@@ -169,25 +169,25 @@ export default function FoodChecker() {
           {results.map((f) => (
             <li
               key={f.slug}
-              className="rounded-xl border border-border bg-surface p-4 flex gap-3"
+              className="dither-frame rounded-md bg-surface p-4 flex gap-3"
             >
               <FoodImage food={f} />
               <div className="flex flex-col gap-1 flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold">{f.name}</span>
+                  <span className="font-display text-base font-semibold">{f.name}</span>
                   <span
-                    className={`text-[11px] font-semibold uppercase tracking-wide rounded-full px-2 py-0.5 ${SAFETY_META[f.safety].badge}`}
+                    className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] rounded-sm border border-border px-2 py-0.5 ${SAFETY_META[f.safety].badge}`}
                   >
                     {SAFETY_META[f.safety].label}
                   </span>
                 </div>
-                <p className="text-sm opacity-75">{f.note}</p>
+                <p className="text-sm text-foreground/75">{f.note}</p>
                 {f.imageCredit && (
                   <a
                     href={f.imageHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[10px] opacity-40 hover:underline w-fit"
+                    className="font-mono text-[10px] text-foreground/45 hover:underline w-fit"
                   >
                     Photo: {f.imageCredit} · Wikimedia Commons
                   </a>

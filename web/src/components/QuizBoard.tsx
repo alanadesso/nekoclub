@@ -25,7 +25,7 @@ function ShareButton({ text }: { text: string }) {
           setTimeout(() => setCopied(false), 1500);
         });
       }}
-      className="rounded-full bg-accent text-white px-4 py-2 text-sm font-semibold"
+      className="dither-frame rounded-md bg-primary text-white px-4 py-2 text-sm font-semibold"
     >
       {copied ? "Copied!" : "Share result"}
     </button>
@@ -45,10 +45,10 @@ function Trivia() {
     const grid = results.map((r) => (r ? "✅" : "❌")).join("");
     return (
       <div className="text-center flex flex-col items-center gap-3">
-        <p className="text-2xl font-bold">
+        <p className="font-display text-3xl font-bold">
           {score} / {questions.length} 🐱
         </p>
-        <p className="opacity-70">{grid}</p>
+        <p className="font-mono text-foreground/70">{grid}</p>
         <div className="flex gap-2">
           <ShareButton text={`NekoClub Cat Quiz: ${score}/${questions.length}\n${grid}\nplay at /quiz`} />
           <button
@@ -58,7 +58,7 @@ function Trivia() {
               setPicked(null);
               setResults([]);
             }}
-            className="rounded-full border border-border px-4 py-2 text-sm font-semibold"
+            className="dither-frame rounded-md bg-surface px-4 py-2 text-sm font-semibold"
           >
             Play again
           </button>
@@ -70,21 +70,21 @@ function Trivia() {
   const q = questions[step];
   return (
     <div>
-      <p className="text-sm opacity-50 mb-1">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/55 mb-2">
         Question {step + 1} of {questions.length}
       </p>
-      <h3 className="font-semibold text-lg mb-4">{q.q}</h3>
+      <h3 className="font-display font-semibold text-xl mb-4">{q.q}</h3>
       <div className="grid gap-2">
         {q.options.map((opt, i) => {
           const isAnswer = i === q.answer;
           const show = picked !== null;
           const cls = !show
-            ? "border-border hover:border-accent"
+            ? "border-border bg-surface hover:bg-primary/5"
             : isAnswer
-              ? "border-green-500 bg-green-500/10"
+              ? "border-success bg-success/15"
               : i === picked
-                ? "border-red-500 bg-red-500/10"
-                : "border-border opacity-60";
+                ? "border-danger bg-danger/10"
+                : "border-border bg-surface opacity-60";
           return (
             <button
               key={i}
@@ -93,7 +93,7 @@ function Trivia() {
                 setPicked(i);
                 setResults((r) => [...r, i === q.answer]);
               }}
-              className={`text-left rounded-lg border-2 px-4 py-2.5 transition ${cls}`}
+              className={`text-left rounded-md border-2 px-4 py-2.5 transition ${cls}`}
             >
               {opt}
             </button>
@@ -102,13 +102,13 @@ function Trivia() {
       </div>
       {picked !== null && (
         <div className="mt-4 flex items-center justify-between gap-3">
-          <p className="text-sm opacity-70">{q.fact}</p>
+          <p className="text-sm text-foreground/75">{q.fact}</p>
           <button
             onClick={() => {
               setStep((s) => s + 1);
               setPicked(null);
             }}
-            className="shrink-0 rounded-full bg-foreground text-background px-4 py-2 text-sm font-semibold"
+            className="dither-frame shrink-0 rounded-md bg-foreground text-background px-4 py-2 text-sm font-semibold"
           >
             {step + 1 === questions.length ? "See score" : "Next"}
           </button>
@@ -133,8 +133,8 @@ function Personality() {
         <div className="text-5xl" aria-hidden>
           {a.emoji}
         </div>
-        <p className="text-2xl font-bold">{a.name}</p>
-        <p className="opacity-70 max-w-md">{a.blurb}</p>
+        <p className="font-display text-2xl font-bold">{a.name}</p>
+        <p className="text-foreground/75 max-w-md">{a.blurb}</p>
         <div className="flex gap-2">
           <ShareButton text={`I'm ${a.name} ${a.emoji} — which cat are you? /quiz`} />
           <button
@@ -143,7 +143,7 @@ function Personality() {
               setStep(0);
               setTally({});
             }}
-            className="rounded-full border border-border px-4 py-2 text-sm font-semibold"
+            className="dither-frame rounded-md bg-surface px-4 py-2 text-sm font-semibold"
           >
             Retake
           </button>
@@ -155,10 +155,10 @@ function Personality() {
   const q = questions[step];
   return (
     <div>
-      <p className="text-sm opacity-50 mb-1">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/55 mb-2">
         Question {step + 1} of {questions.length}
       </p>
-      <h3 className="font-semibold text-lg mb-4">{q.q}</h3>
+      <h3 className="font-display font-semibold text-xl mb-4">{q.q}</h3>
       <div className="grid gap-2">
         {q.options.map((opt, i) => (
           <button
@@ -167,7 +167,7 @@ function Personality() {
               setTally((t) => ({ ...t, [opt.type]: (t[opt.type] ?? 0) + 1 }));
               setStep((s) => s + 1);
             }}
-            className="text-left rounded-lg border-2 border-border hover:border-accent px-4 py-2.5 transition"
+            className="text-left rounded-md border-2 border-border bg-surface hover:bg-primary/5 px-4 py-2.5 transition"
           >
             {opt.label}
           </button>
@@ -186,8 +186,8 @@ export default function QuizBoard() {
           <button
             key={m}
             onClick={() => setMode(m)}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
-              mode === m ? "bg-accent text-white" : "border border-border opacity-70"
+            className={`dither-frame rounded-md px-4 py-1.5 text-sm font-semibold transition ${
+              mode === m ? "bg-primary text-white" : "bg-surface text-foreground/75"
             }`}
           >
             {m === "trivia" ? "Trivia" : "Which cat are you?"}

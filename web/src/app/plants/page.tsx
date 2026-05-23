@@ -30,15 +30,16 @@ const faqLd = {
 export default function PlantsPage() {
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">Cat-Safe Plants & Toxins 🌿</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Plant Safety</p>
+      <h1 className="font-display text-3xl font-bold mb-2">Cat-safe plants &amp; toxins 🌿</h1>
+      <p className="text-sm text-foreground/70 mb-6">
         Search a plant, flower, herb, essential oil or household item — see if
         it&rsquo;s safe to have around a cat, worth caution, or seriously toxic.
       </p>
 
       <PlantChecker />
 
-      <p className="text-xs opacity-50 mt-6">
+      <p className="text-xs text-foreground/55 mt-6">
         True lilies (Lilium and Hemerocallis spp.) are the single biggest plant
         risk to cats — even pollen on the fur, licked off during grooming, can
         cause acute kidney failure. If you suspect any exposure, call your vet

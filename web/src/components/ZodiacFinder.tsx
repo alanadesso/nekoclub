@@ -16,8 +16,8 @@ function todayISO(): string {
 function SignCard({ sign, highlight }: { sign: Sign; highlight?: boolean }) {
   return (
     <article
-      className={`rounded-xl border bg-surface p-4 flex flex-col gap-2 ${
-        highlight ? "border-accent ring-2 ring-accent/40" : "border-border"
+      className={`dither-frame rounded-md p-4 flex flex-col gap-2 ${
+        highlight ? "bg-primary/10" : "bg-surface"
       }`}
     >
       <header className="flex items-center justify-between gap-2">
@@ -25,13 +25,13 @@ function SignCard({ sign, highlight }: { sign: Sign; highlight?: boolean }) {
           <span className="text-2xl" aria-hidden>
             {sign.emoji}
           </span>
-          <span className="font-semibold">{sign.name}</span>
+          <span className="font-display text-lg font-semibold">{sign.name}</span>
         </div>
-        <span className="text-[11px] opacity-60">{sign.dates}</span>
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/65">{sign.dates}</span>
       </header>
-      <p className="text-sm font-semibold text-accent">{sign.catName}</p>
-      <p className="text-sm opacity-80">{sign.blurb}</p>
-      <p className="text-xs opacity-65 italic">Ideal treat: {sign.treat}</p>
+      <p className="text-sm font-semibold text-primary">{sign.catName}</p>
+      <p className="text-sm text-foreground/80">{sign.blurb}</p>
+      <p className="font-mono text-xs text-foreground/65 italic">Ideal treat: {sign.treat}</p>
     </article>
   );
 }
@@ -54,20 +54,20 @@ export default function ZodiacFinder() {
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="rounded-lg border border-border bg-background px-3 py-2 text-base"
+            className="rounded-sm border-2 border-border bg-background px-3 py-2 font-mono text-base focus:outline-none focus:border-primary"
           />
         </label>
       </div>
 
       {todaySign && (
         <div>
-          <h2 className="text-lg font-semibold mb-2">Today says…</h2>
+          <h2 className="font-display text-xl font-semibold mb-2">Today says…</h2>
           <SignCard sign={todaySign} highlight />
         </div>
       )}
 
       <div>
-        <h2 className="text-xl font-bold mb-3">Western zodiac — cat edition</h2>
+        <h2 className="font-display text-2xl font-semibold mb-3">Western zodiac — cat edition</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {WESTERN_ZODIAC.map((s) => (
             <SignCard key={s.key} sign={s} highlight={s.key === todaySign?.key} />
@@ -76,8 +76,8 @@ export default function ZodiacFinder() {
       </div>
 
       <div>
-        <h2 className="text-xl font-bold mb-3">Japanese zodiac — cat archetypes</h2>
-        <p className="text-sm opacity-60 mb-3">
+        <h2 className="font-display text-2xl font-semibold mb-3">Japanese zodiac — cat archetypes</h2>
+        <p className="text-sm text-foreground/65 mb-3">
           (Twelve-animal cycle, reinterpreted as cat personalities.)
         </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -25,10 +25,12 @@ function scoreGuess(guess: string, solution: string): Mark[] {
   return marks;
 }
 
+// Wordle-standard tile palette (green/yellow/grey) is genre convention.
+// Pair with thicker print-style borders so it sits within the dithered system.
 const MARK_BG: Record<Mark, string> = {
-  correct: "bg-green-500 text-white border-green-500",
-  present: "bg-yellow-500 text-white border-yellow-500",
-  absent: "bg-neutral-400 text-white border-neutral-400 dark:bg-neutral-600 dark:border-neutral-600",
+  correct: "bg-success text-white border-border",
+  present: "bg-warning text-white border-border",
+  absent: "bg-foreground/55 text-white border-border",
 };
 const MARK_EMOJI: Record<Mark, string> = { correct: "🟩", present: "🟨", absent: "⬜" };
 
@@ -114,12 +116,12 @@ export default function CatdleBoard({
               return (
                 <div
                   key={c}
-                  className={`w-12 h-12 sm:w-14 sm:h-14 grid place-items-center text-xl font-bold rounded border-2 ${
+                  className={`font-display w-12 h-12 sm:w-14 sm:h-14 grid place-items-center text-xl font-bold rounded-sm border-2 ${
                     mark
                       ? MARK_BG[mark]
                       : ch
-                        ? "border-neutral-500"
-                        : "border-black/15 dark:border-white/20"
+                        ? "border-border bg-surface"
+                        : "border-border-soft bg-surface"
                   }`}
                 >
                   {ch}
@@ -132,12 +134,12 @@ export default function CatdleBoard({
 
       {done && (
         <div className="flex flex-col items-center gap-2">
-          <p className="font-semibold">
+          <p className="font-display text-xl font-semibold">
             {won ? "🎉 Nailed it!" : `😿 The word was ${solution}`}
           </p>
           <button
             onClick={share}
-            className="rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium"
+            className="dither-frame rounded-md bg-foreground text-background px-4 py-2 text-sm font-semibold"
           >
             {copied ? "Copied!" : "Share result"}
           </button>
@@ -150,7 +152,7 @@ export default function CatdleBoard({
             {i === 2 && (
               <button
                 onClick={() => onKey("ENTER")}
-                className="px-2 h-11 rounded bg-black/10 dark:bg-white/15 text-xs font-semibold"
+                className="px-2 h-11 rounded-sm border border-border bg-surface-2 text-xs font-semibold"
               >
                 ENTER
               </button>
@@ -159,8 +161,8 @@ export default function CatdleBoard({
               <button
                 key={k}
                 onClick={() => onKey(k)}
-                className={`flex-1 h-11 rounded text-sm font-semibold ${
-                  keyState[k] ? MARK_BG[keyState[k]] : "bg-black/10 dark:bg-white/15"
+                className={`flex-1 h-11 rounded-sm border border-border text-sm font-semibold ${
+                  keyState[k] ? MARK_BG[keyState[k]] : "bg-surface-2"
                 }`}
               >
                 {k}
@@ -169,7 +171,7 @@ export default function CatdleBoard({
             {i === 2 && (
               <button
                 onClick={() => onKey("BACKSPACE")}
-                className="px-2 h-11 rounded bg-black/10 dark:bg-white/15 text-xs font-semibold"
+                className="px-2 h-11 rounded-sm border border-border bg-surface-2 text-xs font-semibold"
               >
                 ⌫
               </button>

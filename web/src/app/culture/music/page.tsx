@@ -25,39 +25,41 @@ export default function MusicPage() {
   return (
     <section className="flex flex-col gap-10">
       <header>
-        <h1 className="text-2xl font-bold mb-1">Cat Music Jukebox 🎵</h1>
-        <p className="opacity-60 text-sm">
-          Twenty-four songs that mention cats, are about cats, or are by
-          someone with &ldquo;cat&rdquo; in their name. Each links to the
-          official video.
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Cat Music Jukebox 🎵
+        </p>
+        <h1 className="font-display text-3xl font-bold mb-2">Twenty-four cat-tinged tracks</h1>
+        <p className="text-foreground/70 text-sm">
+          Songs that mention cats, are about cats, or are by someone with
+          &ldquo;cat&rdquo; in their name. Each links to the official video.
         </p>
       </header>
 
       {grouped.map((g) =>
         g.items.length === 0 ? null : (
           <div key={g.category}>
-            <h2 className="text-xl font-bold mb-3">{g.label}</h2>
+            <h2 className="font-display text-2xl font-semibold mb-3">{g.label}</h2>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((t) => (
                 <li
                   key={`${t.title}-${t.artist}`}
-                  className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5"
+                  className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-semibold leading-tight">{t.title}</h3>
-                    <span className="text-[11px] uppercase tracking-wide opacity-60 whitespace-nowrap">
+                    <h3 className="font-display text-lg font-semibold leading-tight">{t.title}</h3>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60 whitespace-nowrap">
                       {t.year ?? ""}
                     </span>
                   </div>
-                  <p className="text-sm opacity-85 font-medium">{t.artist}</p>
-                  <p className="text-sm opacity-70">{t.blurb}</p>
+                  <p className="text-sm text-foreground/85 font-semibold">{t.artist}</p>
+                  <p className="text-sm text-foreground/75">{t.blurb}</p>
                   <div className="flex gap-3 mt-auto pt-2 text-xs">
                     {t.watch_url && (
                       <a
                         href={t.watch_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-accent hover:underline font-semibold"
+                        className="text-primary hover:underline font-semibold"
                       >
                         ▶ YouTube
                       </a>
@@ -67,7 +69,7 @@ export default function MusicPage() {
                         href={t.spotify_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-accent hover:underline font-semibold"
+                        className="text-primary hover:underline font-semibold"
                       >
                         🎧 Spotify
                       </a>
@@ -81,26 +83,26 @@ export default function MusicPage() {
       )}
 
       <div>
-        <h2 className="text-xl font-bold mb-3">Cat-named artists</h2>
+        <h2 className="font-display text-2xl font-semibold mb-3">Cat-named artists</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {CAT_ARTISTS.map((a) => (
             <li
               key={a.name}
-              className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5"
+              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="font-semibold">{a.name}</span>
-                <span className="text-[11px] uppercase tracking-wide opacity-60">
+                <span className="font-display text-lg font-semibold">{a.name}</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60">
                   {a.era}
                 </span>
               </div>
-              <p className="text-sm opacity-75">{a.blurb}</p>
+              <p className="text-sm text-foreground/75">{a.blurb}</p>
               {a.site && (
                 <a
                   href={a.site}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-accent hover:underline mt-1"
+                  className="text-xs font-semibold text-primary hover:underline mt-1"
                 >
                   Site →
                 </a>

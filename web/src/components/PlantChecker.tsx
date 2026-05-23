@@ -37,7 +37,7 @@ export default function PlantChecker() {
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-sm">
+      <p className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-2 text-sm">
         ⚠️ General information — when in doubt or your cat has eaten something
         suspicious, call your vet or a poison hotline immediately.
       </p>
@@ -48,12 +48,12 @@ export default function PlantChecker() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search a plant or household item (e.g. lily, pothos, tea-tree)…"
-          className="rounded-lg border border-border bg-background px-4 py-2.5 text-base flex-1"
+          className="rounded-sm border-2 border-border bg-background px-4 py-2.5 text-base flex-1 focus:outline-none focus:border-primary"
         />
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value as Plant["category"] | "any")}
-          className="rounded-lg border border-border bg-background px-3 py-2 text-sm"
+          className="rounded-sm border-2 border-border bg-background px-3 py-2 text-sm focus:outline-none focus:border-primary"
         >
           {CATEGORIES.map((c) => (
             <option key={c.key} value={c.key}>
@@ -64,7 +64,7 @@ export default function PlantChecker() {
       </div>
 
       {results.length === 0 ? (
-        <p className="opacity-60 text-sm">
+        <p className="text-foreground/65 text-sm">
           No match for &ldquo;{query}&rdquo;. When unsure, treat it as suspicious
           and call your vet.
         </p>
@@ -73,21 +73,21 @@ export default function PlantChecker() {
           {results.map((p) => (
             <li
               key={p.slug}
-              className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5"
+              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold">
+                <span className="font-display text-base font-semibold">
                   <span aria-hidden className="mr-1.5">{p.emoji}</span>
                   {p.name}
                 </span>
                 <span
-                  className={`text-[11px] font-semibold uppercase tracking-wide rounded-full px-2 py-0.5 ${PLANT_SAFETY_META[p.safety].badge}`}
+                  className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] rounded-sm border border-border px-2 py-0.5 ${PLANT_SAFETY_META[p.safety].badge}`}
                 >
                   {PLANT_SAFETY_META[p.safety].label}
                 </span>
               </div>
-              <p className="text-sm opacity-75">{p.note}</p>
-              <span className="text-[10px] uppercase tracking-wide opacity-50 mt-1">
+              <p className="text-sm text-foreground/75">{p.note}</p>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/55 mt-1">
                 #{p.category}
               </span>
             </li>

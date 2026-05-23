@@ -27,8 +27,9 @@ const faqLd = {
 export default function CanCatsEatPage() {
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">Can Cats Eat This? 🍽️</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Food Safety</p>
+      <h1 className="font-display text-3xl font-bold mb-2">Can cats eat this? 🍽️</h1>
+      <p className="text-sm text-foreground/70 mb-6">
         Search a food to see whether it&apos;s safe, worth caution, or toxic for cats.
       </p>
       <FoodChecker />
