@@ -1,0 +1,155 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { BRANDS, BRAND_CATEGORIES, FEATURED_BRANDS, type Brand, type BrandStatus } from "@/lib/brands";
+
+export const metadata: Metadata = {
+  title: "Cool Cat-Named Brands — PUMA, Caterpillar, Catbird, Hello Kitty & more",
+  description:
+    "Thirty-plus brands whose name, logo or aesthetic nods to a cat — from PUMA and Caterpillar Footwear to Hello Kitty, Pusheen, Jaguar, and Panthera. Plus our affiliate disclosure.",
+};
+
+const STATUS_META: Record<
+  BrandStatus,
+  { label: string; className: string }
+> = {
+  "live-affiliate": {
+    label: "Live affiliate",
+    className: "bg-green-500/15 text-green-700 dark:text-green-300",
+  },
+  "indirect-via-amazon-etc": {
+    label: "Indirect (Amazon etc.)",
+    className: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
+  },
+  "no-affiliate": {
+    label: "No affiliate",
+    className: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300",
+  },
+  "donation-only": {
+    label: "Donation only",
+    className: "bg-accent/15 text-accent",
+  },
+};
+
+function BrandCard({ brand }: { brand: Brand }) {
+  const s = STATUS_META[brand.affiliate_status];
+  const isAffiliate =
+    brand.affiliate_status === "live-affiliate" ||
+    brand.affiliate_status === "indirect-via-amazon-etc";
+  return (
+    <article className="rounded-xl border border-border bg-surface overflow-hidden flex flex-col">
+      {brand.image && (
+        <div className="relative aspect-[4/3] bg-black/5 dark:bg-white/5">
+          <Image
+            src={brand.image}
+            alt={brand.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-contain"
+          />
+        </div>
+      )}
+      <div className="p-4 flex flex-col gap-1.5 flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-semibold leading-tight">{brand.name}</h3>
+          <span className={`text-[10px] font-semibold uppercase tracking-wide rounded-full px-2 py-0.5 ${s.className} whitespace-nowrap`}>
+            {s.label}
+          </span>
+        </div>
+        <p className="text-sm opacity-80 font-medium">{brand.tagline}</p>
+        <p className="text-sm opacity-65">{brand.blurb}</p>
+        {brand.affiliate_notes && (
+          <p className="text-xs italic opacity-60 mt-1">{brand.affiliate_notes}</p>
+        )}
+        <div className="flex flex-wrap gap-1 mt-1">
+          {brand.affiliate_networks?.map((n) => (
+            <span
+              key={n}
+              className="text-[10px] uppercase tracking-wide opacity-60"
+            >
+              {n}
+            </span>
+          ))}
+        </div>
+        <a
+          href={brand.url}
+          target="_blank"
+          rel={isAffiliate ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
+          className="text-sm font-semibold text-accent hover:underline mt-auto pt-2"
+        >
+          Visit {brand.name} →
+        </a>
+        {brand.imageCredit && (
+          <a
+            href={brand.imageHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[10px] opacity-40 hover:underline w-fit"
+          >
+            Photo: {brand.imageCredit}
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+export default function BrandsPage() {
+  const byCategory = Object.entries(BRAND_CATEGORIES).map(([key, meta]) => ({
+    key,
+    meta,
+    items: BRANDS.filter((b) => b.category === key),
+  }));
+
+  return (
+    <section className="flex flex-col gap-10">
+      <header>
+        <h1 className="text-2xl font-bold mb-1">Cool Cat Brands 🐾</h1>
+        <p className="opacity-60 text-sm">
+          A showcase of brands whose name, logo or aesthetic nods to a cat —
+          plus where to find them. Affiliate-supported. See our{" "}
+          <a href="/disclosure" className="text-accent hover:underline">
+            affiliate disclosure
+          </a>
+          .
+        </p>
+      </header>
+
+      <div>
+        <h2 className="text-xl font-bold mb-3">Featured</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURED_BRANDS.map((b) => (
+            <BrandCard key={b.slug} brand={b} />
+          ))}
+        </div>
+      </div>
+
+      {byCategory.map((cat) =>
+        cat.items.length === 0 ? null : (
+          <div key={cat.key}>
+            <h2 className="text-xl font-bold mb-1 flex items-center gap-2">
+              <span aria-hidden>{cat.meta.emoji}</span>
+              {cat.meta.label}
+            </h2>
+            <p className="opacity-60 mb-4 text-sm">{cat.meta.intro}</p>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {cat.items.map((b) => (
+                <BrandCard key={b.slug} brand={b} />
+              ))}
+            </div>
+          </div>
+        ),
+      )}
+
+      <p className="text-xs opacity-50">
+        Affiliate links above carry{" "}
+        <code className="font-mono text-[11px] bg-surface px-1 py-0.5 rounded">rel=&quot;sponsored nofollow&quot;</code>{" "}
+        as required by major search engines. NekoClub may earn a commission when
+        you buy through a live-affiliate link — at no extra cost to you. See{" "}
+        <a href="/disclosure" className="text-accent hover:underline">
+          /disclosure
+        </a>{" "}
+        for the full breakdown.
+      </p>
+    </section>
+  );
+}

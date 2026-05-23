@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { FAMOUS_CATS, type FamousCat } from "@/lib/famousCats";
+
+export const metadata: Metadata = {
+  title: "Famous Cats in History — Larry, Tama, Choupette, Félicette",
+  description:
+    "Twenty-four cats who made history — UK government mousers Larry and Palmerston, Japan's stationmaster Tama, Choupette, Félicette (first cat in space), the cloned CC, and more.",
+};
+
+function FamousCard({ cat }: { cat: FamousCat }) {
+  return (
+    <article className="rounded-xl border border-border bg-surface overflow-hidden flex flex-col">
+      {cat.image && (
+        <div className="relative aspect-[4/3] bg-black/5 dark:bg-white/5">
+          <Image
+            src={cat.image}
+            alt={cat.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover"
+          />
+        </div>
+      )}
+      <div className="p-4 flex flex-col gap-1.5 flex-1">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-bold text-lg leading-tight">{cat.name}</h3>
+          <span className="text-[11px] uppercase tracking-wide opacity-60 whitespace-nowrap">
+            {cat.era}
+          </span>
+        </div>
+        <p className="text-sm opacity-85 font-medium">{cat.role}</p>
+        <p className="text-sm opacity-75">{cat.story}</p>
+        {cat.legacy && (
+          <p className="text-xs italic opacity-65 mt-1">Legacy: {cat.legacy}</p>
+        )}
+        <div className="flex gap-3 mt-auto pt-2 text-xs">
+          {cat.source_url && (
+            <a
+              href={cat.source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline"
+            >
+              More →
+            </a>
+          )}
+          {cat.imageCredit && (
+            <a
+              href={cat.imageHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="opacity-40 hover:underline"
+            >
+              Photo: {cat.imageCredit}
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function FamousPage() {
+  return (
+    <section>
+      <h1 className="text-2xl font-bold mb-1">Famous Cats in History ⭐</h1>
+      <p className="opacity-60 mb-6 text-sm">
+        Cats who ran governments, sailed oceans, went to space, and were cloned —
+        in roughly that order.
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {FAMOUS_CATS.map((c) => (
+          <FamousCard key={c.name} cat={c} />
+        ))}
+      </div>
+    </section>
+  );
+}
