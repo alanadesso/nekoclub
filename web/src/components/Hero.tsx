@@ -37,6 +37,12 @@ export default function Hero() {
             >
               Take the cat quiz
             </a>
+            <a
+              href="/catdle"
+              className="dither-frame inline-flex items-center gap-2 bg-surface text-foreground px-5 py-2.5 text-sm font-semibold rounded-md"
+            >
+              Play Catdle 🟩
+            </a>
           </div>
         </div>
       </div>

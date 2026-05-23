@@ -2,10 +2,20 @@
 // up yet — links go to "#", the newsletter button is inert. Real versions land later.
 const socials = ["X", "IG", "YouTube", "TikTok", "Reddit"];
 
+const exploreLinks = [
+  { href: "/catdle", label: "Catdle" },
+  { href: "/quiz", label: "Cat Quiz" },
+  { href: "/brands", label: "Cat Brands" },
+  { href: "/tools", label: "Tools hub" },
+  { href: "/culture", label: "Culture hub" },
+  { href: "/links", label: "Cat web directory" },
+  { href: "/disclosure", label: "Affiliate disclosure" },
+];
+
 export default function Footer() {
   return (
     <footer className="border-t-2 border-border mt-16 bg-surface-2">
-      <div className="max-w-5xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-3 text-sm">
+      <div className="max-w-5xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 text-sm">
         <div>
           <div className="font-display font-bold text-xl tracking-tight">
             NekoClub <span aria-hidden>🐱</span>
@@ -20,6 +30,22 @@ export default function Footer() {
           >
             Sign in — soon
           </button>
+        </div>
+
+        <div>
+          <div className="font-display font-semibold mb-2">Explore</div>
+          <ul className="space-y-1.5">
+            {exploreLinks.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  className="text-foreground/75 hover:text-primary hover:underline"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>

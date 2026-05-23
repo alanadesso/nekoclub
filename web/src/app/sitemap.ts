@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE = "http://localhost:3000";
+const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 const DAILY = ["", "/videos", "/news"];
 
@@ -18,6 +18,10 @@ const STATIC_ROUTES = [
   "/sounds",
   "/quiz",
   "/catdle",
+  "/games",
+  // Intentionally omit /random — it's force-dynamic by design (re-spin per
+  // load); the page itself sets robots.index = false so search engines don't
+  // try to index a random snapshot as canonical.
   // new — A (tools & micro-apps)
   "/names",
   "/plants",

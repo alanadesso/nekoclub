@@ -7,6 +7,11 @@ export const metadata: Metadata = {
     "The Lovecats, Year of the Cat, Honky Cat, Stray Cat Strut, Memory, Aristocats — plus Cat Stevens, Cat Power, Doja Cat, Stray Cats. Twenty-four tracks linking to official YouTube.",
 };
 
+// Owner-swappable: paste the Spotify playlist ID (the segment after
+// /playlist/ in the share URL) to swap in a hand-curated NekoClub playlist.
+// Leave empty to render the "coming soon" placeholder instead of an iframe.
+const SPOTIFY_PLAYLIST_ID = "37i9dQZF1DWVA1Gq4XHa6U"; // Spotify's editorial "Songs for Cats"
+
 const CATEGORY_LABELS: Record<Track["category"], string> = {
   "cat-in-title": "Cat in the title",
   "cat-artist": "Cat-named artist",
@@ -34,6 +39,32 @@ export default function MusicPage() {
           &ldquo;cat&rdquo; in their name. Each links to the official video.
         </p>
       </header>
+
+      {SPOTIFY_PLAYLIST_ID ? (
+        <div className="dither-frame rounded-lg overflow-hidden bg-surface-2">
+          <iframe
+            title="Cat-themed Spotify playlist"
+            src={`https://open.spotify.com/embed/playlist/${SPOTIFY_PLAYLIST_ID}?utm_source=generator&theme=0`}
+            width="100%"
+            height={380}
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            allowFullScreen
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms"
+            loading="lazy"
+            className="block border-0"
+          />
+        </div>
+      ) : (
+        <div className="dither-frame rounded-lg bg-surface-2 p-6 text-center">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-2">
+            Spotify playlist 🎧
+          </p>
+          <p className="text-foreground/75 text-sm">
+            A curated cat-themed playlist is on the way — for now, browse the per-track Spotify
+            links below.
+          </p>
+        </div>
+      )}
 
       {grouped.map((g) =>
         g.items.length === 0 ? null : (

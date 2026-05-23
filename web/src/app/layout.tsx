@@ -29,8 +29,12 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
+// Same env var drives metadataBase, sitemap, robots, and the JSON-LD url.
+// Set NEXT_PUBLIC_SITE_URL in Vercel (or .env) to the canonical site origin.
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "NekoClub 🐱 — the home for cat people",
     template: "%s · NekoClub",
@@ -48,25 +52,33 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "NekoClub 🐱", description: "The home for cat people." },
 };
 
+// Nav order is curated for discoverability: core feed pages first, then the
+// three "menu" entries the owner wants prominent (Games / Quiz / Brands),
+// then discovery + content. Keep the prominent items near the front.
 const navLinks = [
   { href: "/", label: "Photos" },
   { href: "/videos", label: "Videos" },
   { href: "/news", label: "News" },
   { href: "/japan", label: "Japan" },
+  // Top-bar menus (prominent, owner-requested)
+  { href: "/games", label: "Games ▸" },
+  { href: "/quiz", label: "Quiz" },
+  { href: "/brands", label: "Brands" },
+  // Discovery
+  { href: "/random", label: "Random 🎲" },
   { href: "/breeds", label: "Breeds" },
   { href: "/culture", label: "Culture ▸" },
   { href: "/tools", label: "Tools ▸" },
+  // Content & tools
   { href: "/names", label: "Names" },
   { href: "/plants", label: "Plants" },
   { href: "/coats", label: "Coats" },
   { href: "/zodiac", label: "Zodiac" },
+  { href: "/cat-years", label: "Cat Years" },
   { href: "/can-cats-eat", label: "Can Eat?" },
   { href: "/body-language", label: "Body Talk" },
   { href: "/legends", label: "Legends" },
   { href: "/sounds", label: "Sounds" },
-  { href: "/quiz", label: "Quiz" },
-  { href: "/catdle", label: "Catdle" },
-  { href: "/brands", label: "Brands" },
   { href: "/links", label: "Links" },
 ];
 
@@ -74,7 +86,7 @@ const websiteLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "NekoClub",
-  url: "http://localhost:3000",
+  url: SITE_URL,
   description: "The home for cat people — AI-curated cat content.",
 };
 

@@ -5,6 +5,9 @@ Operating manual for working in this repo. Read `PROJECT.md` for the full spec (
 ## What this is
 NekoClub — an agent-curated cat site (originally a local PoC, now growing post-PoC at the owner's direction). Python agents fetch & score cat content into Supabase; a Next.js app reads it. Plus a Japanese-post recreator and a daily word game. **Still: no auth, no Docker.** Now in scope (owner-directed): a **Vercel** deploy of the web app and a **scaffolded-but-inactive** GitHub Actions daily refresh. The agents still run by hand locally.
 
+- **Live at https://nekoclub.vercel.app** (Vercel, public; auto-deploys from `main`).
+- **Supabase RLS is ON** — `anon` is read-only, `service_role` (agents) bypasses RLS for writes. Apply/re-apply via `supabase/rls.sql` (idempotent). Required before exposing the anon key publicly.
+
 ## North-star (why this exists)
 Owner's goal: a cat content/info/news hub that **aggregates content and engages users** to generate **passive income** (affiliate marketing, SEO, viral reach). The PoC below is deliberately tiny — it proves the agent-curation + recreation loop. Revenue surfaces (affiliate recs, blog/SEO, breed wiki) live in PROJECT.md's post-PoC roadmap; **don't build them now** (see Scope discipline).
 
@@ -24,7 +27,7 @@ This repo is git-initialized with a single root `.gitignore` covering `.env*`, `
 ## Tech stack (do not substitute without asking)
 - Agents: **Python 3.12 + uv**, **LangChain** (`langchain-openai` `ChatOpenAI`) pointed at the **Adesso AI Hub** (OpenAI-compatible endpoint), **Pydantic** (typed LLM outputs via `with_structured_output`), **Langfuse** (tracing via its LangChain callback), `httpx`, `feedparser`, `supabase`. **No vendor LLM SDK** — all LLM calls go through AI Hub/LangChain.
 - LLM model: configured via env (`AIHUB_MODEL`, default `gpt-oss-120b-sovereign`), with optional `AIHUB_MODEL_SCORING` / `AIHUB_MODEL_WRITER` overrides. Don't hardcode model names in code.
-- Web: **Next.js 16** (App Router, TypeScript, Turbopack-default), **Tailwind**, `@supabase/supabase-js`. No extra UI/component library unless asked.
+- Web: **Next.js 16** (App Router, TypeScript, Turbopack-default), **Tailwind v4** (CSS-first; no `tailwind.config.js` — config lives in `globals.css`), `@supabase/supabase-js`. No extra UI/component library unless asked.
 - DB: **Supabase** (free cloud project).
 
 ## Commands
@@ -34,11 +37,12 @@ make setup     # uv sync + pnpm install
 make agents    # scout -> judge -> japan -> news, in order (no scheduler; just sequential)
 make web       # Next.js dev server at http://localhost:3000
 make lint      # ruff check + format
+make build     # production Next.js build — closest thing to a CI check (no test suite exists)
 # individual agents: make scout | make judge | make japan | make news
 
 # or by hand:
 cd agents && uv sync
-uv run python -m newsroom.scout      # fetch images + 1 YouTube channel -> items
+uv run python -m newsroom.scout      # fetch images + YouTube/TikTok/Instagram/Pinterest embeds -> items
 uv run python -m newsroom.judge      # score items -> item_scores
 uv run python -m newsroom.japan      # 1 JP post -> translate -> rewrite -> articles
 uv run python -m newsroom.news       # worldwide cat news -> wholesome summaries -> news
@@ -115,6 +119,7 @@ Changing this schema is a breaking change to both halves — call it out explici
 - **Theme**: warm light + warm dark via a `.dark` class (class-based variant in `globals.css`); `ThemeToggle` + no-flash inline script in `layout.tsx`. Keep it clean/modern: **two tasteful, original cat cursors are allowed** — an idle cat head on `body` (`web/public/cat-cursor.svg`) and a cat paw on interactive elements (`web/public/cat-paw.svg`), both set in `globals.css` with native `auto`/`pointer` fallbacks (Safari ignores SVG cursors); text fields keep the text caret. The same cat-head mark is the site **logo** (next to the "NekoClub" wordmark in `layout.tsx` + `Hero.tsx`) and the **favicon** (`web/src/app/icon.svg`). Still **no copyrighted characters** (e.g. the actual Nyan Cat sprite) and **no animated cursor trails / kitschy easter eggs**.
 - **Affiliate** cards (`AffiliateCard`) link to **real product pages** (data in `lib/products.ts`) with freely-licensed representative images and `rel="sponsored nofollow"` + a disclosure; **not yet monetised** (no retailer tag). The `Footer` social/newsletter/sign-in items are still placeholders.
 - **SEO/GEO**: per-page `metadata`, root JSON-LD (`WebSite`), `app/sitemap.ts` + `app/robots.ts`. Render JSON-LD as a `<script type="application/ld+json">{string}</script>` text child (no raw-HTML injection).
+- **Vercel deploy:** Root Directory is `web`. Framework is pinned in `web/vercel.json` as `{"framework":"nextjs"}` — without that pin, Vercel's import detects `framework: null` and every route 404s despite a clean build. Don't remove `web/vercel.json`.
 
 ## Guardrails (non-negotiable)
 - **Embeds + licensed APIs only.** Never scrape-and-rehost third-party images/videos/article bodies. Link out for RSS; embed (don't download) for video.
@@ -127,7 +132,7 @@ Auth/accounts · Docker · Pexels or extra feeds (Reddit/KYM) · Meme Battle/vot
 
 **Built beyond the original PoC:** `news` agent + `/news` News Desk (worldwide cat-news researcher via Google News); content/tool tabs `/quiz` (randomised each play), `/legends` (PD/CC Wikimedia images where licensing allows, else emoji), `/sounds`, `/breeds`, `/cat-years` (age calculator), `/can-cats-eat` (food safety checker — entries now carry real Wikimedia Commons photos and an **"Ask the AI"** lookup that calls Adesso AI Hub via `web/src/app/api/food-check/route.ts` + `lib/aiFoodCheck.ts` with Wikimedia/Pexels image lookup + Langfuse tracing; cached in-memory; rate-limited), `/body-language` (behaviour decoder) (client, no-DB; decorative photos via fail-soft TheCatAPI); the Living Feed **split into `/` (photos) and `/videos`** by `media_type`; **TikTok** embeds in `scout`; a warm light/dark theme toggle; SEO (sitemap/robots/JSON-LD); affiliate + social/newsletter **placeholders**; **Supabase RLS** (`supabase/rls.sql`), a **Vercel** deploy, and a **scaffolded-inactive** daily-refresh workflow (`.github/workflows/refresh.yml`) — see `README.md`. Added post-PoC at the owner's direction.
 
-**Wave A/B/C/D (May 2026)** — implemented the no-DB content + tools wave from `proposed_next_steps.md`. New routes: `/tools` (hub) + `/tools/food-cost`, `/tools/kitten-growth`, `/tools/pregnancy`, `/tools/vaccinations`, `/tools/first-aid`, `/tools/adoption` (Petfinder placeholder), `/tools/cat-cafe-finder` (Maps placeholder); `/names`, `/plants`, `/coats`, `/zodiac`; `/culture` (hub) + `/culture/{idioms,meanings,famous,science,art,music,screen,big-cats,calendar}`; `/brands` (32 curated brands across 8 categories, reusing `AffiliateCard`, with `rel="sponsored nofollow"`); `/links` (67-entry vetted cat-web directory, link-out only); `/disclosure` (affiliate disclosure). Affiliate research lives in `docs/compass_artifact_wf-ba5d9a5f-5db2-4384-aba8-8f7edf97aeab_text_markdown.md` and is paraphrased into `lib/brands.ts`. All content original-wording; images are Wikimedia Commons (PD/CC) with attribution + Commons file URL, otherwise emoji/text-only fallback.
+**Wave A/B/C/D (May 2026)** — implemented the no-DB content + tools wave from `next_steps.md` (consolidated roadmap). New routes: `/tools` (hub) + `/tools/food-cost`, `/tools/kitten-growth`, `/tools/pregnancy`, `/tools/vaccinations`, `/tools/first-aid`, `/tools/adoption` (Petfinder placeholder), `/tools/cat-cafe-finder` (Maps placeholder); `/names`, `/plants`, `/coats`, `/zodiac`; `/culture` (hub) + `/culture/{idioms,meanings,famous,science,art,music,screen,big-cats,calendar}`; `/brands` (32 curated brands across 8 categories, reusing `AffiliateCard`, with `rel="sponsored nofollow"`); `/links` (67-entry vetted cat-web directory, link-out only); `/disclosure` (affiliate disclosure). Affiliate research lives in `docs/compass_artifact_wf-ba5d9a5f-5db2-4384-aba8-8f7edf97aeab_text_markdown.md` and is paraphrased into `lib/brands.ts`. All content original-wording; images are Wikimedia Commons (PD/CC) with attribution + Commons file URL, otherwise emoji/text-only fallback.
 
 ## Build order
 schema → `clients.py` → `scout` (verify rows) → `judge` (verify scores) → web **Living Feed** → `japan` (verify article) → **/japan** → **Catdle**. Get each step working before the next.

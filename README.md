@@ -26,7 +26,7 @@ The two halves share **only the Supabase schema** — there is no API between th
 Warm light/dark theme toggle (header, top-right). Affiliate cards link to **real products** (not
 yet monetised — add a retailer tag in `web/src/lib/products.ts`); social/newsletter/sign-in items
 are still **placeholders**. See [`PROJECT.md`](PROJECT.md) for the spec and
-[`proposed_next_steps.md`](proposed_next_steps.md) for what's next.
+[`next_steps.md`](next_steps.md) for what's next.
 
 ---
 
