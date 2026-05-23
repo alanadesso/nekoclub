@@ -18,13 +18,20 @@ export default async function Home() {
       <Script src="//assets.pinterest.com/js/pinit.js" strategy="lazyOnload" />
       <Hero />
       <section>
-        <h2 className="text-2xl font-bold mb-1">Photo Feed</h2>
-        <p className="opacity-60 mb-6 text-sm">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Photo Feed
+        </p>
+        <h2 className="font-display text-3xl font-semibold mb-2">AI-curated cat photos</h2>
+        <p className="text-sm text-foreground/70 mb-6">
           Cat photos fetched and scored by AI agents, ordered by virality.
-          Looking for clips? Try the <a href="/videos" className="text-accent hover:underline">Videos</a> tab.
+          Looking for clips? Try the{" "}
+          <a href="/videos" className="font-semibold text-primary hover:underline">
+            Videos
+          </a>{" "}
+          tab.
         </p>
         {feed.length === 0 ? (
-          <p className="opacity-60">
+          <p className="text-foreground/65">
             No scored photos yet. Run the agents: <code>make scout</code> then <code>make judge</code>.
           </p>
         ) : (
@@ -36,9 +43,12 @@ export default async function Home() {
         )}
       </section>
 
-      <section className="mt-12">
-        <h2 className="text-xl font-bold">Cat-parent picks</h2>
-        <p className="opacity-60 mb-4 text-sm">
+      <section className="mt-14">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Affiliate picks
+        </p>
+        <h2 className="font-display text-2xl font-semibold">Cat-parent picks</h2>
+        <p className="text-sm text-foreground/70 mb-4">
           Real, well-reviewed cat gear. Affiliate links — we may earn a commission (disclosure).
         </p>
         <div className="grid gap-4 sm:grid-cols-3">

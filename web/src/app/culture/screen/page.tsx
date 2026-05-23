@@ -18,8 +18,11 @@ const FORMAT_LABELS: Record<Screen["format"], string> = {
 export default function ScreenPage() {
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">Cats on Screen 🎬</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+        Cats on Screen 🎬
+      </p>
+      <h1 className="font-display text-3xl font-bold mb-2">Cat-led films & shows</h1>
+      <p className="text-foreground/70 mb-6 text-sm">
         A quick directory of cat-led films, shows and documentaries — animated,
         live-action, and the famously chaotic Cats (2019).
       </p>
@@ -27,25 +30,25 @@ export default function ScreenPage() {
         {SCREEN.map((s) => (
           <li
             key={`${s.title}-${s.year}`}
-            className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5"
+            className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
           >
             <div className="flex items-start justify-between gap-2">
-              <h3 className="font-semibold leading-tight">{s.title}</h3>
-              <span className="text-[11px] uppercase tracking-wide opacity-60 whitespace-nowrap">
+              <h3 className="font-display text-lg font-semibold leading-tight">{s.title}</h3>
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60 whitespace-nowrap">
                 {s.year}
               </span>
             </div>
-            <span className="text-[11px] uppercase tracking-wide font-semibold rounded-full px-2 py-0.5 bg-accent/15 text-accent w-fit">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] font-semibold rounded-sm border border-border bg-primary/15 text-primary px-2 py-0.5 w-fit">
               {FORMAT_LABELS[s.format]}
             </span>
-            <p className="text-sm opacity-75">{s.blurb}</p>
-            <p className="text-xs italic opacity-60">Notable cat: {s.notable_cat}</p>
+            <p className="text-sm text-foreground/75">{s.blurb}</p>
+            <p className="font-mono text-xs italic text-foreground/65">Notable cat: {s.notable_cat}</p>
             {s.source_url && (
               <a
                 href={s.source_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-accent hover:underline mt-auto pt-1"
+                className="text-xs font-semibold text-primary hover:underline mt-auto pt-1"
               >
                 More →
               </a>

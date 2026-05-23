@@ -9,18 +9,18 @@ export const metadata: Metadata = {
 };
 
 const STATUS_META: Record<BigCat["status"], string> = {
-  "Least Concern": "bg-green-500/15 text-green-700 dark:text-green-300",
-  Vulnerable: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  "Near Threatened": "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  Endangered: "bg-red-500/15 text-red-700 dark:text-red-300",
-  "Critically Endangered": "bg-red-600/20 text-red-700 dark:text-red-300",
+  "Least Concern": "bg-success/15 text-success border border-success",
+  Vulnerable: "bg-warning/15 text-warning border border-warning",
+  "Near Threatened": "bg-warning/15 text-warning border border-warning",
+  Endangered: "bg-danger/15 text-danger border border-danger",
+  "Critically Endangered": "bg-danger/20 text-danger border-2 border-danger",
 };
 
 function BigCatCard({ cat }: { cat: BigCat }) {
   return (
-    <article className="rounded-xl border border-border bg-surface overflow-hidden flex flex-col">
+    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
       {cat.image && (
-        <div className="relative aspect-[4/3] bg-black/5 dark:bg-white/5">
+        <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
             src={cat.image}
             alt={cat.name}
@@ -32,35 +32,35 @@ function BigCatCard({ cat }: { cat: BigCat }) {
       )}
       <div className="p-4 flex flex-col gap-1.5 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-bold text-lg leading-tight">{cat.name}</h3>
+          <h3 className="font-display font-bold text-xl leading-tight">{cat.name}</h3>
           <span
-            className={`text-[10px] font-semibold uppercase tracking-wide rounded-full px-2 py-0.5 whitespace-nowrap ${STATUS_META[cat.status]}`}
+            className={`font-mono text-[10px] font-semibold uppercase tracking-[0.14em] rounded-sm px-2 py-0.5 whitespace-nowrap ${STATUS_META[cat.status]}`}
           >
             {cat.status}
           </span>
         </div>
-        <p className="text-xs italic opacity-65">{cat.scientific}</p>
-        <p className="text-xs opacity-65">
+        <p className="font-mono text-xs italic text-foreground/65">{cat.scientific}</p>
+        <p className="font-mono text-xs text-foreground/65">
           {cat.weightKg} · {cat.range}
         </p>
-        <p className="text-sm opacity-80 mt-1">{cat.blurb}</p>
+        <p className="text-sm text-foreground/80 mt-1">{cat.blurb}</p>
         <div>
-          <p className="text-xs uppercase tracking-wide opacity-50 font-semibold mb-1 mt-1">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/55 font-semibold mb-1 mt-1">
             Threats
           </p>
-          <ul className="text-xs opacity-70 list-disc pl-5">
+          <ul className="text-xs text-foreground/70 list-disc pl-5">
             {cat.threats.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
         </div>
-        <p className="text-xs italic opacity-65 mt-1">💡 {cat.cool_fact}</p>
+        <p className="font-mono text-xs italic text-foreground/65 mt-1">💡 {cat.cool_fact}</p>
         {cat.imageCredit && (
           <a
             href={cat.imageHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] opacity-40 hover:underline mt-1 w-fit"
+            className="font-mono text-[10px] text-foreground/45 hover:underline mt-1 w-fit"
           >
             Photo: {cat.imageCredit}
           </a>
@@ -74,8 +74,11 @@ export default function BigCatsPage() {
   return (
     <section className="flex flex-col gap-10">
       <header>
-        <h1 className="text-2xl font-bold mb-1">Big Cats & Conservation 🐅</h1>
-        <p className="opacity-60 text-sm">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Big Cats & Conservation 🐅
+        </p>
+        <h1 className="font-display text-3xl font-bold mb-2">Twenty wild Felidae</h1>
+        <p className="text-foreground/70 text-sm">
           The Felidae family is bigger than you think — twenty wild species,
           from the king of the savannah to a 1.5 kg sand cat that lives in
           deserts.
@@ -83,7 +86,7 @@ export default function BigCatsPage() {
       </header>
 
       <div>
-        <h2 className="text-xl font-bold mb-4">Species</h2>
+        <h2 className="font-display text-2xl font-semibold mb-4">Species</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {BIG_CATS.map((c) => (
             <BigCatCard key={c.scientific} cat={c} />
@@ -92,27 +95,27 @@ export default function BigCatsPage() {
       </div>
 
       <div>
-        <h2 className="text-xl font-bold mb-4">Where to support them</h2>
+        <h2 className="font-display text-2xl font-semibold mb-4">Where to support them</h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {CONSERVATION_ORGS.map((o) => (
             <li
               key={o.name}
-              className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1"
+              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1"
             >
               <div className="flex items-start justify-between gap-2">
                 <a
                   href={o.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-accent hover:underline"
+                  className="font-display font-semibold text-primary hover:underline"
                 >
                   {o.name} →
                 </a>
-                <span className="text-[11px] uppercase tracking-wide opacity-60 whitespace-nowrap">
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60 whitespace-nowrap">
                   {o.region}
                 </span>
               </div>
-              <p className="text-sm opacity-75">{o.focus}</p>
+              <p className="text-sm text-foreground/75">{o.focus}</p>
             </li>
           ))}
         </ul>

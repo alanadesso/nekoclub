@@ -22,9 +22,9 @@ const CAT_LABELS: Record<CatMeaning["category"], { label: string; emoji: string 
 function MeaningCard({ entry }: { entry: CatMeaning }) {
   const meta = CAT_LABELS[entry.category];
   return (
-    <article className="rounded-xl border border-border bg-surface overflow-hidden flex flex-col">
+    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
       {entry.image && (
-        <div className="relative aspect-[4/3] bg-black/5 dark:bg-white/5">
+        <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
             src={entry.image}
             alt={entry.term}
@@ -36,15 +36,15 @@ function MeaningCard({ entry }: { entry: CatMeaning }) {
       )}
       <div className="p-4 flex flex-col gap-1.5 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-semibold leading-tight">{entry.term}</h3>
-          <span className="text-[11px] uppercase tracking-wide opacity-60 whitespace-nowrap">
+          <h3 className="font-display text-lg font-semibold leading-tight">{entry.term}</h3>
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60 whitespace-nowrap">
             {meta.emoji} {meta.label}
           </span>
         </div>
-        <p className="text-sm opacity-75">{entry.blurb}</p>
+        <p className="text-sm text-foreground/75">{entry.blurb}</p>
         <p
-          className={`text-xs font-semibold ${
-            entry.isActuallyCat ? "text-accent" : "opacity-50"
+          className={`font-mono text-xs uppercase tracking-[0.14em] font-semibold ${
+            entry.isActuallyCat ? "text-primary" : "text-foreground/55"
           }`}
         >
           {entry.isActuallyCat
@@ -52,14 +52,14 @@ function MeaningCard({ entry }: { entry: CatMeaning }) {
             : "❌ Not actually a cat"}
         </p>
         {entry.fun_fact && (
-          <p className="text-xs italic opacity-65 mt-1">{entry.fun_fact}</p>
+          <p className="text-xs italic text-foreground/65 mt-1">{entry.fun_fact}</p>
         )}
         {entry.imageCredit && (
           <a
             href={entry.imageHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] opacity-40 hover:underline mt-1 w-fit"
+            className="font-mono text-[10px] text-foreground/45 hover:underline mt-1 w-fit"
           >
             Photo: {entry.imageCredit}
           </a>
@@ -72,8 +72,11 @@ function MeaningCard({ entry }: { entry: CatMeaning }) {
 export default function MeaningsPage() {
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">The Many Meanings of CAT 🧠</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+        The Many Meanings of CAT 🧠
+      </p>
+      <h1 className="font-display text-3xl font-bold mb-2">Three letters, many meanings</h1>
+      <p className="text-foreground/70 mb-6 text-sm">
         Thirty terms that share three letters. Pop quiz: which are about the
         animal, and which are just a coincidence of cabling?
       </p>

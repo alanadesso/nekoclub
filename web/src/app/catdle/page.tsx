@@ -12,8 +12,9 @@ export default function CatdlePage() {
   const day = dayNumber();
   return (
     <section className="flex flex-col items-center">
-      <h1 className="text-2xl font-bold mb-1">Catdle 🎮</h1>
-      <p className="opacity-60 mb-6 text-sm">Guess the daily 5-letter cat word in six tries.</p>
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Daily Word Game</p>
+      <h1 className="font-display text-3xl font-bold mb-2">Catdle 🎮</h1>
+      <p className="text-sm text-foreground/70 mb-6">Guess the daily 5-letter cat word in six tries.</p>
       <CatdleBoard solution={solution} dayNumber={day} />
     </section>
   );

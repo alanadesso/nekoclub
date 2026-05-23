@@ -84,8 +84,11 @@ const TOOLS = [
 export default function ToolsHub() {
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">Cat Tools 🧰</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+        Cat Tools 🧰
+      </p>
+      <h1 className="font-display text-3xl font-bold mb-2">Calculators & checkers</h1>
+      <p className="text-foreground/70 mb-6 text-sm">
         Calculators, safety checkers and helpers — everything we&rsquo;ve built
         for cat parents.
       </p>
@@ -95,13 +98,13 @@ export default function ToolsHub() {
           <li key={t.href}>
             <a
               href={t.href}
-              className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5 hover:border-accent hover:bg-accent/5 transition h-full"
+              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5 h-full hover:bg-primary/5 transition"
             >
               <span className="text-2xl" aria-hidden>
                 {t.emoji}
               </span>
-              <span className="font-semibold leading-tight">{t.title}</span>
-              <p className="text-sm opacity-70">{t.blurb}</p>
+              <span className="font-display text-lg font-semibold leading-tight">{t.title}</span>
+              <p className="text-sm text-foreground/70">{t.blurb}</p>
             </a>
           </li>
         ))}

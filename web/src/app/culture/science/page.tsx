@@ -19,10 +19,13 @@ const CAT_LABELS: Record<ScienceFact["category"], { label: string; emoji: string
 export default function SciencePage() {
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">Cats in Science 🔬</h1>
-      <p className="opacity-60 mb-6 text-sm">
-        Twenty things cats teach us — about purring physics, vestibular
-        engineering, terminal velocity, and the limits of quantum imagination.
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+        Cats in Science 🔬
+      </p>
+      <h1 className="font-display text-3xl font-bold mb-2">Twenty things cats teach us</h1>
+      <p className="text-foreground/70 mb-6 text-sm">
+        Purring physics, vestibular engineering, terminal velocity, and the
+        limits of quantum imagination.
       </p>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SCIENCE_FACTS.map((f) => {
@@ -30,24 +33,24 @@ export default function SciencePage() {
           return (
             <li
               key={f.topic}
-              className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-2"
+              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-2"
             >
               <div className="flex items-start justify-between gap-2">
-                <h3 className="font-semibold leading-tight">{f.topic}</h3>
-                <span className="text-[11px] uppercase tracking-wide opacity-60 whitespace-nowrap">
+                <h3 className="font-display text-lg font-semibold leading-tight">{f.topic}</h3>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60 whitespace-nowrap">
                   {meta.emoji} {meta.label}
                 </span>
               </div>
               {f.number && (
-                <p className="text-accent font-mono font-bold text-lg">{f.number}</p>
+                <p className="font-mono text-primary font-bold text-lg">{f.number}</p>
               )}
-              <p className="text-sm opacity-80">{f.fact}</p>
+              <p className="text-sm text-foreground/80">{f.fact}</p>
               {f.source_url && (
                 <a
                   href={f.source_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-accent hover:underline mt-auto pt-1"
+                  className="text-xs font-semibold text-primary hover:underline mt-auto pt-1"
                 >
                   Source →
                 </a>

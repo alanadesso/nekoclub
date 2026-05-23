@@ -9,13 +9,14 @@ export const metadata: Metadata = {
 export default function DisclosurePage() {
   return (
     <article className="max-w-2xl flex flex-col gap-4 text-[15px] leading-relaxed">
-      <h1 className="text-3xl font-bold">Affiliate Disclosure</h1>
-      <p className="text-sm opacity-60">Last updated: May 2026</p>
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60">Site Policy</p>
+      <h1 className="font-display text-3xl font-bold">Affiliate Disclosure</h1>
+      <p className="text-sm text-foreground/60">Last updated: May 2026</p>
 
-      <h2 className="text-xl font-bold mt-4">The short version</h2>
+      <h2 className="font-display text-xl font-semibold mt-4">The short version</h2>
       <p>
         Some links on NekoClub — most visibly on{" "}
-        <a href="/brands" className="text-accent hover:underline">
+        <a href="/brands" className="font-semibold text-primary hover:underline">
           /brands
         </a>{" "}
         and in the &ldquo;Cat-parent picks&rdquo; cards across the site — are{" "}
@@ -24,7 +25,7 @@ export default function DisclosurePage() {
         price either way. That&rsquo;s it.
       </p>
 
-      <h2 className="text-xl font-bold mt-4">Why we do it</h2>
+      <h2 className="font-display text-xl font-semibold mt-4">Why we do it</h2>
       <p>
         NekoClub is free, ad-light, and run by humans (and cats). Affiliate
         commissions are the main way the site stays online without showing you
@@ -33,7 +34,7 @@ export default function DisclosurePage() {
         genuinely think is worth your time and money.
       </p>
 
-      <h2 className="text-xl font-bold mt-4">How affiliate links are marked</h2>
+      <h2 className="font-display text-xl font-semibold mt-4">How affiliate links are marked</h2>
       <ul className="list-disc pl-6 flex flex-col gap-1.5">
         <li>
           Every affiliate link carries the HTML attribute{" "}
@@ -44,7 +45,7 @@ export default function DisclosurePage() {
         </li>
         <li>
           Brand cards on{" "}
-          <a href="/brands" className="text-accent hover:underline">
+          <a href="/brands" className="font-semibold text-primary hover:underline">
             /brands
           </a>{" "}
           display a coloured badge showing whether the link is a live affiliate,
@@ -57,7 +58,7 @@ export default function DisclosurePage() {
         </li>
       </ul>
 
-      <h2 className="text-xl font-bold mt-4">Networks we use</h2>
+      <h2 className="font-display text-xl font-semibold mt-4">Networks we use</h2>
       <p>Where applicable, NekoClub participates in:</p>
       <ul className="list-disc pl-6 flex flex-col gap-1.5">
         <li>Amazon Associates (multiple regional storefronts)</li>
@@ -68,13 +69,13 @@ export default function DisclosurePage() {
       </ul>
       <p>
         The full per-brand breakdown lives next to each card on{" "}
-        <a href="/brands" className="text-accent hover:underline">
+        <a href="/brands" className="font-semibold text-primary hover:underline">
           /brands
         </a>
         .
       </p>
 
-      <h2 className="text-xl font-bold mt-4">What we don&rsquo;t do</h2>
+      <h2 className="font-display text-xl font-semibold mt-4">What we don&rsquo;t do</h2>
       <ul className="list-disc pl-6 flex flex-col gap-1.5">
         <li>
           We don&rsquo;t inject affiliate links into editorial articles unless we
@@ -91,25 +92,25 @@ export default function DisclosurePage() {
         </li>
       </ul>
 
-      <h2 className="text-xl font-bold mt-4">Health, food &amp; product claims</h2>
+      <h2 className="font-display text-xl font-semibold mt-4">Health, food &amp; product claims</h2>
       <p>
         Everything you read on NekoClub is{" "}
         <strong>informational, not veterinary advice</strong>. If your cat has
         eaten something you&rsquo;re worried about, call your vet or an{" "}
-        <a href="/tools/first-aid" className="text-accent hover:underline">
+        <a href="/tools/first-aid" className="font-semibold text-primary hover:underline">
           animal-poison hotline
         </a>{" "}
         first.
       </p>
 
-      <h2 className="text-xl font-bold mt-4">Questions</h2>
+      <h2 className="font-display text-xl font-semibold mt-4">Questions</h2>
       <p>
         Spotted a broken affiliate link, or want us to add a brand?{" "}
         <a
           href="https://github.com/alanadesso/cats/issues"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent hover:underline"
+          className="font-semibold text-primary hover:underline"
         >
           Open a GitHub issue
         </a>

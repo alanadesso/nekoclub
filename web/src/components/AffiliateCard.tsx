@@ -15,9 +15,9 @@ export type AffiliateProduct = {
 // Associates / retailer tag to `href` when monetisation goes live.
 export default function AffiliateCard({ product }: { product: AffiliateProduct }) {
   return (
-    <div className="rounded-xl border border-border bg-surface overflow-hidden flex flex-col">
+    <div className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
       {product.image && (
-        <div className="relative aspect-[4/3] bg-black/5 dark:bg-white/5">
+        <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
             src={product.image}
             alt={product.title}
@@ -28,18 +28,20 @@ export default function AffiliateCard({ product }: { product: AffiliateProduct }
         </div>
       )}
       <div className="p-4 flex flex-col gap-1.5 flex-1">
-        <span className="text-[10px] uppercase tracking-wide font-semibold text-accent-2">
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary">
           Affiliate pick
         </span>
-        <h4 className="font-semibold leading-tight">{product.title}</h4>
-        <p className="text-sm opacity-70">{product.blurb}</p>
+        <h4 className="font-display text-lg font-semibold leading-tight">{product.title}</h4>
+        <p className="text-sm text-foreground/75">{product.blurb}</p>
         <div className="mt-auto pt-2 flex items-center justify-between">
-          {product.priceHint && <span className="text-sm font-medium">{product.priceHint}</span>}
+          {product.priceHint && (
+            <span className="font-mono text-sm font-medium">{product.priceHint}</span>
+          )}
           <a
             href={product.href ?? "#"}
             target="_blank"
             rel="sponsored nofollow noopener noreferrer"
-            className="text-sm font-semibold text-accent hover:underline"
+            className="text-sm font-semibold text-primary hover:underline"
           >
             View product →
           </a>
@@ -49,7 +51,7 @@ export default function AffiliateCard({ product }: { product: AffiliateProduct }
             href={product.imageHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] opacity-40 hover:underline w-fit"
+            className="font-mono text-[10px] text-foreground/40 hover:underline w-fit"
           >
             Photo: {product.imageCredit} · Wikimedia Commons
           </a>

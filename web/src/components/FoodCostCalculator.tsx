@@ -35,14 +35,14 @@ export default function FoodCostCalculator() {
           <button
             key={p.label}
             onClick={() => applyPreset(p)}
-            className="rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold hover:bg-accent/10 hover:text-accent hover:border-accent transition"
+            className="dither-frame rounded-sm bg-surface px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] hover:bg-primary/10 hover:text-primary transition"
           >
             {p.label}
           </button>
         ))}
       </div>
 
-      <div className="rounded-xl border border-border bg-surface p-5 flex flex-col gap-4">
+      <div className="dither-frame rounded-md bg-surface p-5 flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-2 text-sm font-medium">
             Cat weight (kg)
@@ -55,7 +55,7 @@ export default function FoodCostCalculator() {
               onChange={(e) =>
                 setWeightKg(Math.max(0.5, Math.min(12, Number(e.target.value) || 0)))
               }
-              className="rounded-lg border border-border bg-background px-3 py-2 text-base"
+              className="rounded-sm border-2 border-border bg-background px-3 py-2 font-mono text-base focus:outline-none focus:border-primary"
             />
           </label>
 
@@ -70,7 +70,7 @@ export default function FoodCostCalculator() {
               onChange={(e) =>
                 setCats(Math.max(1, Math.min(10, Number(e.target.value) || 1)))
               }
-              className="rounded-lg border border-border bg-background px-3 py-2 text-base"
+              className="rounded-sm border-2 border-border bg-background px-3 py-2 font-mono text-base focus:outline-none focus:border-primary"
             />
           </label>
 
@@ -79,7 +79,7 @@ export default function FoodCostCalculator() {
             <select
               value={diet}
               onChange={(e) => setDiet(e.target.value as DietType)}
-              className="rounded-lg border border-border bg-background px-3 py-2 text-base"
+              className="rounded-sm border-2 border-border bg-background px-3 py-2 text-base focus:outline-none focus:border-primary"
             >
               {DIETS.map((d) => (
                 <option key={d.key} value={d.key}>
@@ -94,7 +94,7 @@ export default function FoodCostCalculator() {
             <select
               value={litter}
               onChange={(e) => setLitter(e.target.value as LitterType)}
-              className="rounded-lg border border-border bg-background px-3 py-2 text-base"
+              className="rounded-sm border-2 border-border bg-background px-3 py-2 text-base focus:outline-none focus:border-primary"
             >
               {LITTERS.map((l) => (
                 <option key={l.key} value={l.key}>
@@ -106,29 +106,29 @@ export default function FoodCostCalculator() {
         </div>
       </div>
 
-      <div className="rounded-2xl border-2 border-accent bg-accent/5 p-6">
-        <p className="text-xs uppercase tracking-wide font-semibold opacity-60 mb-2">
+      <div className="dither-panel dither-frame rounded-md p-6" data-tone="primary">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] font-semibold opacity-80 mb-2">
           Annual estimate
         </p>
-        <div className="text-4xl font-extrabold text-accent">
+        <div className="font-display text-5xl font-bold">
           ${Math.round(estimate.total).toLocaleString()}
         </div>
-        <p className="text-sm opacity-70 mt-1">
+        <p className="text-sm opacity-90 mt-1">
           ${Math.round(estimate.total / 12).toLocaleString()} / month
         </p>
         <div className="grid grid-cols-2 gap-4 mt-4 text-sm">
           <div>
-            <p className="opacity-60 text-xs uppercase tracking-wide font-semibold">Food</p>
-            <p className="font-semibold">${Math.round(estimate.food).toLocaleString()}/yr</p>
+            <p className="font-mono opacity-80 text-xs uppercase tracking-[0.14em] font-semibold">Food</p>
+            <p className="font-display font-semibold text-lg">${Math.round(estimate.food).toLocaleString()}/yr</p>
           </div>
           <div>
-            <p className="opacity-60 text-xs uppercase tracking-wide font-semibold">Litter</p>
-            <p className="font-semibold">${Math.round(estimate.litter).toLocaleString()}/yr</p>
+            <p className="font-mono opacity-80 text-xs uppercase tracking-[0.14em] font-semibold">Litter</p>
+            <p className="font-display font-semibold text-lg">${Math.round(estimate.litter).toLocaleString()}/yr</p>
           </div>
         </div>
       </div>
 
-      <p className="text-xs opacity-50">
+      <p className="font-mono text-xs text-foreground/55">
         Rough US-retail estimate based on typical price points. Premium brands,
         prescription diets and country-specific markups will move these numbers
         a lot.

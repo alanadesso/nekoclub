@@ -20,13 +20,14 @@ export default async function Videos() {
       <Script src="https://www.tiktok.com/embed.js" strategy="lazyOnload" />
       <Script src="https://www.instagram.com/embed.js" strategy="lazyOnload" />
       <section>
-        <h1 className="text-2xl font-bold mb-1">Cat Videos</h1>
-        <p className="opacity-60 mb-6 text-sm">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Video Feed</p>
+        <h1 className="font-display text-3xl font-bold mb-2">Cat Videos</h1>
+        <p className="text-sm text-foreground/70 mb-6">
           Embedded YouTube, TikTok &amp; Instagram cat clips, scored by AI for virality.
-          Prefer stills? See the <a href="/" className="text-accent hover:underline">Photo Feed</a>.
+          Prefer stills? See the <a href="/" className="font-semibold text-primary hover:underline">Photo Feed</a>.
         </p>
         {feed.length === 0 ? (
-          <p className="opacity-60">
+          <p className="text-foreground/65">
             No scored videos yet. Run the agents: <code>make scout</code> then <code>make judge</code>.
           </p>
         ) : (

@@ -63,20 +63,23 @@ export default function CatCafePlaceholder() {
   return (
     <section className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-bold mb-1">Cat-Café Finder ☕🐱</h1>
-        <p className="opacity-60 text-sm">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Cat-Café Finder ☕🐱
+        </p>
+        <h1 className="font-display text-3xl font-bold mb-2">Where to sip with cats</h1>
+        <p className="text-foreground/70 text-sm">
           A live map by city is coming. Until then, here&rsquo;s a curated
           shortlist of well-known cat cafés worldwide.
         </p>
       </header>
 
-      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm">
+      <div className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-3 text-sm">
         ⚙️ <strong>Coming soon:</strong> a live map powered by{" "}
         <a
           href="https://developers.google.com/maps"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent hover:underline"
+          className="font-semibold text-primary hover:underline"
         >
           Google Maps Places
         </a>{" "}
@@ -87,18 +90,18 @@ export default function CatCafePlaceholder() {
         {STARTER_CAFES.map((entry) => (
           <li
             key={entry.name}
-            className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5"
+            className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
           >
-            <span className="text-[11px] font-semibold uppercase tracking-wide opacity-60">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/60">
               {entry.city}
             </span>
-            <span className="font-semibold leading-tight">{entry.name}</span>
-            <p className="text-sm opacity-75">{entry.blurb}</p>
+            <span className="font-display text-lg font-semibold leading-tight">{entry.name}</span>
+            <p className="text-sm text-foreground/75">{entry.blurb}</p>
             <a
               href={entry.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-semibold text-accent hover:underline mt-auto pt-2"
+              className="text-sm font-semibold text-primary hover:underline mt-auto pt-2"
             >
               Visit site →
             </a>
@@ -106,7 +109,7 @@ export default function CatCafePlaceholder() {
         ))}
       </ul>
 
-      <p className="text-xs opacity-50 mt-4">
+      <p className="font-mono text-xs text-foreground/55 mt-4">
         Etiquette: gentle, quiet, never wake a sleeping cat, and always wash your
         hands on the way in and out.
       </p>

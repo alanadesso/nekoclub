@@ -25,12 +25,13 @@ export default async function NewsPage() {
   const photos = news.length ? await getCatImages(news.length) : [];
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">News Desk 📰</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">News Desk</p>
+      <h1 className="font-display text-3xl font-bold mb-2">Worldwide cat news 📰</h1>
+      <p className="text-sm text-foreground/70 mb-6">
         Wholesome cat news from around the world, summarised by AI — always linking the source.
       </p>
       {news.length === 0 ? (
-        <p className="opacity-60">
+        <p className="text-foreground/65">
           No news yet. Run the agent: <code>make news</code>.
         </p>
       ) : (

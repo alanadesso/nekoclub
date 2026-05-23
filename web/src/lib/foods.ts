@@ -16,9 +16,9 @@ export type Food = {
 };
 
 export const SAFETY_META: Record<Safety, { label: string; badge: string; rank: number }> = {
-  toxic: { label: "Toxic", badge: "bg-red-500/15 text-red-700 dark:text-red-300", rank: 0 },
-  caution: { label: "Caution", badge: "bg-amber-500/15 text-amber-700 dark:text-amber-300", rank: 1 },
-  safe: { label: "Safe", badge: "bg-green-500/15 text-green-700 dark:text-green-300", rank: 2 },
+  toxic: { label: "Toxic", badge: "bg-danger/15 text-danger", rank: 0 },
+  caution: { label: "Caution", badge: "bg-warning/15 text-warning", rank: 1 },
+  safe: { label: "Safe", badge: "bg-success/15 text-success", rank: 2 },
 };
 
 const slugify = (name: string): string =>

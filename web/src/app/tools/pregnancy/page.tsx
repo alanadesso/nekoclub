@@ -12,8 +12,11 @@ export default function PregnancyPage() {
   return (
     <section className="flex flex-col gap-8">
       <header>
-        <h1 className="text-2xl font-bold mb-1">Cat Pregnancy Timeline 🤰</h1>
-        <p className="opacity-60 text-sm">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Cat Pregnancy Timeline 🤰
+        </p>
+        <h1 className="font-display text-3xl font-bold mb-2">63 days, eight stages</h1>
+        <p className="text-foreground/70 text-sm">
           Cat pregnancy lasts about 63-67 days. Pick a conception date and walk
           the eight stages of feline gestation.
         </p>
@@ -22,21 +25,21 @@ export default function PregnancyPage() {
       <PregnancyCalculator />
 
       <div>
-        <h2 className="text-xl font-bold mb-4">Preparing for kittens</h2>
+        <h2 className="font-display text-2xl font-semibold mb-4">Preparing for kittens</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {PREP_TIPS.map((tip) => (
             <li
               key={tip.title}
-              className="rounded-xl border border-border bg-surface p-4 flex flex-col gap-1.5"
+              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
             >
-              <span className="font-semibold">{tip.title}</span>
-              <p className="text-sm opacity-75">{tip.body}</p>
+              <span className="font-display text-lg font-semibold">{tip.title}</span>
+              <p className="text-sm text-foreground/75">{tip.body}</p>
             </li>
           ))}
         </ul>
       </div>
 
-      <p className="text-xs opacity-50">
+      <p className="font-mono text-xs text-foreground/55">
         Always work with a vet during cat pregnancy. Confirm with an ultrasound
         from day 25 and a vet visit close to delivery.
       </p>

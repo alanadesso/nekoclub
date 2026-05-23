@@ -50,12 +50,43 @@ Use `uv add <pkg>` (never edit deps by hand or use pip). Use `pnpm` (never npm/y
 Makefile                       # make agents / scout / judge / japan / news / web / lint
 supabase/schema.sql            # the contract (items, item_scores, articles, news)
 agents/newsroom/{clients,scout,judge,japan,news}.py
-web/src/app/{page,news,japan,catdle,quiz,legends,sounds,breeds,cat-years,can-cats-eat,body-language}/page.tsx
+
+# App routes (App Router, all under web/src/app/<route>/page.tsx unless noted)
+#   DB-backed:   /  (photos), /videos, /news, /japan
+#   No-DB game:  /catdle
+#   No-DB tools: /tools (+ /tools/{food-cost,kitten-growth,pregnancy,vaccinations,
+#                first-aid,adoption,cat-cafe-finder}), /names, /plants, /coats,
+#                /zodiac, /breeds, /cat-years, /can-cats-eat, /body-language, /sounds
+#   No-DB content: /quiz, /legends, /culture (+ /culture/{idioms,meanings,famous,
+#                  science,art,music,screen,big-cats,calendar})
+#   Affiliate:   /brands  (32 curated brands across 8 categories, AffiliateCard)
+#   Directory:   /links   (67-entry vetted cat-web directory, link-out only)
+#   Boilerplate: /disclosure
+#   API routes:  web/src/app/api/food-check/route.ts  (AI Hub food lookup)
 web/src/app/{sitemap,robots}.ts                          # SEO
-web/src/components/{ContentCard,NewsCard,ArticleCard,CatdleBoard,QuizBoard,LegendCard,
-                    PurrPlayer,BreedPicker,CatAgeCalculator,FoodChecker,BodyLanguageGuide,
-                    AffiliateCard,Hero,Footer,ThemeToggle}.tsx
-web/src/lib/{supabase,words,markdown,quiz,legends,breeds,catAge,foods,bodyLanguage,catImages,products}.ts
+web/src/app/{layout,globals.css,icon.svg}                # shell + theme + favicon
+
+web/src/components/
+  # DB-backed cards
+  ContentCard.tsx NewsCard.tsx ArticleCard.tsx
+  # Games / interactive widgets
+  CatdleBoard.tsx QuizBoard.tsx LegendCard.tsx PurrPlayer.tsx BreedPicker.tsx
+  CatAgeCalculator.tsx FoodChecker.tsx BodyLanguageGuide.tsx
+  FoodCostCalculator.tsx KittenGrowthCalculator.tsx PregnancyCalculator.tsx
+  PlantChecker.tsx NameGenerator.tsx ZodiacFinder.tsx
+  # Shell / monetisation
+  Hero.tsx Footer.tsx ThemeToggle.tsx AffiliateCard.tsx
+
+web/src/lib/
+  supabase.ts markdown.ts catImages.ts images.ts        # infra / data helpers
+  words.ts quiz.ts legends.ts breeds.ts                  # game / content data
+  catAge.ts foods.ts bodyLanguage.ts plants.ts coats.ts  # tool data
+  foodCost.ts kittenGrowth.ts pregnancy.ts vaccinations.ts firstAid.ts
+  names.ts zodiac.ts                                     # generators
+  aiFoodCheck.ts                                         # AI Hub food lookup
+  products.ts brands.ts catLinks.ts                      # affiliate + directory
+  idioms.ts meaningsOfCat.ts famousCats.ts catScience.ts # /culture content
+  catArt.ts catMusic.ts catScreen.ts bigCats.ts catCalendar.ts
 ```
 
 ## Data contract (Supabase)

@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 function FamousCard({ cat }: { cat: FamousCat }) {
   return (
-    <article className="rounded-xl border border-border bg-surface overflow-hidden flex flex-col">
+    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
       {cat.image && (
-        <div className="relative aspect-[4/3] bg-black/5 dark:bg-white/5">
+        <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
             src={cat.image}
             alt={cat.name}
@@ -24,15 +24,15 @@ function FamousCard({ cat }: { cat: FamousCat }) {
       )}
       <div className="p-4 flex flex-col gap-1.5 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-bold text-lg leading-tight">{cat.name}</h3>
-          <span className="text-[11px] uppercase tracking-wide opacity-60 whitespace-nowrap">
+          <h3 className="font-display font-bold text-xl leading-tight">{cat.name}</h3>
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60 whitespace-nowrap">
             {cat.era}
           </span>
         </div>
-        <p className="text-sm opacity-85 font-medium">{cat.role}</p>
-        <p className="text-sm opacity-75">{cat.story}</p>
+        <p className="text-sm text-foreground/85 font-semibold">{cat.role}</p>
+        <p className="text-sm text-foreground/75">{cat.story}</p>
         {cat.legacy && (
-          <p className="text-xs italic opacity-65 mt-1">Legacy: {cat.legacy}</p>
+          <p className="font-mono text-xs italic text-foreground/65 mt-1">Legacy: {cat.legacy}</p>
         )}
         <div className="flex gap-3 mt-auto pt-2 text-xs">
           {cat.source_url && (
@@ -40,7 +40,7 @@ function FamousCard({ cat }: { cat: FamousCat }) {
               href={cat.source_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent hover:underline"
+              className="font-semibold text-primary hover:underline"
             >
               More →
             </a>
@@ -50,7 +50,7 @@ function FamousCard({ cat }: { cat: FamousCat }) {
               href={cat.imageHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="opacity-40 hover:underline"
+              className="font-mono text-foreground/45 hover:underline"
             >
               Photo: {cat.imageCredit}
             </a>
@@ -64,8 +64,11 @@ function FamousCard({ cat }: { cat: FamousCat }) {
 export default function FamousPage() {
   return (
     <section>
-      <h1 className="text-2xl font-bold mb-1">Famous Cats in History ⭐</h1>
-      <p className="opacity-60 mb-6 text-sm">
+      <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+        Famous Cats in History ⭐
+      </p>
+      <h1 className="font-display text-3xl font-bold mb-2">Governors, sailors, astronauts</h1>
+      <p className="text-foreground/70 mb-6 text-sm">
         Cats who ran governments, sailed oceans, went to space, and were cloned —
         in roughly that order.
       </p>

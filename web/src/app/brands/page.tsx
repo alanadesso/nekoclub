@@ -14,19 +14,19 @@ const STATUS_META: Record<
 > = {
   "live-affiliate": {
     label: "Live affiliate",
-    className: "bg-green-500/15 text-green-700 dark:text-green-300",
+    className: "bg-success/15 text-success border border-success",
   },
   "indirect-via-amazon-etc": {
     label: "Indirect (Amazon etc.)",
-    className: "bg-blue-500/15 text-blue-700 dark:text-blue-300",
+    className: "bg-secondary/15 text-secondary border border-secondary",
   },
   "no-affiliate": {
     label: "No affiliate",
-    className: "bg-zinc-500/15 text-zinc-700 dark:text-zinc-300",
+    className: "bg-surface-2 text-foreground/70 border border-border",
   },
   "donation-only": {
     label: "Donation only",
-    className: "bg-accent/15 text-accent",
+    className: "bg-primary/15 text-primary border border-primary",
   },
 };
 
@@ -36,9 +36,9 @@ function BrandCard({ brand }: { brand: Brand }) {
     brand.affiliate_status === "live-affiliate" ||
     brand.affiliate_status === "indirect-via-amazon-etc";
   return (
-    <article className="rounded-xl border border-border bg-surface overflow-hidden flex flex-col">
+    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
       {brand.image && (
-        <div className="relative aspect-[4/3] bg-black/5 dark:bg-white/5">
+        <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
             src={brand.image}
             alt={brand.name}
@@ -50,21 +50,21 @@ function BrandCard({ brand }: { brand: Brand }) {
       )}
       <div className="p-4 flex flex-col gap-1.5 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-semibold leading-tight">{brand.name}</h3>
-          <span className={`text-[10px] font-semibold uppercase tracking-wide rounded-full px-2 py-0.5 ${s.className} whitespace-nowrap`}>
+          <h3 className="font-display text-lg font-semibold leading-tight">{brand.name}</h3>
+          <span className={`font-mono text-[10px] font-semibold uppercase tracking-[0.14em] rounded-sm px-2 py-0.5 ${s.className} whitespace-nowrap`}>
             {s.label}
           </span>
         </div>
-        <p className="text-sm opacity-80 font-medium">{brand.tagline}</p>
-        <p className="text-sm opacity-65">{brand.blurb}</p>
+        <p className="text-sm text-foreground/80 font-semibold">{brand.tagline}</p>
+        <p className="text-sm text-foreground/65">{brand.blurb}</p>
         {brand.affiliate_notes && (
-          <p className="text-xs italic opacity-60 mt-1">{brand.affiliate_notes}</p>
+          <p className="font-mono text-xs italic text-foreground/60 mt-1">{brand.affiliate_notes}</p>
         )}
         <div className="flex flex-wrap gap-1 mt-1">
           {brand.affiliate_networks?.map((n) => (
             <span
               key={n}
-              className="text-[10px] uppercase tracking-wide opacity-60"
+              className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/60"
             >
               {n}
             </span>
@@ -74,7 +74,7 @@ function BrandCard({ brand }: { brand: Brand }) {
           href={brand.url}
           target="_blank"
           rel={isAffiliate ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
-          className="text-sm font-semibold text-accent hover:underline mt-auto pt-2"
+          className="text-sm font-semibold text-primary hover:underline mt-auto pt-2"
         >
           Visit {brand.name} →
         </a>
@@ -83,7 +83,7 @@ function BrandCard({ brand }: { brand: Brand }) {
             href={brand.imageHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] opacity-40 hover:underline w-fit"
+            className="font-mono text-[10px] text-foreground/45 hover:underline w-fit"
           >
             Photo: {brand.imageCredit}
           </a>
@@ -103,11 +103,14 @@ export default function BrandsPage() {
   return (
     <section className="flex flex-col gap-10">
       <header>
-        <h1 className="text-2xl font-bold mb-1">Cool Cat Brands 🐾</h1>
-        <p className="opacity-60 text-sm">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
+          Cool Cat Brands 🐾
+        </p>
+        <h1 className="font-display text-3xl font-bold mb-2">Cat-named, cat-aesthetic</h1>
+        <p className="text-foreground/70 text-sm">
           A showcase of brands whose name, logo or aesthetic nods to a cat —
           plus where to find them. Affiliate-supported. See our{" "}
-          <a href="/disclosure" className="text-accent hover:underline">
+          <a href="/disclosure" className="font-semibold text-primary hover:underline">
             affiliate disclosure
           </a>
           .
@@ -115,7 +118,7 @@ export default function BrandsPage() {
       </header>
 
       <div>
-        <h2 className="text-xl font-bold mb-3">Featured</h2>
+        <h2 className="font-display text-2xl font-semibold mb-3">Featured</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURED_BRANDS.map((b) => (
             <BrandCard key={b.slug} brand={b} />
@@ -126,11 +129,11 @@ export default function BrandsPage() {
       {byCategory.map((cat) =>
         cat.items.length === 0 ? null : (
           <div key={cat.key}>
-            <h2 className="text-xl font-bold mb-1 flex items-center gap-2">
+            <h2 className="font-display text-2xl font-semibold mb-1 flex items-center gap-2">
               <span aria-hidden>{cat.meta.emoji}</span>
               {cat.meta.label}
             </h2>
-            <p className="opacity-60 mb-4 text-sm">{cat.meta.intro}</p>
+            <p className="text-foreground/70 mb-4 text-sm">{cat.meta.intro}</p>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {cat.items.map((b) => (
                 <BrandCard key={b.slug} brand={b} />
@@ -140,12 +143,12 @@ export default function BrandsPage() {
         ),
       )}
 
-      <p className="text-xs opacity-50">
+      <p className="font-mono text-xs text-foreground/55">
         Affiliate links above carry{" "}
-        <code className="font-mono text-[11px] bg-surface px-1 py-0.5 rounded">rel=&quot;sponsored nofollow&quot;</code>{" "}
+        <code className="font-mono text-[11px] bg-surface-2 border border-border px-1 py-0.5 rounded-sm">rel=&quot;sponsored nofollow&quot;</code>{" "}
         as required by major search engines. NekoClub may earn a commission when
         you buy through a live-affiliate link — at no extra cost to you. See{" "}
-        <a href="/disclosure" className="text-accent hover:underline">
+        <a href="/disclosure" className="font-semibold text-primary hover:underline">
           /disclosure
         </a>{" "}
         for the full breakdown.

@@ -108,8 +108,8 @@ export default function PurrPlayer() {
   const Btn = ({ onClick, children, on }: { onClick: () => void; children: React.ReactNode; on?: boolean }) => (
     <button
       onClick={onClick}
-      className={`rounded-2xl border-2 px-6 py-5 text-lg font-semibold transition hover:shadow-md ${
-        on ? "border-accent bg-accent/10" : "border-border bg-surface hover:border-accent"
+      className={`dither-frame font-display rounded-md px-6 py-5 text-lg font-semibold transition ${
+        on ? "bg-primary text-white" : "bg-surface text-foreground"
       }`}
     >
       {children}
@@ -119,8 +119,8 @@ export default function PurrPlayer() {
   return (
     <div className="flex flex-col gap-8 max-w-xl">
       <section>
-        <h2 className="font-semibold mb-1">Real recordings 🎙️</h2>
-        <p className="text-xs opacity-60 mb-3">Actual cat recordings, freely licensed from Wikimedia Commons.</p>
+        <h2 className="font-display text-xl font-semibold mb-1">Real recordings 🎙️</h2>
+        <p className="font-mono text-xs text-foreground/65 uppercase tracking-[0.14em] mb-3">Actual cat recordings, freely licensed from Wikimedia Commons.</p>
         <div className="grid grid-cols-2 gap-3">
           {REAL.map((r) => (
             <div key={r.label} className="flex flex-col gap-1">
@@ -131,7 +131,7 @@ export default function PurrPlayer() {
                 href={r.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[10px] opacity-40 hover:underline w-fit"
+                className="font-mono text-[10px] text-foreground/45 hover:underline w-fit"
               >
                 {r.credit} · Wikimedia Commons
               </a>
@@ -141,8 +141,8 @@ export default function PurrPlayer() {
       </section>
 
       <section>
-        <h2 className="font-semibold mb-1">Synthesised ✨</h2>
-        <p className="text-xs opacity-60 mb-3">Generated live in your browser with the Web Audio API — no files.</p>
+        <h2 className="font-display text-xl font-semibold mb-1">Synthesised ✨</h2>
+        <p className="font-mono text-xs text-foreground/65 uppercase tracking-[0.14em] mb-3">Generated live in your browser with the Web Audio API — no files.</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <Btn onClick={togglePurr} on={purring}>
             {purring ? "⏹ Purring…" : "😻 Purr"}
