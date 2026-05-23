@@ -43,13 +43,20 @@ const navLinks = [
   { href: "/news", label: "News" },
   { href: "/japan", label: "Japan" },
   { href: "/breeds", label: "Breeds" },
-  { href: "/cat-years", label: "Cat Years" },
+  { href: "/culture", label: "Culture ▸" },
+  { href: "/tools", label: "Tools ▸" },
+  { href: "/names", label: "Names" },
+  { href: "/plants", label: "Plants" },
+  { href: "/coats", label: "Coats" },
+  { href: "/zodiac", label: "Zodiac" },
   { href: "/can-cats-eat", label: "Can Eat?" },
   { href: "/body-language", label: "Body Talk" },
   { href: "/legends", label: "Legends" },
   { href: "/sounds", label: "Sounds" },
   { href: "/quiz", label: "Quiz" },
   { href: "/catdle", label: "Catdle" },
+  { href: "/brands", label: "Brands" },
+  { href: "/links", label: "Links" },
 ];
 
 const websiteLd = {

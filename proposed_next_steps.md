@@ -26,60 +26,74 @@ genuinely **the home for cat people**.
 
 ---
 
-## A. New cat tools & micro-apps  *(no-DB, client/static — SEO magnets, value with zero users)*
+## A. ✅ New cat tools & micro-apps  *(SHIPPED — no-DB, client/static)*
 
-- **Cat name generator + names wiki** — browse by theme (mythology, food, pop-culture, Japanese,
-  puns, black-cat, by colour/pattern), gender, a random spinner, and meanings; shareable "name
-  reveal" card. (Very high search volume — "cat names".)
-- **Cat-safe plants & toxins checker** — sibling to `/can-cats-eat` for plants/household items
-  (lilies!, common houseplants, foods), ASPCA-style, with clear vet disclaimers.
-- **Coat & pattern guide** — tabby, calico, tortie, tuxedo, colourpoint, bicolour + a coat-genetics primer.
-- **Calculators:** cat→human age (have it) · litter/food **cost calculator** · **kitten growth /
-  feeding-by-weight** · pregnancy & gestation timeline · vaccination/deworming schedule.
-- **Quizzes & fun:** expand "which cat are you?" · **cat zodiac / star-sign** page · **meow translator /
-  sound decoder** building on `/body-language` + `/sounds`.
-- **Cat first-aid & emergency basics** (informational, "call your vet" framing).
-- **Adoption finder** — Petfinder / RescueGroups / Adopt-a-Pet API, search by location + breed.
-- **Cat-café / cat-friendly-place finder** (map) and **DIY catio & furniture guides**.
+Live as of May 2026:
 
-## B. "Cats Everywhere" — culture, wordplay & the many meanings of CAT
+- ✅ **Cat name generator + names wiki** at `/names` — 170 names across 11 themes (Japanese, mythology, food, pop-culture, puns, black-cat, by-colour, nature, regal, tiny, classic), gender + colour filters, random spinner.
+- ✅ **Cat-safe plants & toxins checker** at `/plants` — 69 plants/household items/essential oils, with vet disclaimers and category filters.
+- ✅ **Coat & pattern guide** at `/coats` — 11 coat patterns + 10 genetics mini-explainers (orange O-gene, dilute, white spotting S, colourpoint cs, longhair FGF5, etc.).
+- ✅ **Calculators hub** at `/tools` with sub-pages for:
+  - `/tools/food-cost` — annual food + litter cost estimator (diet × litter × weight × cats).
+  - `/tools/kitten-growth` — weight-by-week + daily kcal guideline.
+  - `/tools/pregnancy` — 8-stage gestation timeline + due-date calculator.
+  - `/tools/vaccinations` — typical FVRCP / rabies / FeLV schedule + deworming table.
+  - `/tools/first-aid` — 14 emergencies (choking, bleeding, heatstroke, seizure, poisoning, urinary blockage…) with poison hotlines.
+- ✅ **Cat zodiac** at `/zodiac` — Western + Japanese zodiac archetypes.
+- ✅ **AI-backed `/can-cats-eat`** — every entry now has a real Wikimedia Commons photo (31/32), and unknown foods get an **"Ask the AI"** lookup that calls Adesso AI Hub (via `/api/food-check`) for a structured safety verdict + matching image. Langfuse-traced, fail-soft.
 
-- **Cat-ymology & idioms** — copycat, cool cat, fat cat, cat nap, cat burglar, cat's cradle, cat's
-  eye, catwalk, herding cats, curiosity killed the cat, raining cats & dogs, let the cat out of the
-  bag — plus cat idioms around the world.
-- **"CAT" everywhere** — CAT scan (CT), **Caterpillar Inc.**, the `cat` Unix command, Cat 5/6 cable,
-  CAT (computer-aided translation), clear-air turbulence, catamaran, category, catalogue, catalyst,
-  **Schrödinger's cat**, cat bond, cat o' nine tails — a playful "is it actually about the animal?" page.
-- **Famous cats in history** — Larry & Palmerston (UK government mousers), Tama the station master,
-  Choupette, Unsinkable Sam, Trim, CC (first cloned cat), **Félicette (first cat in space)**, Bob.
-- **Cats in science** — purr frequencies, the righting reflex, tongue papillae, vision/taste, Schrödinger.
-- **Cats in art & literature** — Louis Wain, Steinlen's *Le Chat Noir*, Kuniyoshi's ukiyo-e cats,
-  T. S. Eliot's *Old Possum's*, Edward Gorey (use PD/CC imagery via Commons).
-- **Cat music jukebox** — Cat Stevens / Yusuf, Stray Cats, Cat Power, The Cure "Love Cats", "Year of
-  the Cat", "Honky Cat", The Pussycat Dolls, "What's New Pussycat" — embedded official audio/video.
-- **Cats on screen** — directory of films/shows (Aristocats, Puss in Boots, A Street Cat Named Bob,
-  Tiger King) with links/embeds.
-- **Big cats & conservation** — lions → tigers → cheetahs explainer + reputable charity links.
-- **Cat calendar** — International Cat Day (Aug 8), Black Cat Appreciation Day, Hug Your Cat Day… with
-  shareable cards.
+Stubbed (awaiting API keys):
 
-## C. Cool cat brands & a real shop  *(see [`docs/`](docs/) affiliate playbook)*
+- 🔜 **Adoption finder** at `/tools/adoption` — placeholder with curated direct links; wire the Petfinder Developer API when ready.
+- 🔜 **Cat-café finder** at `/tools/cat-cafe-finder` — placeholder with curated worldwide list; wire Google Maps Places when ready.
 
-- **"Cool cat brands" showcase** that doubles as affiliate content: **PUMA** (the leaping puma),
-  **CAT / Caterpillar Footwear**, **Catbird** jewelry, **Sanrio / Hello Kitty**, **Pusheen**, **Grumpy
-  Cat**, **Tabbisocks**, **Catio Spaces**, plus big-cat logos (Jaguar, Lynx).
-- **Wire real affiliate networks** (replacing the current un-tagged links): **Amazon Associates**
-  (DE/FR/IT/.com), **Awin** (Caterpillar, Redbubble), **CJ** (PUMA), **Impact** (Target Cat & Jack,
-  Redbubble), **Rakuten** (Catbird), **Zazzle** (Grumpy Cat, ~15%), **Skimlinks** (catch-all). Add a
-  proper disclosure page. *(Switzerland-friendly notes are in `docs/`.)*
-- **Comparison tools** — litter / food by life-stage, weight, allergies (informational, "ask your
-  vet") · a **deals / price-drop agent** ("new & on sale this week").
+Still to do (intentionally deferred):
 
-## D. Curated cat link directory & resources
+- ⏳ Meow translator / sound decoder building on `/body-language` + `/sounds`.
+- ⏳ DIY catio & furniture guides (longer-form content — needs the blog/Writer agent in **E**).
 
-A vetted directory of the best of the cat web: health authorities (Cornell Feline Health Center,
-International Cat Care / iCatCare, ASPCA), adoption (Petfinder, Adopt-a-Pet), communities (TheCatSite,
-r/cats), charities, **shelter livecams / webcams**, and standout cat creators.
+## B. ✅ "Cats Everywhere" — culture, wordplay & the many meanings of CAT  *(SHIPPED)*
+
+Live at `/culture` (hub) with nine sub-pages:
+
+- ✅ `/culture/idioms` — 40 cat phrases (30 English + 10 non-English: German, French, Italian, Spanish, Japanese).
+- ✅ `/culture/meanings` — 30 entries spanning CT/CAT scans, Caterpillar Inc., `cat(1)`, Cat 5/6 cabling, Schrödinger's cat, catamarans, cat bonds — with an "actually a cat?" flag.
+- ✅ `/culture/famous` — 24 history-making cats (Larry, Tama, Choupette, Unsinkable Sam, Trim, CC, Félicette, Bob, Stubbs, Towser, Creme Puff…).
+- ✅ `/culture/science` — 20 explainers (purr frequencies, righting reflex, papillae, sweet blindness, tapetum, Toxoplasma, sex-linked orange gene, Schrödinger).
+- ✅ `/culture/art` — 23 works (Wain, Steinlen, Kuniyoshi, Manet, Kahler, Picasso, Eliot, Carroll, Sōseki, Murakami, Hemingway's polydactyls).
+- ✅ `/culture/music` — 24 tracks + 8 cat-named artists (The Lovecats, Year of the Cat, Honky Cat, Stray Cat Strut, Memory, Aristocats; Cat Stevens, Cat Power, Doja Cat). Links out to official YouTube.
+- ✅ `/culture/screen` — 32 films/shows (Aristocats, Puss in Boots, Lion King, Kedi, Tiger King, Cats 2019…).
+- ✅ `/culture/big-cats` — 20 wild Felidae species (IUCN status, range, threats) + 12 conservation orgs.
+- ✅ `/culture/calendar` — 23 cat holidays/observances with shareable framings.
+
+## C. ✅ Cool cat brands & affiliate landing  *(showcase SHIPPED — real affiliate tags pending)*
+
+Live at `/brands` + `/disclosure`:
+
+- ✅ 32 brands across 8 categories (footwear/fashion, jewelry, characters/licensed, autos, tech/industrial, lifestyle, drinks/food, conservation nonprofits) — featuring PUMA, CAT Footwear, Catbird, Hello Kitty, Pusheen, Grumpy Cat, Jaguar, Tiger Beer, Litter-Robot, Chewy, Panthera, Cats Protection, and more.
+- ✅ Each card carries an `affiliate_status` badge (live-affiliate, indirect via Amazon, no-affiliate, donation-only), affiliate-network notes paraphrased from `docs/compass_artifact_wf-ba5d9a5f-5db2-4384-aba8-8f7edf97aeab_text_markdown.md`, and `rel="sponsored nofollow"` outbound links.
+- ✅ Affiliate disclosure page at `/disclosure`.
+
+Pending:
+
+- 🔜 Apply real affiliate tags to the URLs (CJ for PUMA, Awin for CAT Footwear, Rakuten for Catbird, Amazon Associates for the rest) — currently the cards link to clean retailer URLs.
+- ⏳ Comparison tools (litter / food by life-stage) — defer until we have traffic to justify the maintenance.
+- ⏳ Deals / price-drop agent — defer.
+
+## D. ✅ Curated cat link directory & resources  *(SHIPPED)*
+
+Live at `/links` — 67 vetted entries across 10 sections:
+
+- ✅ Health authorities (Cornell Feline Health Center, iCatCare, ASPCA, AVMA, VCA, WSAVA)
+- ✅ Adoption & rescue (Petfinder, Adopt-a-Pet, RescueGroups, Best Friends, Battersea, Cats Protection, Blue Cross, Alley Cat Allies)
+- ✅ Communities (TheCatSite, r/cats, r/CatsStandingUpStraight, r/IllegallySmolCats, r/SupermodelCats, Modern Cat community)
+- ✅ Charities & wild-cat conservation (Panthera, Snow Leopard Trust, Cheetah Conservation Fund, Big Cat Rescue, IFAW Cats, Wildlife SOS, Born Free)
+- ✅ Shelter livecams (Tinykittens, Kitten Academy, Best Friends, Cat Town, etc.)
+- ✅ Creators & personalities (Cole & Marmalade, Jackson Galaxy, Kitten Lady, Modern Cat magazine, Catster)
+- ✅ Reference & encyclopedia (Wikipedia portals, Britannica, Smithsonian, Wikimedia Commons cats)
+- ✅ Breed registries (CFA, TICA, FIFe, GCCF, WCF, ACFA)
+- ✅ News & magazines (Catster, Modern Cat, Your Cat UK, I Heart Cats, The Dodo)
+- ✅ Vet tools & emergency (AAFP Cat-Friendly Practice finder, poison hotlines)
 
 ## E. Content engine — blog + SEO/GEO  *(use the installed `.agents/skills` SEO toolkit)*
 
