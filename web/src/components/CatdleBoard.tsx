@@ -26,7 +26,7 @@ function scoreGuess(guess: string, solution: string): Mark[] {
 }
 
 // Wordle-standard tile palette (green/yellow/grey) is genre convention.
-// Pair with thicker print-style borders so it sits within the dithered system.
+// Pair with thicker print-style borders so it sits within the sticker design system.
 const MARK_BG: Record<Mark, string> = {
   correct: "bg-success text-white border-border",
   present: "bg-warning text-white border-border",
@@ -139,7 +139,7 @@ export default function CatdleBoard({
           </p>
           <button
             onClick={share}
-            className="dither-frame rounded-md bg-foreground text-background px-4 py-2 text-sm font-semibold"
+            className="sticker-card rounded-md bg-foreground text-background px-4 py-2 text-sm font-semibold"
           >
             {copied ? "Copied!" : "Share result"}
           </button>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ArticleCard from "@/components/ArticleCard";
+import Reveal from "@/components/fx/Reveal";
 import { getCatImages } from "@/lib/catImages";
 import { getArticles } from "@/lib/db";
 
@@ -15,7 +16,7 @@ export default async function JapanPage() {
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Japan Corner</p>
-      <h1 className="font-display text-3xl font-bold mb-2">Recreated Japanese cat posts 🇯🇵</h1>
+      <h1 className="font-display mb-2">Recreated Japanese cat posts 🇯🇵</h1>
       <p className="text-sm text-foreground/70 mb-6">
         Japanese cat posts, recreated as original English write-ups — always crediting the source.
       </p>
@@ -24,11 +25,14 @@ export default async function JapanPage() {
           No articles yet. Run the agent: <code>japan</code>.
         </p>
       ) : (
-        <div className="flex flex-col gap-6">
-          {articles.map((a, i) => (
-            <ArticleCard key={a.id} article={a} photo={photos[i]} />
-          ))}
-        </div>
+        <Reveal variant="rise">
+          {/* mt-3 + roomier gap give the taped cards headroom for their washi strips. */}
+          <div className="flex flex-col gap-8 mt-3">
+            {articles.map((a, i) => (
+              <ArticleCard key={a.id} article={a} photo={photos[i]} />
+            ))}
+          </div>
+        </Reveal>
       )}
     </section>
   );

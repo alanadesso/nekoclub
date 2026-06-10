@@ -16,18 +16,17 @@ export default function NewsCard({ item, photo }: { item: News; photo?: string }
   // Plain-text paragraphs; React escapes content, so no raw HTML is injected.
   const paragraphs = item.summary_md.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
   return (
-    <article className="dither-frame rounded-md bg-surface p-5 flex flex-col gap-2">
+    <article className="sticker-card tape bg-surface p-5 flex flex-col gap-2">
       {photo && (
-        <div className="relative aspect-[3/2] w-full overflow-hidden rounded-sm border-2 border-border">
+        <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg border-2 border-border">
           <Image src={photo} alt="" fill className="object-cover" sizes="(max-width: 640px) 100vw, 400px" unoptimized />
         </div>
       )}
-      <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/55">
-        {item.source_name && <span>{item.source_name}</span>}
-        {item.source_name && item.published_at && <span>·</span>}
+      <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+        {item.source_name && <span className="sticker-chip">{item.source_name}</span>}
         {item.published_at && <span>{relativeDate(item.published_at)}</span>}
       </div>
-      <h2 className="font-display text-2xl font-semibold leading-tight">{item.headline}</h2>
+      <h2 className="font-display text-2xl font-bold leading-tight">{item.headline}</h2>
       <div className="text-sm text-foreground/80 flex flex-col gap-2">
         {paragraphs.map((p, i) => (
           <p key={i}>{p}</p>

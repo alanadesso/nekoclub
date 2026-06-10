@@ -12,7 +12,7 @@ export default function ZodiacPage() {
     <section className="flex flex-col gap-6">
       <header>
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Cat Zodiac</p>
-        <h1 className="font-display text-3xl font-bold mb-2">Your cat&apos;s star-sign archetype ✨</h1>
+        <h1 className="font-display mb-2">Your cat&apos;s star-sign archetype ✨</h1>
         <p className="text-sm text-foreground/70">
           Pick a birthday — discover the cat archetype hiding inside the star
           sign. Pure fun, zero astrology.

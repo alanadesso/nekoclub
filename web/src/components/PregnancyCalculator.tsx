@@ -22,7 +22,7 @@ export default function PregnancyCalculator() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="dither-frame rounded-md bg-surface p-5 flex flex-col gap-4 max-w-md">
+      <div className="sticker-card rounded-md bg-surface p-5 flex flex-col gap-4 max-w-md">
         <label className="flex flex-col gap-2 text-sm font-medium">
           Approximate conception date
           <input
@@ -70,7 +70,7 @@ export default function PregnancyCalculator() {
           return (
             <li
               key={`${s.title}-${i}`}
-              className={`dither-frame rounded-md bg-surface p-4 flex flex-col gap-2 ${
+              className={`sticker-card rounded-md bg-surface p-4 flex flex-col gap-2 ${
                 isCurrent ? "bg-primary/10" : ""
               }`}
             >

@@ -22,7 +22,7 @@ const CAT_LABELS: Record<CatMeaning["category"], { label: string; emoji: string 
 function MeaningCard({ entry }: { entry: CatMeaning }) {
   const meta = CAT_LABELS[entry.category];
   return (
-    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
+    <article className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col">
       {entry.image && (
         <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
@@ -75,7 +75,7 @@ export default function MeaningsPage() {
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
         The Many Meanings of CAT 🧠
       </p>
-      <h1 className="font-display text-3xl font-bold mb-2">Three letters, many meanings</h1>
+      <h1 className="font-display mb-2">Three letters, many meanings</h1>
       <p className="text-foreground/70 mb-6 text-sm">
         Thirty terms that share three letters. Pop quiz: which are about the
         animal, and which are just a coincidence of cabling?

@@ -16,7 +16,7 @@ export default async function CoatsPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Coat & Pattern Guide 🎨
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">Eleven coats, one cat</h1>
+        <h1 className="font-display mb-2">Eleven coats, one cat</h1>
         <p className="text-foreground/70 text-sm">
           The patterns you&rsquo;ll meet most often, with a quick primer on the
           genes underneath.
@@ -28,7 +28,7 @@ export default async function CoatsPage() {
         <img
           src={photo}
           alt="A patterned cat"
-          className="dither-frame w-full max-h-72 object-cover rounded-md"
+          className="sticker-card w-full max-h-72 object-cover rounded-md"
         />
       )}
 
@@ -38,7 +38,7 @@ export default async function CoatsPage() {
           {COAT_PATTERNS.map((p) => (
             <li
               key={p.slug}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-2"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-2"
             >
               <div className="flex items-center gap-2">
                 <span aria-hidden>{p.emoji}</span>
@@ -67,7 +67,7 @@ export default async function CoatsPage() {
           {COAT_GENETICS.map((g) => (
             <div
               key={g.key}
-              className="dither-frame rounded-md bg-surface p-4"
+              className="sticker-card rounded-md bg-surface p-4"
             >
               <dt className="font-display text-lg font-semibold">{g.label}</dt>
               <dd className="text-sm text-foreground/75 mt-1">{g.explainer}</dd>

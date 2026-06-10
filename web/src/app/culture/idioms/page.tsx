@@ -17,7 +17,7 @@ export default function IdiomsPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cat Idioms & Cat-ymology 💬
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">{IDIOMS.length} cat phrases</h1>
+        <h1 className="font-display mb-2">{IDIOMS.length} cat phrases</h1>
         <p className="text-foreground/70 text-sm">
           Where they came from and how to drop them in conversation.
         </p>
@@ -29,7 +29,7 @@ export default function IdiomsPage() {
           {ENGLISH.map((i) => (
             <li
               key={i.phrase}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
             >
               <span className="font-display text-lg font-semibold">&ldquo;{i.phrase}&rdquo;</span>
               <p className="text-sm text-foreground/75">{i.origin}</p>
@@ -46,7 +46,7 @@ export default function IdiomsPage() {
             {NON_ENGLISH.map((i) => (
               <li
                 key={i.phrase}
-                className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+                className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-lg font-semibold">&ldquo;{i.phrase}&rdquo;</span>

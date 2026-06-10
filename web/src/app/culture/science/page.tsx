@@ -22,7 +22,7 @@ export default function SciencePage() {
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
         Cats in Science 🔬
       </p>
-      <h1 className="font-display text-3xl font-bold mb-2">Twenty things cats teach us</h1>
+      <h1 className="font-display mb-2">Twenty things cats teach us</h1>
       <p className="text-foreground/70 mb-6 text-sm">
         Purring physics, vestibular engineering, terminal velocity, and the
         limits of quantum imagination.
@@ -33,7 +33,7 @@ export default function SciencePage() {
           return (
             <li
               key={f.topic}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-2"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-2"
             >
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-display text-lg font-semibold leading-tight">{f.topic}</h3>

@@ -11,7 +11,7 @@ export default function BreedsPage() {
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Breed Picker</p>
-      <h1 className="font-display text-3xl font-bold mb-2">Find your ideal cat 🐾</h1>
+      <h1 className="font-display mb-2">Find your ideal cat 🐾</h1>
       <p className="text-sm text-foreground/70 mb-6">
         Tell us what you&apos;re after and we&apos;ll match you to cat breeds that fit.
       </p>

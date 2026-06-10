@@ -10,7 +10,7 @@ export default function DisclosurePage() {
   return (
     <article className="max-w-2xl flex flex-col gap-4 text-[15px] leading-relaxed">
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60">Site Policy</p>
-      <h1 className="font-display text-3xl font-bold">Affiliate Disclosure</h1>
+      <h1 className="font-display">Affiliate Disclosure</h1>
       <p className="text-sm text-foreground/60">Last updated: May 2026</p>
 
       <h2 className="font-display text-xl font-semibold mt-4">The short version</h2>

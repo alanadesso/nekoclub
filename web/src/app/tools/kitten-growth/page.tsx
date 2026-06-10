@@ -12,7 +12,7 @@ export default function KittenGrowthPage() {
     <section className="flex flex-col gap-6">
       <header>
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Growth Tracker</p>
-        <h1 className="font-display text-3xl font-bold mb-2">Kitten weight by age 🍼</h1>
+        <h1 className="font-display mb-2">Kitten weight by age 🍼</h1>
         <p className="text-sm text-foreground/70">
           Check expected weight by age and a daily feeding guideline.
         </p>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Open_Sans, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
+import { Open_Sans, Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -8,19 +8,18 @@ import ThemeToggle from "@/components/ThemeToggle";
 // Runs before paint to set the theme class (no flash of the wrong theme).
 const noFlashTheme = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
 
-// Dithered design system fonts. Open Sans for body, Space Grotesk for display
-// headings, IBM Plex Mono for code/labels. Weights cover the dithered spec
-// (100-900 where the family supports it).
+// Sticker design system fonts. Open Sans for body, Bricolage Grotesque for the
+// oversized display headings, IBM Plex Mono for code/labels & chips.
 const openSans = Open_Sans({
   variable: "--font-open-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "700", "800"],
 });
 
 const plexMono = IBM_Plex_Mono({
@@ -99,26 +98,28 @@ export default function RootLayout({
     // suppressHydrationWarning: the no-flash script below sets the theme class on
     // <html> before hydration, so its className legitimately differs from SSR.
     <html lang="en" suppressHydrationWarning>
-      <body className={`${openSans.variable} ${spaceGrotesk.variable} ${plexMono.variable} antialiased min-h-screen flex flex-col`}>
+      <body className={`${openSans.variable} ${bricolage.variable} ${plexMono.variable} antialiased min-h-screen flex flex-col`}>
         <script suppressHydrationWarning>{noFlashTheme}</script>
         <script type="application/ld+json" suppressHydrationWarning>
           {JSON.stringify(websiteLd).replace(/</g, "\\u003c")}
         </script>
-        <header className="border-b-2 border-border sticky top-0 backdrop-blur bg-background/90 z-10">
-          <nav className="max-w-5xl mx-auto flex items-center gap-4 px-4 h-14 overflow-x-auto">
+        <header className="sticky top-0 z-10 bg-surface border-b-[3px] border-border">
+          <nav className="max-w-5xl mx-auto flex items-center gap-4 px-4 h-16 overflow-x-auto">
             <a
               href="/"
-              className="font-display font-bold text-xl shrink-0 text-foreground inline-flex items-center gap-2 tracking-tight"
+              id="neko-logo"
+              className="font-display font-extrabold text-2xl shrink-0 text-foreground inline-flex items-center gap-2 tracking-tight"
             >
-              <Image src="/cat-cursor.svg" alt="" width={24} height={24} aria-hidden priority />
+              <Image src="/cat-cursor.svg" alt="" width={28} height={28} aria-hidden priority />
               NekoClub
             </a>
-            <div className="flex gap-1 text-sm">
+            <div className="flex items-center gap-1.5">
               {navLinks.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
-                  className="px-2 py-1 rounded font-medium opacity-75 hover:opacity-100 hover:bg-primary/10 hover:text-primary transition whitespace-nowrap"
+                  data-magnetic
+                  className="sticker-chip sticker-chip--int whitespace-nowrap text-foreground"
                 >
                   {l.label}
                 </a>

@@ -13,7 +13,7 @@ export default function CatdlePage() {
   return (
     <section className="flex flex-col items-center">
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Daily Word Game</p>
-      <h1 className="font-display text-3xl font-bold mb-2">Catdle 🎮</h1>
+      <h1 className="font-display mb-2">Catdle 🎮</h1>
       <p className="text-sm text-foreground/70 mb-6">Guess the daily 5-letter cat word in six tries.</p>
       <CatdleBoard solution={solution} dayNumber={day} />
     </section>

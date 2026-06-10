@@ -37,7 +37,7 @@ export default function PlantChecker() {
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-2 text-sm">
+      <p className="hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-2 text-sm">
         ⚠️ General information — when in doubt or your cat has eaten something
         suspicious, call your vet or a poison hotline immediately.
       </p>
@@ -73,7 +73,7 @@ export default function PlantChecker() {
           {results.map((p) => (
             <li
               key={p.slug}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-display text-base font-semibold">

@@ -26,7 +26,7 @@ export default function KittenGrowthCalculator() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="dither-frame rounded-md bg-surface p-5 grid gap-4 sm:grid-cols-2">
+      <div className="sticker-card rounded-md bg-surface p-5 grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-2 text-sm font-medium">
           Kitten age (weeks)
           <input
@@ -54,7 +54,7 @@ export default function KittenGrowthCalculator() {
         </label>
       </div>
 
-      <div className="dither-panel dither-frame rounded-md p-6 flex flex-col gap-3" data-tone="primary">
+      <div className="sticker-panel sticker-card rounded-md p-6 flex flex-col gap-3" data-tone="magenta">
         <div className="flex items-center justify-between gap-2">
           <p className="font-mono text-xs uppercase tracking-[0.18em] font-semibold opacity-80">
             Expected weight at {weeks} weeks
@@ -71,7 +71,7 @@ export default function KittenGrowthCalculator() {
         </p>
       </div>
 
-      <details className="dither-frame rounded-md bg-surface p-4">
+      <details className="sticker-card rounded-md bg-surface p-4">
         <summary className="cursor-pointer text-sm font-semibold">
           Full growth table
         </summary>

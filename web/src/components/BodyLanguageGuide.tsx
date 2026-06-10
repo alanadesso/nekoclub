@@ -16,7 +16,7 @@ export default function BodyLanguageGuide({ photos = [] }: { photos?: string[] }
           <button
             key={c}
             onClick={() => setActive(c)}
-            className={`dither-frame rounded-md px-3 py-1 text-sm transition ${
+            className={`sticker-card rounded-md px-3 py-1 text-sm transition ${
               active === c
                 ? "bg-primary text-white font-semibold"
                 : "bg-surface text-foreground/75 hover:text-foreground"
@@ -32,7 +32,7 @@ export default function BodyLanguageGuide({ photos = [] }: { photos?: string[] }
           const idx = SIGNAL_GROUPS.indexOf(g);
           const photo = photos[idx];
           return (
-            <section key={g.category} className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
+            <section key={g.category} className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col">
               {photo && (
                 <div className="relative aspect-[3/2] w-full border-b-2 border-border">
                   <Image src={photo} alt={`Cat showing ${g.category.toLowerCase()} signals`} fill className="object-cover" sizes="(max-width: 640px) 100vw, 400px" unoptimized />

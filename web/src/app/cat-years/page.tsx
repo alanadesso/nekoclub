@@ -28,7 +28,7 @@ export default async function CatYearsPage() {
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Age Calculator</p>
-      <h1 className="font-display text-3xl font-bold mb-2">Cat years to human years 🎂</h1>
+      <h1 className="font-display mb-2">Cat years to human years 🎂</h1>
       <p className="text-sm text-foreground/70 mb-6">
         Enter your cat&apos;s age to see it in human years — and what life stage they&apos;re in.
       </p>

@@ -78,7 +78,7 @@ export default function CultureHub() {
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
         Cats Everywhere 🌍
       </p>
-      <h1 className="font-display text-3xl font-bold mb-2">Nine rabbit holes</h1>
+      <h1 className="font-display mb-2">Nine rabbit holes</h1>
       <p className="text-foreground/70 mb-6 text-sm">
         Cats are absolutely everywhere — in our language, our paintings, our
         music, our science, our naval history, and yes, in heavy machinery.
@@ -90,7 +90,7 @@ export default function CultureHub() {
           <li key={s.href}>
             <a
               href={s.href}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5 h-full hover:bg-primary/5 transition"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5 h-full hover:bg-primary/5 transition"
             >
               <span className="text-2xl" aria-hidden>
                 {s.emoji}

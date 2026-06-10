@@ -15,7 +15,7 @@ export default function PregnancyPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cat Pregnancy Timeline 🤰
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">63 days, eight stages</h1>
+        <h1 className="font-display mb-2">63 days, eight stages</h1>
         <p className="text-foreground/70 text-sm">
           Cat pregnancy lasts about 63-67 days. Pick a conception date and walk
           the eight stages of feline gestation.
@@ -30,7 +30,7 @@ export default function PregnancyPage() {
           {PREP_TIPS.map((tip) => (
             <li
               key={tip.title}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
             >
               <span className="font-display text-lg font-semibold">{tip.title}</span>
               <p className="text-sm text-foreground/75">{tip.body}</p>

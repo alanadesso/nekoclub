@@ -13,7 +13,7 @@ export default function CatAgeCalculator({ photo }: { photo?: string }) {
 
   return (
     <div className="flex flex-col gap-6 max-w-xl">
-      <div className="dither-frame rounded-md bg-surface p-5 flex flex-col gap-4">
+      <div className="sticker-card rounded-md bg-surface p-5 flex flex-col gap-4">
         <label className="flex flex-col gap-2 text-sm font-medium">
           Your cat&apos;s age (in years)
           <input
@@ -48,7 +48,7 @@ export default function CatAgeCalculator({ photo }: { photo?: string }) {
       </div>
 
       {photo && (
-        <div className="dither-frame relative aspect-[3/2] w-full overflow-hidden rounded-md">
+        <div className="sticker-card relative aspect-[3/2] w-full overflow-hidden rounded-md">
           <Image src={photo} alt="A cat" fill className="object-cover" sizes="(max-width: 640px) 100vw, 600px" unoptimized />
         </div>
       )}

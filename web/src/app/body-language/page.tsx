@@ -22,7 +22,7 @@ export default async function BodyLanguagePage() {
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Body Language</p>
-      <h1 className="font-display text-3xl font-bold mb-2">What your cat is telling you 🐱</h1>
+      <h1 className="font-display mb-2">What your cat is telling you 🐱</h1>
       <p className="text-sm text-foreground/70 mb-6">
         Tails, ears, eyes, posture, and sounds — here&apos;s what your cat is really saying.
       </p>

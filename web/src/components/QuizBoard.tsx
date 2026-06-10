@@ -25,7 +25,7 @@ function ShareButton({ text }: { text: string }) {
           setTimeout(() => setCopied(false), 1500);
         });
       }}
-      className="dither-frame rounded-md bg-primary text-white px-4 py-2 text-sm font-semibold"
+      className="sticker-card rounded-md bg-primary text-white px-4 py-2 text-sm font-semibold"
     >
       {copied ? "Copied!" : "Share result"}
     </button>
@@ -58,7 +58,7 @@ function Trivia() {
               setPicked(null);
               setResults([]);
             }}
-            className="dither-frame rounded-md bg-surface px-4 py-2 text-sm font-semibold"
+            className="sticker-card rounded-md bg-surface px-4 py-2 text-sm font-semibold"
           >
             Play again
           </button>
@@ -108,7 +108,7 @@ function Trivia() {
               setStep((s) => s + 1);
               setPicked(null);
             }}
-            className="dither-frame shrink-0 rounded-md bg-foreground text-background px-4 py-2 text-sm font-semibold"
+            className="sticker-card shrink-0 rounded-md bg-foreground text-background px-4 py-2 text-sm font-semibold"
           >
             {step + 1 === questions.length ? "See score" : "Next"}
           </button>
@@ -143,7 +143,7 @@ function Personality() {
               setStep(0);
               setTally({});
             }}
-            className="dither-frame rounded-md bg-surface px-4 py-2 text-sm font-semibold"
+            className="sticker-card rounded-md bg-surface px-4 py-2 text-sm font-semibold"
           >
             Retake
           </button>
@@ -186,7 +186,7 @@ export default function QuizBoard() {
           <button
             key={m}
             onClick={() => setMode(m)}
-            className={`dither-frame rounded-md px-4 py-1.5 text-sm font-semibold transition ${
+            className={`sticker-card rounded-md px-4 py-1.5 text-sm font-semibold transition ${
               mode === m ? "bg-primary text-white" : "bg-surface text-foreground/75"
             }`}
           >

@@ -95,14 +95,14 @@ export default function NameGenerator() {
         <button
           type="button"
           onClick={spin}
-          className="dither-frame rounded-md bg-primary text-white font-semibold px-4 py-2 text-sm"
+          className="sticker-card rounded-md bg-primary text-white font-semibold px-4 py-2 text-sm"
         >
           🎲 Spin a name
         </button>
       </div>
 
       {spinnerName && (
-        <div className="dither-panel dither-frame rounded-md p-6 text-center" data-tone="primary">
+        <div className="sticker-panel sticker-card rounded-md p-6 text-center" data-tone="magenta">
           <div className="font-mono text-xs uppercase tracking-[0.18em] opacity-80 font-semibold mb-1">
             Your cat&rsquo;s name might be
           </div>
@@ -137,7 +137,7 @@ export default function NameGenerator() {
         {filtered.slice(0, 80).map((n) => (
           <li
             key={n.name}
-            className="dither-frame rounded-md bg-surface p-3 flex flex-col gap-1"
+            className="sticker-card rounded-md bg-surface p-3 flex flex-col gap-1"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="font-display font-semibold text-lg">{n.name}</span>

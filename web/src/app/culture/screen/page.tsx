@@ -21,7 +21,7 @@ export default function ScreenPage() {
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
         Cats on Screen 🎬
       </p>
-      <h1 className="font-display text-3xl font-bold mb-2">Cat-led films & shows</h1>
+      <h1 className="font-display mb-2">Cat-led films & shows</h1>
       <p className="text-foreground/70 mb-6 text-sm">
         A quick directory of cat-led films, shows and documentaries — animated,
         live-action, and the famously chaotic Cats (2019).
@@ -30,7 +30,7 @@ export default function ScreenPage() {
         {SCREEN.map((s) => (
           <li
             key={`${s.title}-${s.year}`}
-            className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+            className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
           >
             <div className="flex items-start justify-between gap-2">
               <h3 className="font-display text-lg font-semibold leading-tight">{s.title}</h3>

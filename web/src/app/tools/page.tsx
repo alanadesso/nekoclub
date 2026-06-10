@@ -87,7 +87,7 @@ export default function ToolsHub() {
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
         Cat Tools 🧰
       </p>
-      <h1 className="font-display text-3xl font-bold mb-2">Calculators & checkers</h1>
+      <h1 className="font-display mb-2">Calculators & checkers</h1>
       <p className="text-foreground/70 mb-6 text-sm">
         Calculators, safety checkers and helpers — everything we&rsquo;ve built
         for cat parents.
@@ -98,7 +98,7 @@ export default function ToolsHub() {
           <li key={t.href}>
             <a
               href={t.href}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5 h-full hover:bg-primary/5 transition"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5 h-full hover:bg-primary/5 transition"
             >
               <span className="text-2xl" aria-hidden>
                 {t.emoji}

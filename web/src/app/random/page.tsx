@@ -138,7 +138,7 @@ export default function RandomPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Random cat thing 🎲
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">
+        <h1 className="font-display mb-2">
           A random something cat-shaped, every spin
         </h1>
         <p className="text-foreground/70 text-sm max-w-xl">
@@ -147,7 +147,7 @@ export default function RandomPage() {
         </p>
       </header>
 
-      <article className="dither-frame rounded-lg bg-surface p-6 sm:p-8">
+      <article className="sticker-card rounded-lg bg-surface p-6 sm:p-8">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           {KIND_LABEL[p.kind]}
         </p>
@@ -158,7 +158,7 @@ export default function RandomPage() {
         <p className="text-foreground/65 text-sm mt-1">{p.subtitle}</p>
 
         {"image" in p && p.image && (
-          <div className="mt-4 dither-frame rounded-md overflow-hidden bg-surface-2 max-w-md">
+          <div className="mt-4 sticker-card rounded-md overflow-hidden bg-surface-2 max-w-md">
             {/* Wikimedia hot-link; fail-soft via Next/Image's onError fallback isn't
                 needed here because the image URL is curated and verified in the source data. */}
             <Image
@@ -177,13 +177,13 @@ export default function RandomPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href="/random"
-            className="dither-frame inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 text-sm font-semibold rounded-md"
+            className="sticker-card inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 text-sm font-semibold rounded-md"
           >
             🎲 Spin again →
           </a>
           <a
             href={p.href}
-            className="dither-frame inline-flex items-center gap-2 bg-surface-2 text-foreground px-5 py-2.5 text-sm font-semibold rounded-md"
+            className="sticker-card inline-flex items-center gap-2 bg-surface-2 text-foreground px-5 py-2.5 text-sm font-semibold rounded-md"
           >
             See more {KIND_LABEL[p.kind].toLowerCase()}s →
           </a>

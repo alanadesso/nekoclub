@@ -108,7 +108,7 @@ export default function PurrPlayer() {
   const Btn = ({ onClick, children, on }: { onClick: () => void; children: React.ReactNode; on?: boolean }) => (
     <button
       onClick={onClick}
-      className={`dither-frame font-display rounded-md px-6 py-5 text-lg font-semibold transition ${
+      className={`sticker-card font-display rounded-md px-6 py-5 text-lg font-semibold transition ${
         on ? "bg-primary text-white" : "bg-surface text-foreground"
       }`}
     >

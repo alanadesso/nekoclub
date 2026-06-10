@@ -18,7 +18,7 @@ const STATUS_META: Record<
   },
   "indirect-via-amazon-etc": {
     label: "Indirect (Amazon etc.)",
-    className: "bg-secondary/15 text-secondary border border-secondary",
+    className: "bg-secondary text-[#14215A] border border-[#14215A]",
   },
   "no-affiliate": {
     label: "No affiliate",
@@ -36,7 +36,7 @@ function BrandCard({ brand }: { brand: Brand }) {
     brand.affiliate_status === "live-affiliate" ||
     brand.affiliate_status === "indirect-via-amazon-etc";
   return (
-    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
+    <article className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col">
       {brand.image && (
         <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
@@ -106,7 +106,7 @@ export default function BrandsPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cool Cat Brands 🐾
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">Cat-named, cat-aesthetic</h1>
+        <h1 className="font-display mb-2">Cat-named, cat-aesthetic</h1>
         <p className="text-foreground/70 text-sm">
           A showcase of brands whose name, logo or aesthetic nods to a cat —
           plus where to find them. Affiliate-supported. See our{" "}

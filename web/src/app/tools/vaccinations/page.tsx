@@ -19,14 +19,14 @@ export default function VaccinationsPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Vaccinations & Deworming 💉
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">A typical kitten schedule</h1>
+        <h1 className="font-display mb-2">A typical kitten schedule</h1>
         <p className="text-foreground/70 text-sm">
           A typical schedule — the actual one belongs to your vet, who knows the
           local diseases and your cat&rsquo;s lifestyle.
         </p>
       </header>
 
-      <p className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-2 text-sm">
+      <p className="hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-2 text-sm">
         ⚠️ {DISCLAIMER}
       </p>
 
@@ -36,7 +36,7 @@ export default function VaccinationsPage() {
           {VACCINATION_SCHEDULE.map((s, i) => (
             <li
               key={`${s.age}-${i}`}
-              className="dither-frame rounded-md bg-surface p-4 flex gap-4"
+              className="sticker-card rounded-md bg-surface p-4 flex gap-4"
             >
               <div className="font-display text-primary font-bold w-28 shrink-0">{s.age}</div>
               <div className="flex-1">
@@ -44,7 +44,7 @@ export default function VaccinationsPage() {
                   {s.vaccines.map((v) => (
                     <span
                       key={v}
-                      className="font-mono text-xs font-semibold uppercase tracking-[0.14em] rounded-sm border border-border bg-secondary/15 text-secondary px-2 py-0.5"
+                      className="font-mono text-xs font-semibold uppercase tracking-[0.14em] rounded-sm border border-border bg-secondary text-[#14215A] px-2 py-0.5"
                     >
                       {v}
                     </span>
@@ -63,7 +63,7 @@ export default function VaccinationsPage() {
           {VACCINES.map((v) => (
             <li
               key={v.code}
-              className="dither-frame rounded-md bg-surface p-4"
+              className="sticker-card rounded-md bg-surface p-4"
             >
               <div className="flex items-center justify-between gap-2 mb-1">
                 <span className="font-display text-lg font-semibold">{v.code}</span>
@@ -91,7 +91,7 @@ export default function VaccinationsPage() {
           {DEWORMING.map((d, i) => (
             <li
               key={`${d.age}-${i}`}
-              className="dither-frame rounded-md bg-surface p-3 text-sm flex gap-3"
+              className="sticker-card rounded-md bg-surface p-3 text-sm flex gap-3"
             >
               <span className="font-display font-semibold w-24 shrink-0">{d.age}</span>
               <span className="font-mono text-xs text-foreground/70 w-32 shrink-0">{d.product}</span>

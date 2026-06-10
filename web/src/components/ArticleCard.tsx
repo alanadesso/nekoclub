@@ -6,13 +6,13 @@ import { renderMarkdownLite } from "@/lib/markdown";
 // card degrades to its original text-only layout.
 export default function ArticleCard({ article, photo }: { article: Article; photo?: string }) {
   return (
-    <article className="dither-frame rounded-md bg-surface p-6 flex flex-col gap-3">
+    <article className="sticker-card tape bg-surface p-6 flex flex-col gap-3">
       {photo && (
-        <div className="relative aspect-[3/2] w-full overflow-hidden rounded-sm border-2 border-border">
+        <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg border-2 border-border">
           <Image src={photo} alt="" fill className="object-cover" sizes="(max-width: 640px) 100vw, 720px" unoptimized />
         </div>
       )}
-      <h2 className="font-display text-2xl font-semibold">{article.title}</h2>
+      <h2 className="font-display text-2xl font-bold">{article.title}</h2>
       <div
         className="prose-sm flex flex-col gap-3 leading-relaxed [&_p]:opacity-90"
         dangerouslySetInnerHTML={{ __html: renderMarkdownLite(article.body_md) }}
