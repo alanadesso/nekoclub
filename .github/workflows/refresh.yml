@@ -3,24 +3,28 @@
 # ⚠️ SCAFFOLD ONLY — NOT ACTIVATED. The `schedule:` trigger below is intentionally
 # commented out, so this workflow NEVER runs on its own. It can only be started
 # manually from the Actions tab ("Run workflow"). To turn on the daily schedule
-# later, uncomment the `schedule:` block — see steps.md ("Activate the daily refresh").
+# later, uncomment the `schedule:` block.
+#
+# Data flow since the SQLite migration: the agents write the committed database
+# at web/data/nekoclub.db, so this workflow ends by committing and pushing that
+# file — which is what triggers the Vercel rebuild/deploy of the static feeds.
 #
 # Required GitHub repo secrets (Settings -> Secrets and variables -> Actions):
-#   SUPABASE_URL, SUPABASE_SERVICE_KEY        (agents write with the service key)
 #   AIHUB_BASE_URL, AIHUB_API_KEY, AIHUB_MODEL
 #   LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY, LANGFUSE_HOST
 # Optional secrets (override the in-code defaults):
-#   YOUTUBE_CHANNEL_ID, JAPAN_RSS_URL, NEWS_RSS_URL, TIKTOK_VIDEO_URLS, INSTAGRAM_POST_URLS,
-#   PINTEREST_PIN_URLS
+#   YOUTUBE_CHANNEL_IDS, REDDIT_SUBS, REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET,
+#   GIPHY_API_KEY, JAPAN_RSS_URL, NEWS_RSS_URL, TIKTOK_VIDEO_URLS,
+#   INSTAGRAM_POST_URLS, PINTEREST_PIN_URLS
 
 name: refresh-content
 
 on:
   workflow_dispatch: {} # manual run only
   # schedule:
-  #   - cron: "0 6 * * *" # 06:00 UTC daily — UNCOMMENT to activate (see steps.md)
+  #   - cron: "0 6 * * *" # 06:00 UTC daily — UNCOMMENT to activate
 
-# Avoid overlapping runs writing to the same DB.
+# Avoid overlapping runs writing to the same DB / pushing to main.
 concurrency:
   group: refresh-content
   cancel-in-progress: false
@@ -28,16 +32,20 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit the refreshed web/data/nekoclub.db
     env:
-      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
       AIHUB_BASE_URL: ${{ secrets.AIHUB_BASE_URL }}
       AIHUB_API_KEY: ${{ secrets.AIHUB_API_KEY }}
       AIHUB_MODEL: ${{ secrets.AIHUB_MODEL }}
       LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
       LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
       LANGFUSE_HOST: ${{ secrets.LANGFUSE_HOST }}
-      YOUTUBE_CHANNEL_ID: ${{ secrets.YOUTUBE_CHANNEL_ID }}
+      YOUTUBE_CHANNEL_IDS: ${{ secrets.YOUTUBE_CHANNEL_IDS }}
+      REDDIT_SUBS: ${{ secrets.REDDIT_SUBS }}
+      REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+      REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+      GIPHY_API_KEY: ${{ secrets.GIPHY_API_KEY }}
       JAPAN_RSS_URL: ${{ secrets.JAPAN_RSS_URL }}
       NEWS_RSS_URL: ${{ secrets.NEWS_RSS_URL }}
       TIKTOK_VIDEO_URLS: ${{ secrets.TIKTOK_VIDEO_URLS }}
@@ -56,7 +64,7 @@ jobs:
 
       # Each agent is fail-soft internally; run them as independent steps so one
       # failing agent never blocks the rest (mirrors `make agents` order).
-      - name: scout (fetch images + videos)
+      - name: scout (fetch images + videos + reddit/giphy)
         if: always()
         run: cd agents && uv run python -m newsroom.scout
 
@@ -71,3 +79,15 @@ jobs:
       - name: news (summarise worldwide cat news)
         if: always()
         run: cd agents && uv run python -m newsroom.news
+
+      # Commit the refreshed SQLite file; the push to main is what triggers the
+      # Vercel rebuild (feeds are prerendered at build time from this file).
+      - name: commit refreshed database
+        if: always()
+        run: |
+          git config user.name "neko-refresh-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add web/data/nekoclub.db
+          git diff --cached --quiet && echo "no content changes" && exit 0
+          git commit -m "chore: daily content refresh (nekoclub.db)"
+          git push
