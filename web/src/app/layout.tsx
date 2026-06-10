@@ -4,9 +4,13 @@ import { Open_Sans, Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google"
 import "./globals.css";
 import Footer from "@/components/Footer";
 import ThemeToggle from "@/components/ThemeToggle";
+import SoundToggle from "@/components/SoundToggle";
+import FxCanvas from "@/components/fx/FxCanvas";
+import EggProvider from "@/components/eggs/EggProvider";
 
-// Runs before paint to set the theme class (no flash of the wrong theme).
-const noFlashTheme = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
+// Runs before paint to set the theme class and the persisted site mode
+// (cat/sleepy — see lib/mode.ts) — no flash of the wrong theme or mode.
+const noFlashTheme = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');var m=localStorage.getItem('neko-mode');if(m==='cat'||m==='sleepy')document.documentElement.dataset.mode=m;}catch(e){}})();`;
 
 // Sticker design system fonts. Open Sans for body, Bricolage Grotesque for the
 // oversized display headings, IBM Plex Mono for code/labels & chips.
@@ -112,6 +116,8 @@ export default function RootLayout({
             >
               <Image src="/cat-cursor.svg" alt="" width={28} height={28} aria-hidden priority />
               NekoClub
+              {/* Caturday confetti lives on this span (html.caturday CSS). */}
+              <span className="caturday-party" aria-hidden />
             </a>
             <div className="flex items-center gap-1.5">
               {navLinks.map((l) => (
@@ -125,11 +131,19 @@ export default function RootLayout({
                 </a>
               ))}
             </div>
-            <ThemeToggle />
+            <div className="ml-auto flex items-center gap-1.5 shrink-0">
+              <SoundToggle />
+              <ThemeToggle />
+            </div>
           </nav>
         </header>
         <main className="max-w-5xl mx-auto px-4 py-8 w-full flex-1">{children}</main>
         <Footer />
+        {/* Site-wide interactive layer: shared particle canvas + egg engine
+            (toasts, modes, mascot). Client islands — layout stays a Server
+            Component. */}
+        <FxCanvas />
+        <EggProvider />
       </body>
     </html>
   );

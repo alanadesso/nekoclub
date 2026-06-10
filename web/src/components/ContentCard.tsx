@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ScoredItem } from "@/lib/db";
 import GifCard from "@/components/GifCard";
+import BoopButton from "@/components/BoopButton";
 
 /**
  * Sticker card for a curated item, by media_type:
@@ -29,7 +30,7 @@ export default function ContentCard({
   return (
     <article className="sticker-card bg-surface overflow-hidden flex flex-col">
       {isGif ? (
-        <div className="border-b-[3px] border-border">
+        <div className="relative border-b-[3px] border-border">
           <GifCard
             url={item.url}
             thumbnail={item.thumbnail}
@@ -37,6 +38,7 @@ export default function ContentCard({
             width={item.width}
             height={item.height}
           />
+          <BoopButton boopKey={`${item.source}:${item.external_id}`} />
         </div>
       ) : showEmbed ? (
         // Trusted official embeds (YouTube/TikTok/Instagram/Pinterest), hydrated
@@ -61,6 +63,7 @@ export default function ContentCard({
             priority={eager}
             loading={eager ? "eager" : "lazy"}
           />
+          <BoopButton boopKey={`${item.source}:${item.external_id}`} />
         </div>
       )}
       <div className="p-4 flex flex-col gap-1.5">

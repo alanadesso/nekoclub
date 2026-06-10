@@ -25,9 +25,11 @@ export default function Hero() {
         </p>
         <h1 className="kinetic-display kinetic-display--duo mt-4 inline-flex items-center justify-center gap-3 sm:gap-5">
           NekoClub
+          {/* id="hero-cat": the egg engine's konami touch path (10 rapid taps). */}
           <Image
             src="/cat-cursor.svg"
             alt=""
+            id="hero-cat"
             width={72}
             height={72}
             aria-hidden

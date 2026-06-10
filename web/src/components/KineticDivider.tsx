@@ -27,6 +27,9 @@ export default function KineticDivider({
       role="img"
       aria-label={word}
       data-tone={tone}
+      // Egg engine hook: triple-tapping a divider word triggers zoomies
+      // (the touch path for the typed "zoomies" egg).
+      data-kinetic-divider
       className={`sticker-panel my-10 px-4 py-6 sm:py-8 text-center overflow-hidden${
         visible ? " is-revealed" : ""
       }${className ? ` ${className}` : ""}`}

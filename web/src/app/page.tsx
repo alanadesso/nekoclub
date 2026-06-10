@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import AffiliateCard from "@/components/AffiliateCard";
 import KineticDivider from "@/components/KineticDivider";
 import Reveal from "@/components/fx/Reveal";
+import StickerModeToggle from "@/components/StickerModeToggle";
 import { getScoredFeed, type ScoredItem } from "@/lib/db";
 import { CAT_PRODUCTS } from "@/lib/products";
 
@@ -40,6 +41,13 @@ export default async function Home() {
   const bandTwo = wall.slice(12, 24);
   const bandThree = wall.slice(24);
 
+  // Serializable props for the lazy physics sticker board (client island).
+  const stickers = wall.slice(0, 18).map((r) => ({
+    id: r.item_id,
+    src: r.items.thumbnail ?? r.items.url,
+    title: r.ai_title ?? r.items.title,
+  }));
+
   return (
     <>
       {/* Hydrates Pinterest "embedPin" anchors in the web strip. */}
@@ -51,7 +59,10 @@ export default async function Home() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted mb-1">
           Photo Wall
         </p>
-        <h2 className="font-display mb-2">The cat wall</h2>
+        <div className="flex items-center gap-3 flex-wrap mb-2">
+          <h2 className="font-display">The cat wall</h2>
+          <StickerModeToggle items={stickers} />
+        </div>
         <p className="text-sm text-foreground/70 mb-6">
           Photos &amp; GIFs fetched and scored by AI agents, stuck up highest-virality first.
           Looking for clips? Try the{" "}

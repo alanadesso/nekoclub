@@ -27,7 +27,7 @@ export default function ThemeToggle() {
       data-magnetic
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
-      className="sticker-chip sticker-chip--int ml-auto shrink-0 w-9 h-9 justify-center p-0 text-foreground"
+      className="sticker-chip sticker-chip--int shrink-0 w-9 h-9 justify-center p-0 text-foreground"
     >
       <span aria-hidden>{dark ? "☀️" : "🌙"}</span>
     </button>
