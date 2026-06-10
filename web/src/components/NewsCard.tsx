@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { News } from "@/lib/supabase";
+import type { News } from "@/lib/db";
 
 function relativeDate(iso: string | null): string {
   if (!iso) return "";

@@ -19,7 +19,8 @@ import feedparser
 import httpx
 from pydantic import BaseModel, Field
 
-from .clients import MODEL_WRITER, flush, structured_call, supabase
+from . import db
+from .clients import MODEL_WRITER, flush, structured_call
 
 NEWS_RSS_URL = os.environ.get(
     "NEWS_RSS_URL",
@@ -47,10 +48,7 @@ class NewsBrief(BaseModel):
 
 
 def _existing_ids() -> set[str]:
-    return {
-        r["external_id"]
-        for r in supabase.table("news").select("external_id").execute().data
-    }
+    return {r["external_id"] for r in db.select("news", "external_id")}
 
 
 def _published_at(entry) -> str | None:
@@ -82,17 +80,20 @@ def main() -> None:
                 print(f"  skipped (tone): {entry.title[:70]}")
                 skipped_tone += 1
                 continue
-            supabase.table("news").upsert(
-                {
-                    "external_id": ext_id,
-                    "headline": brief.headline,
-                    "summary_md": brief.summary_md,
-                    "source_name": (entry.get("source") or {}).get("title"),
-                    "source_url": entry.link,
-                    "published_at": _published_at(entry),
-                },
-                on_conflict="external_id",
-            ).execute()
+            db.upsert(
+                "news",
+                [
+                    {
+                        "external_id": ext_id,
+                        "headline": brief.headline,
+                        "summary_md": brief.summary_md,
+                        "source_name": (entry.get("source") or {}).get("title"),
+                        "source_url": entry.link,
+                        "published_at": _published_at(entry),
+                    }
+                ],
+                ("external_id",),
+            )
             stored += 1
             print(f"  stored: {brief.headline}")
         except Exception as exc:  # one bad story must not abort the run

@@ -1,10 +1,10 @@
 import Script from "next/script";
 import type { Metadata } from "next";
 import ContentCard from "@/components/ContentCard";
-import { getScoredFeed } from "@/lib/supabase";
+import { getScoredFeed } from "@/lib/db";
 
-// Server Component: read curated video items server-side, highest virality first.
-export const dynamic = "force-dynamic";
+// Server Component: read curated video items from the committed SQLite db at
+// build time, highest virality first.
 
 export const metadata: Metadata = {
   title: "Cat Videos",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Videos() {
-  const feed = await getScoredFeed("video");
+  const feed = getScoredFeed("video");
   return (
     <>
       {/* Hydrate TikTok + Instagram <blockquote> embeds into players (YouTube uses iframes, no script needed). */}

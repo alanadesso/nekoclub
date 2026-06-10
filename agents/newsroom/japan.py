@@ -19,7 +19,8 @@ import feedparser
 import httpx
 from pydantic import BaseModel, Field
 
-from .clients import MODEL_WRITER, flush, structured_call, supabase, text_call
+from . import db
+from .clients import MODEL_WRITER, flush, structured_call, text_call
 
 JAPAN_RSS_URL = os.environ.get("JAPAN_RSS_URL", "https://neko-darake.blog.jp/index.rdf")
 
@@ -89,15 +90,18 @@ def main() -> None:
         max_tokens=1500,
     )
 
-    supabase.table("articles").upsert(
-        {
-            "slug": _slug(source_url),
-            "title": draft.title,
-            "body_md": draft.body_md,
-            "source_url": source_url,
-        },
-        on_conflict="slug",
-    ).execute()
+    db.upsert(
+        "articles",
+        [
+            {
+                "slug": _slug(source_url),
+                "title": draft.title,
+                "body_md": draft.body_md,
+                "source_url": source_url,
+            }
+        ],
+        ("slug",),
+    )
     print(f"japan: stored article '{draft.title}' (slug {_slug(source_url)})")
     flush()
 

@@ -21,6 +21,11 @@ next-env.d.ts
 # Agent tooling installed locally (e.g. `npx skills add ...`) — not part of the app
 .agents/
 
+# SQLite sidecar files (the .db itself IS committed: web/data/nekoclub.db)
+*.db-journal
+*.db-wal
+*.db-shm
+
 # Misc
 .DS_Store
 *.log

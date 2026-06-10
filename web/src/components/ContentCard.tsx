@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ScoredItem } from "@/lib/supabase";
+import type { ScoredItem } from "@/lib/db";
 
 /** Renders a curated item by media_type: video -> oEmbed iframe, image -> next/image. */
 export default function ContentCard({ row }: { row: ScoredItem }) {

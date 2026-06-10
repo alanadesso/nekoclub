@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
 import NewsCard from "@/components/NewsCard";
 import { getCatImages } from "@/lib/catImages";
-import { getSupabase, type News } from "@/lib/supabase";
+import { getNews } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Cat News",
   description: "Wholesome cat news from around the world, summarised by AI — always linking the source.",
 };
 
-export const dynamic = "force-dynamic";
-
-async function getNews(): Promise<News[]> {
-  const { data, error } = await getSupabase()
-    .from("news")
-    .select("*")
-    .order("published_at", { ascending: false, nullsFirst: false });
-  if (error) throw error;
-  return (data ?? []) as News[];
-}
-
 export default async function NewsPage() {
-  const news = await getNews();
+  const news = getNews();
   // Decorative photos, one per item (fail-soft: [] ⇒ cards render text-only).
   const photos = news.length ? await getCatImages(news.length) : [];
   return (

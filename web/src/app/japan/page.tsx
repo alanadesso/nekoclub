@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
 import ArticleCard from "@/components/ArticleCard";
 import { getCatImages } from "@/lib/catImages";
-import { getSupabase, type Article } from "@/lib/supabase";
+import { getArticles } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Japan Corner",
   description: "Japanese cat stories, recreated as original English write-ups that credit and link the source.",
 };
 
-export const dynamic = "force-dynamic";
-
-async function getArticles(): Promise<Article[]> {
-  const { data, error } = await getSupabase()
-    .from("articles")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if (error) throw error;
-  return (data ?? []) as Article[];
-}
-
 export default async function JapanPage() {
-  const articles = await getArticles();
+  const articles = getArticles();
   // Decorative photos, one per article (fail-soft: [] ⇒ cards render text-only).
   const photos = articles.length ? await getCatImages(articles.length) : [];
   return (

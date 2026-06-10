@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Article } from "@/lib/supabase";
+import type { Article } from "@/lib/db";
 import { renderMarkdownLite } from "@/lib/markdown";
 
 // `photo` is a decorative cat photo from TheCatAPI (fail-soft); when absent the

@@ -2,16 +2,16 @@ import Script from "next/script";
 import ContentCard from "@/components/ContentCard";
 import Hero from "@/components/Hero";
 import AffiliateCard from "@/components/AffiliateCard";
-import { getScoredFeed } from "@/lib/supabase";
+import { getScoredFeed } from "@/lib/db";
 import { CAT_PRODUCTS } from "@/lib/products";
 
-// Server Component: read curated photo items server-side, highest virality first.
-export const dynamic = "force-dynamic";
+// Server Component: read curated photo items from the committed SQLite db at
+// build time, highest virality first.
 
 const RECOMMENDS = CAT_PRODUCTS.slice(0, 3);
 
 export default async function Home() {
-  const feed = await getScoredFeed("image");
+  const feed = getScoredFeed("image");
   return (
     <>
       {/* Hydrates any Pinterest "embedPin" anchors in the feed (cat Pins are images). */}

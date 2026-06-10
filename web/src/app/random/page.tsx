@@ -159,7 +159,7 @@ export default function RandomPage() {
 
         {"image" in p && p.image && (
           <div className="mt-4 dither-frame rounded-md overflow-hidden bg-surface-2 max-w-md">
-            {/* Wikimedia / supabase hot-link; fail-soft via Next/Image's onError fallback isn't
+            {/* Wikimedia hot-link; fail-soft via Next/Image's onError fallback isn't
                 needed here because the image URL is curated and verified in the source data. */}
             <Image
               src={p.image}
