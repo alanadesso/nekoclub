@@ -2,27 +2,48 @@ import type { MetadataRoute } from "next";
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
+// Feed pages refresh with every agent run; weekly pages get occasional content
+// edits; the rest is evergreen reference.
 const DAILY = ["", "/videos", "/news"];
+const WEEKLY = ["/japan", "/catdle", "/gear", "/brands"];
+
+// High-value pages get a priority bump; hidden/no-index routes are excluded:
+// /litterbox (easter-egg tracker, noindex) and /random (force-dynamic spinner,
+// noindex — indexing a random snapshot as canonical makes no sense).
+const HIGH_PRIORITY: Record<string, number> = {
+  "": 1,
+  "/videos": 0.9,
+  "/news": 0.9,
+  "/japan": 0.8,
+  "/gear": 0.9,
+  "/brands": 0.8,
+  "/breeds": 0.8,
+  "/can-cats-eat": 0.8,
+  "/quiz": 0.8,
+  "/catdle": 0.8,
+};
 
 const STATIC_ROUTES = [
-  // existing
+  // feeds + curated content
   "",
   "/videos",
   "/news",
   "/japan",
+  // games
+  "/games",
+  "/catdle",
+  "/quiz",
+  // monetisation
+  "/gear",
+  "/brands",
+  "/disclosure",
+  // tools & micro-apps
   "/breeds",
   "/cat-years",
   "/can-cats-eat",
   "/body-language",
   "/legends",
   "/sounds",
-  "/quiz",
-  "/catdle",
-  "/games",
-  // Intentionally omit /random — it's force-dynamic by design (re-spin per
-  // load); the page itself sets robots.index = false so search engines don't
-  // try to index a random snapshot as canonical.
-  // new — A (tools & micro-apps)
   "/names",
   "/plants",
   "/coats",
@@ -35,7 +56,7 @@ const STATIC_ROUTES = [
   "/tools/first-aid",
   "/tools/adoption",
   "/tools/cat-cafe-finder",
-  // new — B (culture hub + sub-pages)
+  // culture hub + sub-pages
   "/culture",
   "/culture/idioms",
   "/culture/meanings",
@@ -46,17 +67,15 @@ const STATIC_ROUTES = [
   "/culture/screen",
   "/culture/big-cats",
   "/culture/calendar",
-  // new — C & D
-  "/brands",
+  // directory
   "/links",
-  "/disclosure",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return STATIC_ROUTES.map((path) => ({
     url: `${BASE}${path}`,
     lastModified: new Date(),
-    changeFrequency: DAILY.includes(path) ? "daily" : "monthly",
-    priority: path === "" ? 1 : 0.7,
+    changeFrequency: DAILY.includes(path) ? "daily" : WEEKLY.includes(path) ? "weekly" : "monthly",
+    priority: HIGH_PRIORITY[path] ?? 0.6,
   }));
 }

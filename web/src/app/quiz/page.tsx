@@ -5,6 +5,12 @@ export const metadata: Metadata = {
   title: "Cat Quiz — trivia & 'which cat are you?'",
   description:
     "Test your cat knowledge with a trivia quiz, or find out which cat personality you are. Free, shareable cat quizzes.",
+  openGraph: {
+    title: "The NekoClub Cat Quiz 🎓",
+    description:
+      "Think you know cats? Prove it — randomised trivia plus a 'which cat are you?' personality test with a shareable result.",
+    type: "website",
+  },
 };
 
 export default function QuizPage() {

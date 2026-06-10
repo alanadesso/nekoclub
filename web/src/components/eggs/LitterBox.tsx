@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { EGGS, getFound, markFound, subscribe, type EggId } from "@/lib/eggs";
 import { getMode, setMode, subscribeMode, type NekoMode } from "@/lib/mode";
+import ShareButton from "@/components/ShareButton";
 
 /**
  * The egg tracker. SSR renders the neutral "nothing found" state; the effect
@@ -49,12 +50,22 @@ export default function LitterBox() {
 
   return (
     <div className="flex flex-col gap-10">
-      <div
-        className="kinetic-display kinetic-display--duo"
-        style={{ "--kinetic-size": "clamp(2.2rem, 7vw, 4.5rem)" } as React.CSSProperties}
-        aria-label={`${n} of ${EGGS.length} cats found`}
-      >
-        🐾 {n} of {EGGS.length} cats found
+      <div>
+        <div
+          className="kinetic-display kinetic-display--duo"
+          style={{ "--kinetic-size": "clamp(2.2rem, 7vw, 4.5rem)" } as React.CSSProperties}
+          aria-label={`${n} of ${EGGS.length} cats found`}
+        >
+          🐾 {n} of {EGGS.length} cats found
+        </div>
+        <div className="mt-3">
+          <ShareButton
+            title="NekoClub hidden cats"
+            text={`I found ${n} of ${EGGS.length} hidden cats on NekoClub 🐾 — can you find them all?`}
+            url="/"
+            label="Brag about it ↗"
+          />
+        </div>
       </div>
 
       {n >= 1 && (

@@ -7,6 +7,12 @@ import { getArticles } from "@/lib/db";
 export const metadata: Metadata = {
   title: "Japan Corner",
   description: "Japanese cat stories, recreated as original English write-ups that credit and link the source.",
+  openGraph: {
+    title: "Japan Corner 🇯🇵",
+    description:
+      "Japan's best cat stories, retold in English — station-master cats, shrine cats and the internet's favourite nekos, sources always linked.",
+    type: "website",
+  },
 };
 
 export default async function JapanPage() {

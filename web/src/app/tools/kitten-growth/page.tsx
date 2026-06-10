@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import KittenGrowthCalculator from "@/components/KittenGrowthCalculator";
+import RelatedGear from "@/components/RelatedGear";
 
 export const metadata: Metadata = {
   title: "Kitten Growth Tracker — weight by age + daily kcal",
@@ -18,6 +19,11 @@ export default function KittenGrowthPage() {
         </p>
       </header>
       <KittenGrowthCalculator />
+      <RelatedGear
+        heading="Related gear: kitten starter kit"
+        intro="First-weeks basics: something to climb, something to chase, litter fussy kittens accept, and fresh water on tap."
+        ids={["feandrea-tree", "da-bird", "drelseys-ultra", "drinkwell-platinum"]}
+      />
     </section>
   );
 }

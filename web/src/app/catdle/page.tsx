@@ -5,6 +5,12 @@ import { dayNumber, wordOfTheDay } from "@/lib/words";
 export const metadata: Metadata = {
   title: "Catdle — daily cat word game",
   description: "A daily 5-letter cat-themed word game with a shareable emoji grid. New word every day.",
+  openGraph: {
+    title: "Catdle 🟩 — the daily cat word game",
+    description:
+      "Six tries, five letters, one cat word a day. Share your emoji grid and make your group chat suffer.",
+    type: "website",
+  },
 };
 
 export default function CatdlePage() {

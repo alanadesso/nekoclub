@@ -7,6 +7,12 @@ import { getNews } from "@/lib/db";
 export const metadata: Metadata = {
   title: "Cat News",
   description: "Wholesome cat news from around the world, summarised by AI — always linking the source.",
+  openGraph: {
+    title: "Worldwide cat news 📰",
+    description:
+      "Only the wholesome stuff: mayor cats, rescued stowaways and record-breaking chonks from around the world, freshly summarised.",
+    type: "website",
+  },
 };
 
 export default async function NewsPage() {

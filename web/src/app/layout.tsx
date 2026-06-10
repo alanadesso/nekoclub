@@ -68,6 +68,7 @@ const navLinks = [
   { href: "/games", label: "Games ▸" },
   { href: "/quiz", label: "Quiz" },
   { href: "/brands", label: "Brands" },
+  { href: "/gear", label: "Gear 🛍" },
   // Discovery
   { href: "/random", label: "Random 🎲" },
   { href: "/breeds", label: "Breeds" },
@@ -94,6 +95,14 @@ const websiteLd = {
   description: "The home for cat people — AI-curated cat content.",
 };
 
+const organizationLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "NekoClub",
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon.svg`,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -107,6 +116,9 @@ export default function RootLayout({
         <script suppressHydrationWarning>{noFlashTheme}</script>
         <script type="application/ld+json" suppressHydrationWarning>
           {JSON.stringify(websiteLd).replace(/</g, "\\u003c")}
+        </script>
+        <script type="application/ld+json" suppressHydrationWarning>
+          {JSON.stringify(organizationLd).replace(/</g, "\\u003c")}
         </script>
         <header className="sticky top-0 z-10 bg-surface border-b-[3px] border-border">
           <nav className="max-w-5xl mx-auto flex items-center gap-4 px-4 h-16 overflow-x-auto">

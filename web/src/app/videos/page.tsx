@@ -11,6 +11,12 @@ export const metadata: Metadata = {
   title: "Cat Videos",
   description:
     "AI-curated cat videos — embedded YouTube and TikTok clips, scored for virality. Wholesome, family-friendly cat content.",
+  openGraph: {
+    title: "Cat Videos 📺",
+    description:
+      "YouTube, TikTok and Instagram cat clips, hand-picked by AI agents and ranked by zoomie factor.",
+    type: "website",
+  },
 };
 
 export default async function Videos() {

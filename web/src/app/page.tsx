@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Script from "next/script";
 import ContentCard from "@/components/ContentCard";
 import Hero from "@/components/Hero";
@@ -6,12 +7,32 @@ import KineticDivider from "@/components/KineticDivider";
 import Reveal from "@/components/fx/Reveal";
 import StickerModeToggle from "@/components/StickerModeToggle";
 import { getScoredFeed, type ScoredItem } from "@/lib/db";
-import { CAT_PRODUCTS } from "@/lib/products";
+import { productsByIds } from "@/lib/products";
 
 // Server Component: read curated photos + GIFs from the committed SQLite db at
 // build time, merge by virality, and lay them out as a kinetic masonry wall.
 
-const RECOMMENDS = CAT_PRODUCTS.slice(0, 3);
+export const metadata: Metadata = {
+  title: "NekoClub 🐱 — the home for cat people",
+  description:
+    "A wall of AI-scored cat photos and GIFs, sorted by pure viral energy — plus cat news, games, tools, and the gear shelf.",
+  openGraph: {
+    title: "NekoClub 🐱 — the home for cat people",
+    description:
+      "A wall of cat photos and GIFs, scored for viral energy by AI agents. Come for the chonk, stay for the daily word game.",
+    type: "website",
+  },
+};
+
+// Six varied staff picks (one per big category) for the home strip.
+const RECOMMENDS = productsByIds([
+  "litter-robot-4",
+  "da-bird",
+  "drinkwell-platinum",
+  "feandrea-tree",
+  "churu",
+  "tractive-gps",
+]);
 
 /** CSS-columns masonry band — cards keep their natural aspect ratio. */
 function WallBand({ rows, eagerCount = 0 }: { rows: ScoredItem[]; eagerCount?: number }) {
@@ -152,18 +173,27 @@ export default async function Home() {
         </Reveal>
       </section>
 
-      <section className="mt-14">
+      <KineticDivider word="🛍 STAFF PICKS" tone="lime" />
+
+      <section>
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted mb-1">
           Affiliate picks
         </p>
         <h2 className="font-display text-2xl font-bold">Cat-parent picks</h2>
         <p className="text-sm text-foreground/70 mb-4">
-          Real, well-reviewed cat gear. Affiliate links — we may earn a commission (disclosure).
+          Real, well-reviewed cat gear. Affiliate links — we may earn a commission (
+          <a href="/disclosure" className="font-semibold text-primary hover:underline">
+            disclosure
+          </a>
+          ). Want the lot? Browse the full{" "}
+          <a href="/gear" className="font-semibold text-primary hover:underline">
+            gear shelf →
+          </a>
         </p>
         <Reveal variant="rise">
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {RECOMMENDS.map((p) => (
-              <AffiliateCard key={p.title} product={p} />
+              <AffiliateCard key={p.id} product={p} />
             ))}
           </div>
         </Reveal>

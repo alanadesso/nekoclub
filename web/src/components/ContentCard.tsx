@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ScoredItem } from "@/lib/db";
 import GifCard from "@/components/GifCard";
 import BoopButton from "@/components/BoopButton";
+import ShareButton from "@/components/ShareButton";
 
 /**
  * Sticker card for a curated item, by media_type:
@@ -80,6 +81,11 @@ export default function ContentCard({
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
             {item.source}
           </span>
+          <ShareButton
+            title={alt}
+            text={`${alt} 🐾 via NekoClub`}
+            url={item.permalink ?? item.url}
+          />
           {item.author &&
             (item.permalink ? (
               <a

@@ -6,6 +6,29 @@ export const metadata: Metadata = {
   title: "Cool Cat-Named Brands — PUMA, Caterpillar, Catbird, Hello Kitty & more",
   description:
     "Thirty-plus brands whose name, logo or aesthetic nods to a cat — from PUMA and Caterpillar Footwear to Hello Kitty, Pusheen, Jaguar, and Panthera. Plus our affiliate disclosure.",
+  openGraph: {
+    title: "Cool cat-named brands 🐾",
+    description:
+      "PUMA, Hello Kitty, Pusheen, Jaguar and 30+ more brands with a cat in their DNA — all in one showcase.",
+    type: "website",
+  },
+};
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+// ItemList of the showcased brands (name + url only — no fabricated ratings).
+const brandListLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Cat-named and cat-aesthetic brands",
+  url: `${SITE_URL}/brands`,
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: b.name,
+    url: b.url,
+  })),
 };
 
 const STATUS_META: Record<
@@ -117,6 +140,21 @@ export default function BrandsPage() {
         </p>
       </header>
 
+      {/* Cross-link to the product-level picks. */}
+      <a
+        href="/gear"
+        className="sticker-panel block px-5 py-4 hover:-translate-y-0.5 transition-transform"
+        data-tone="magenta"
+      >
+        <span className="font-display font-bold">
+          Want specific picks, not just brands? → the gear shelf 🛍
+        </span>
+        <span className="block text-sm opacity-85 mt-0.5">
+          20+ staff-picked products — toys, litter tech, fountains, carriers — with honest
+          price bands.
+        </span>
+      </a>
+
       <div>
         <h2 className="font-display text-2xl font-semibold mb-3">Featured</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -153,6 +191,10 @@ export default function BrandsPage() {
         </a>{" "}
         for the full breakdown.
       </p>
+
+      <script type="application/ld+json" suppressHydrationWarning>
+        {JSON.stringify(brandListLd).replace(/</g, "\\u003c")}
+      </script>
     </section>
   );
 }

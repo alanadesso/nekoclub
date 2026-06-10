@@ -5,12 +5,26 @@ const socials = ["X", "IG", "YouTube", "TikTok", "Reddit"];
 const exploreLinks = [
   { href: "/catdle", label: "Catdle" },
   { href: "/quiz", label: "Cat Quiz" },
+  { href: "/gear", label: "Gear shelf 🛍" },
   { href: "/brands", label: "Cat Brands" },
   { href: "/tools", label: "Tools hub" },
   { href: "/culture", label: "Culture hub" },
   { href: "/links", label: "Cat web directory" },
   { href: "/litterbox", label: "The litter box 🐾" },
   { href: "/disclosure", label: "Affiliate disclosure" },
+];
+
+// Second internal-linking row: the high-value pages, kept compact as chips.
+const popularLinks = [
+  { href: "/gear", label: "Cat gear" },
+  { href: "/brands", label: "Brands" },
+  { href: "/breeds", label: "Breed picker" },
+  { href: "/can-cats-eat", label: "Can cats eat…?" },
+  { href: "/quiz", label: "Quiz" },
+  { href: "/catdle", label: "Catdle" },
+  { href: "/news", label: "Cat news" },
+  { href: "/names", label: "Name generator" },
+  { href: "/cat-years", label: "Cat years" },
 ];
 
 // Navy sticker-panel band. Text inside is near-white (#F1EFFA via the panel's
@@ -97,6 +111,22 @@ export default function Footer() {
                 Notify
               </button>
             </form>
+          </div>
+        </div>
+        <div className="border-t-[3px] border-[#F1EFFA]/25 px-6 sm:px-8 py-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-secondary mb-2">
+            Popular
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
+            {popularLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="opacity-80 hover:opacity-100 hover:text-secondary hover:underline"
+              >
+                {l.label}
+              </a>
+            ))}
           </div>
         </div>
         <div className="border-t-[3px] border-[#F1EFFA]/25">

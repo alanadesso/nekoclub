@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { News } from "@/lib/db";
+import ShareButton from "@/components/ShareButton";
 
 function relativeDate(iso: string | null): string {
   if (!iso) return "";
@@ -32,14 +33,17 @@ export default function NewsCard({ item, photo }: { item: News; photo?: string }
           <p key={i}>{p}</p>
         ))}
       </div>
-      <a
-        href={item.source_url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-1 text-sm font-semibold text-primary hover:underline w-fit"
-      >
-        Read more →
-      </a>
+      <div className="mt-1 flex items-center justify-between gap-2 flex-wrap">
+        <a
+          href={item.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-semibold text-primary hover:underline w-fit"
+        >
+          Read more →
+        </a>
+        <ShareButton title={item.headline} text={`${item.headline} 🐾`} url={item.source_url} />
+      </div>
     </article>
   );
 }
