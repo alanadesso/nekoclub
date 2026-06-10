@@ -7,6 +7,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import SoundToggle from "@/components/SoundToggle";
 import FxCanvas from "@/components/fx/FxCanvas";
 import EggProvider from "@/components/eggs/EggProvider";
+import CursorFx from "@/components/fx/CursorFx";
 
 // Runs before paint to set the theme class and the persisted site mode
 // (cat/sleepy — see lib/mode.ts) — no flash of the wrong theme or mode.
@@ -144,6 +145,7 @@ export default function RootLayout({
             Component. */}
         <FxCanvas />
         <EggProvider />
+        <CursorFx />
       </body>
     </html>
   );
