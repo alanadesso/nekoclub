@@ -52,7 +52,7 @@ jobs:
       INSTAGRAM_POST_URLS: ${{ secrets.INSTAGRAM_POST_URLS }}
       PINTEREST_PIN_URLS: ${{ secrets.PINTEREST_PIN_URLS }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install uv
         uses: astral-sh/setup-uv@v5
