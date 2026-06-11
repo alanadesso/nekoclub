@@ -4,11 +4,12 @@ test("/videos shows the embed grid or its fail-soft empty state", async ({
   page,
 }) => {
   await page.goto("/videos");
-  const iframes = page.locator("main iframe");
+  // Video items with embed_html render as iframes; items that also carry a
+  // thumbnail render as <img> inside a ContentCard. Either is a valid "has
+  // content" signal. Fall back to the empty-state copy when the feed is empty.
+  const cards = page.locator("main article.sticker-card");
   const emptyState = page.getByText(/No scored videos yet/);
-  // Either the db has scored videos (embeds render in the fixed-aspect grid)
-  // or the page degrades to its empty-state copy — both are valid states.
-  await expect(iframes.first().or(emptyState)).toBeVisible({ timeout: 15_000 });
+  await expect(cards.first().or(emptyState)).toBeVisible({ timeout: 15_000 });
 });
 
 test("/news shows at least one card linking out to its source", async ({

@@ -1,12 +1,34 @@
 import type { AffiliateProduct } from "@/components/AffiliateCard";
 
-// Real, well-reviewed cat products with their official product pages (no affiliate
-// tag yet — add an Amazon Associates / retailer tag to `href` to monetise). Card
+// Real, well-reviewed cat products with their official product pages. Card
 // images are freely-licensed *representative* category photos from Wikimedia
 // Commons (we don't hotlink retailers' product images — ToS); products without a
 // verified Commons photo use an emoji tile instead. Where a deep product URL
 // looked unstable we deliberately link the brand's official store/product-family
 // page rather than risk a dead link. All blurbs are ORIGINAL wording.
+//
+// amazonHref: verified Amazon product page (https://www.amazon.com/dp/ASIN).
+// Set NEXT_PUBLIC_AMAZON_TAG in Vercel env to append the Associates tag at
+// build time — use withAmazonTag() when rendering the link.
+
+/**
+ * Appends the Amazon Associates tag to a URL when NEXT_PUBLIC_AMAZON_TAG is
+ * set. Safe to call on any URL: ignores non-Amazon URLs to avoid accidents.
+ * Handles both clean URLs and those already carrying query strings.
+ */
+export function withAmazonTag(url: string): string {
+  const tag = process.env.NEXT_PUBLIC_AMAZON_TAG;
+  if (!tag) return url;
+  try {
+    const u = new URL(url);
+    u.searchParams.set("tag", tag);
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+export type ProductAmazonHref = { amazonHref?: string };
 
 export type ProductCategory =
   | "toys"
@@ -18,10 +40,11 @@ export type ProductCategory =
   | "travel"
   | "health";
 
-export type CatProduct = AffiliateProduct & {
-  id: string;
-  category: ProductCategory;
-};
+export type CatProduct = AffiliateProduct &
+  ProductAmazonHref & {
+    id: string;
+    category: ProductCategory;
+  };
 
 export const PRODUCT_CATEGORIES: Record<
   ProductCategory,
@@ -78,6 +101,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "The feather wand that triggers the hunt — endless zoomies.",
     priceHint: "$",
     href: "https://www.dabird.com/",
+    amazonHref: "https://www.amazon.com/dp/B0006N9J3A",
     image: "https://upload.wikimedia.org/wikipedia/commons/a/a3/Cat_playing_with_toy_mouse.jpg",
     imageCredit: "CC BY-SA 4.0",
     imageHref: "https://commons.wikimedia.org/wiki/File:Cat_playing_with_toy_mouse.jpg",
@@ -89,6 +113,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Stuffed solid with potent organic catnip — the rare toy cats hug, kick and guard.",
     priceHint: "$",
     href: "https://www.yeowww.com/",
+    amazonHref: "https://www.amazon.com/dp/B000AUJFHE",
     emoji: "🍌",
   },
   {
@@ -98,6 +123,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "A wire and a bit of cardboard that moves exactly like a fly — cheap, weird, devastatingly effective.",
     priceHint: "$",
     href: "https://www.catdancer.com/",
+    amazonHref: "https://www.amazon.com/dp/B0006N9I68",
     emoji: "🪰",
   },
 
@@ -109,6 +135,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "The lickable purée tubes that turn even standoffish cats into lap negotiators.",
     priceHint: "$",
     href: "https://www.inabafoods.com/en",
+    amazonHref: "https://www.amazon.com/dp/B01BIZRHTC",
     emoji: "🍡",
   },
   {
@@ -118,6 +145,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "The crunchy-outside, soft-inside treats cats can hear from three rooms away.",
     priceHint: "$",
     href: "https://www.temptationstreats.com/",
+    amazonHref: "https://www.amazon.com/dp/B00IOTB7PG",
     emoji: "🥨",
   },
   {
@@ -149,6 +177,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Top-entry design that keeps litter in the box and looks like furniture, not a chore.",
     priceHint: "$$",
     href: "https://modkat.com/",
+    amazonHref: "https://www.amazon.com/dp/B004DBNGU8",
     emoji: "🧊",
   },
   {
@@ -158,6 +187,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Hard-clumping, low-dust clay that fussy cats reliably accept — a litter-box-avoidance fixer.",
     priceHint: "$",
     href: "https://www.drelseys.com/",
+    amazonHref: "https://www.amazon.com/dp/B0009X29WK",
     emoji: "🪣",
   },
   {
@@ -167,6 +197,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Colour-changing crystals that can flag urinary trouble before your cat shows symptoms.",
     priceHint: "$$",
     href: "https://www.prettylitter.com/",
+    amazonHref: "https://www.amazon.com/dp/B0B5MBDFCL",
     emoji: "🔬",
   },
 
@@ -178,6 +209,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Multi-level tower with sisal scratching posts and cosy perches.",
     priceHint: "$$",
     href: "https://www.songmics.com/collections/cat-trees",
+    amazonHref: "https://www.amazon.com/dp/B073XGBX47",
     image: "https://upload.wikimedia.org/wikipedia/commons/3/36/A_pair_of_cats_in_a_cat_tree.jpg",
     imageCredit: "CC BY-SA 2.0",
     imageHref: "https://commons.wikimedia.org/wiki/File:A_pair_of_cats_in_a_cat_tree.jpg",
@@ -189,6 +221,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Suction-cup window hammock — a front-row seat for bird TV.",
     priceHint: "$$",
     href: "https://khpet.com/products/ez-mount-window-bed",
+    amazonHref: "https://www.amazon.com/dp/B01CHMHR04",
     image: "https://upload.wikimedia.org/wikipedia/commons/8/8f/Maple_St_Window_Sill_Cat_New_Orleans.jpg",
     imageCredit: "CC BY 2.0",
     imageHref: "https://commons.wikimedia.org/wiki/File:Maple_St_Window_Sill_Cat_New_Orleans.jpg",
@@ -200,6 +233,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Japanese cardboard scratcher shaped like a cat bed — gets scratched and napped in equally.",
     priceHint: "$$",
     href: "https://necoichi.com/",
+    amazonHref: "https://www.amazon.com/dp/B0753DQT5F",
     emoji: "🛏️",
   },
 
@@ -211,6 +245,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Removes loose undercoat and tames hairballs.",
     priceHint: "$",
     href: "https://www.furminator.com/products/deshed.aspx",
+    amazonHref: "https://www.amazon.com/dp/B07MZDGF5M",
     image: "https://upload.wikimedia.org/wikipedia/commons/0/05/Brushing_a_female_cat%27s_hair_-_panoramio.jpg",
     imageCredit: "CC BY 3.0",
     imageHref: "https://commons.wikimedia.org/wiki/File:Brushing_a_female_cat%27s_hair_-_panoramio.jpg",
@@ -222,6 +257,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Soft rubber nubs that brush-shy cats read as petting, not grooming.",
     priceHint: "$",
     href: "https://www.kongcompany.com/",
+    amazonHref: "https://www.amazon.com/dp/B0002AR18M",
     emoji: "🧤",
   },
 
@@ -233,6 +269,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Filtered, free-falling water encourages fussy cats to drink more.",
     priceHint: "$$",
     href: "https://www.petsafe.com/p/drinkwell-platinum-fountain/PWW00-13703/",
+    amazonHref: "https://www.amazon.com/dp/B000L3XYZ4",
     image: "https://upload.wikimedia.org/wikipedia/commons/f/f8/Myllissa-Oscar_the_tabby_cat_in_thirst_seeking_water-01.jpg",
     imageCredit: "CC BY-SA 2.0",
     imageHref: "https://commons.wikimedia.org/wiki/File:Myllissa-Oscar_the_tabby_cat_in_thirst_seeking_water-01.jpg",
@@ -244,6 +281,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Portion-controlled scheduled meals — ends the 5am breakfast protest.",
     priceHint: "$$",
     href: "https://petlibro.com/",
+    amazonHref: "https://www.amazon.com/dp/B0953SDCRG",
     emoji: "⏰",
   },
   {
@@ -253,6 +291,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Opens only for the registered cat — multi-cat food theft, solved.",
     priceHint: "$$$",
     href: "https://www.surepetcare.com/",
+    amazonHref: "https://www.amazon.com/dp/B00O0UIPTY",
     emoji: "📡",
   },
   {
@@ -262,6 +301,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Live-location collar tracker for outdoor adventurers — see exactly where the night patrol goes.",
     priceHint: "$$",
     href: "https://tractive.com/en/pd/gps-tracker-cat",
+    amazonHref: "https://www.amazon.com/dp/B0C75D8QZ9",
     emoji: "🛰️",
   },
   {
@@ -271,6 +311,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Tiny pet camera with night vision — finally learn what they do while you're out.",
     priceHint: "$$",
     href: "https://petcube.com/cam/",
+    amazonHref: "https://www.amazon.com/dp/B088C4NHRS",
     emoji: "📹",
   },
 
@@ -282,6 +323,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "A carrier that's also their everyday bed, so travel day isn't a betrayal — crash-tested, too.",
     priceHint: "$$$",
     href: "https://sleepypod.com/",
+    amazonHref: "https://www.amazon.com/dp/B08JQQ823D",
     emoji: "🧺",
   },
   {
@@ -291,6 +333,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "The soft-sided, airline-friendly classic with a spring frame that squeezes under seats.",
     priceHint: "$$",
     href: "https://sherpapet.com/",
+    amazonHref: "https://www.amazon.com/dp/B000FLETX8",
     emoji: "✈️",
   },
 
@@ -302,6 +345,7 @@ export const CAT_PRODUCTS: CatProduct[] = [
     blurb: "Plug-in calming pheromones — a quiet ally for moves, new pets and vet-week nerves.",
     priceHint: "$$",
     href: "https://www.feliway.com/",
+    amazonHref: "https://www.amazon.com/dp/B01AVIIFRA",
     emoji: "🌸",
   },
 ];

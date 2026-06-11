@@ -67,6 +67,14 @@ export default function DisclosurePage() {
         <li>Impact, Rakuten, Skimlinks</li>
         <li>Zazzle (creator marketplaces)</li>
       </ul>
+      <p className="font-semibold">
+        As an Amazon Associate I earn from qualifying purchases.
+      </p>
+      <p className="text-sm text-foreground/75">
+        NekoClub also uses Skimlinks, a sub-affiliate platform that may automatically
+        monetise links to certain retailers. This does not change what you pay, and
+        NekoClub discloses all such arrangements here and on the relevant product cards.
+      </p>
       <p>
         The full per-brand breakdown lives next to each card on{" "}
         <a href="/brands" className="font-semibold text-primary hover:underline">
