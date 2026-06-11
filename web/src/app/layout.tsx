@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Script from "next/script";
 import { Open_Sans, Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
@@ -41,6 +41,17 @@ const plexMono = IBM_Plex_Mono({
 // Set NEXT_PUBLIC_SITE_URL in Vercel (or .env) to the canonical site origin.
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
+// Explicit viewport: device-width + themed browser chrome (magenta light /
+// navy dark) so mobile UI matches the design tokens in globals.css.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbf7f0" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1433" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -58,6 +69,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image", title: "NekoClub 🐱", description: "The home for cat people." },
+  icons: { apple: "/icon-180.png" },
   // Search Console ownership proof — env-gated, renders nothing until the owner
   // sets GOOGLE_SITE_VERIFICATION in Vercel (see docs/owner-actions.md).
   ...(process.env.GOOGLE_SITE_VERIFICATION
@@ -100,7 +112,7 @@ export default function RootLayout({
           {JSON.stringify(organizationLd).replace(/</g, "\\u003c")}
         </script>
         <header className="sticky top-0 z-10 bg-surface border-b-[3px] border-border">
-          <nav className="max-w-5xl mx-auto flex items-center gap-3 px-4 h-16" aria-label="Site">
+          <nav className="max-w-5xl mx-auto flex items-center gap-3 h-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]" aria-label="Site">
             <a
               href="/"
               id="neko-logo"

@@ -19,6 +19,8 @@ export default defineConfig({
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
       grepInvert: /@reduced/,
+      // The @mobile spec needs a touch viewport (hamburger menu) — mobile project only.
+      testIgnore: /mobile\.spec\.ts/,
     },
     {
       name: "reduced-motion",
@@ -27,6 +29,14 @@ export default defineConfig({
         contextOptions: { reducedMotion: "reduce" },
       },
       grep: /@reduced/,
+    },
+    {
+      // Touch device pass: the @mobile spec plus the smoke tests on a phone
+      // viewport, to catch overflow/tap-target regressions.
+      name: "mobile",
+      use: { ...devices["iPhone 12"] },
+      testMatch: /(mobile|smoke)\.spec\.ts/,
+      grepInvert: /@reduced/,
     },
   ],
   webServer: {

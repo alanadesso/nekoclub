@@ -175,7 +175,7 @@ function DropdownGroup({
               href={item.href}
               onClick={close}
               onKeyDown={(e) => onItemKeyDown(e, idx)}
-              className="sticker-chip sticker-chip--int text-foreground w-full"
+              className="sticker-chip sticker-chip--int text-foreground w-full min-h-11 inline-flex items-center"
             >
               {item.label}
             </a>
@@ -254,7 +254,7 @@ function MobileSheet({
               key={item.href}
               href={item.href}
               onClick={onClose}
-              className="sticker-chip sticker-chip--int text-foreground w-full"
+              className="sticker-chip sticker-chip--int text-foreground w-full min-h-11 inline-flex items-center"
             >
               {item.label}
             </a>
@@ -271,7 +271,7 @@ function MobileSheet({
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setExpanded(isOpen ? null : group.id)}
-                  className="w-full flex items-center justify-between px-3 py-2 font-mono text-xs uppercase tracking-[0.18em] text-[#f1effa]"
+                  className="w-full flex items-center justify-between px-3 py-3 min-h-11 font-mono text-xs uppercase tracking-[0.18em] text-[#f1effa]"
                 >
                   {group.label}
                   <span aria-hidden>{isOpen ? "▴" : "▾"}</span>
@@ -283,7 +283,7 @@ function MobileSheet({
                         key={item.href + item.label}
                         href={item.href}
                         onClick={onClose}
-                        className="sticker-chip sticker-chip--int text-[#f1effa] w-full"
+                        className="sticker-chip sticker-chip--int text-[#f1effa] w-full min-h-11 inline-flex items-center"
                       >
                         {item.label}
                       </a>
@@ -362,7 +362,7 @@ export default function NavMenu() {
           type="button"
           aria-label="Search"
           onClick={openSearch}
-          className="sticker-chip sticker-chip--int text-foreground"
+          className="sticker-chip sticker-chip--int text-foreground min-h-11 min-w-11 inline-flex items-center justify-center"
         >
           🔍
         </button>
@@ -371,7 +371,7 @@ export default function NavMenu() {
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           onClick={() => setMobileOpen((o) => !o)}
-          className="sticker-chip sticker-chip--int text-foreground"
+          className="sticker-chip sticker-chip--int text-foreground min-h-11 min-w-11 inline-flex items-center justify-center"
         >
           {mobileOpen ? "✕" : "☰"}
         </button>

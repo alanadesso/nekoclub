@@ -30,7 +30,7 @@ export default function NewsCard({ item, photo }: { item: News; photo?: string }
       <h2 className="font-display text-2xl font-bold leading-tight">{item.headline}</h2>
       <div className="text-sm text-foreground/80 flex flex-col gap-2">
         {paragraphs.map((p, i) => (
-          <p key={i}>{p}</p>
+          <p key={i} className="break-words">{p}</p>
         ))}
       </div>
       <div className="mt-1 flex items-center justify-between gap-2 flex-wrap">

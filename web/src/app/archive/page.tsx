@@ -145,7 +145,7 @@ export default function ArchivePage() {
       ) : (
         <>
           <div
-            className="grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
+            className="grid gap-4 grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
             data-archive-grid
           >
             {items.map((item) => (

@@ -143,11 +143,11 @@ export default function CatdleBoard({
 
       <div className="flex flex-col gap-1.5 w-full max-w-md">
         {KEY_ROWS.map((rowKeys, i) => (
-          <div key={i} className="flex justify-center gap-1">
+          <div key={i} className="flex justify-center gap-0.5 sm:gap-1">
             {i === 2 && (
               <button
                 onClick={() => onKey("ENTER")}
-                className="px-2 h-11 rounded-sm border border-border bg-surface-2 text-xs font-semibold"
+                className="px-1 sm:px-2 h-11 rounded-sm border border-border bg-surface-2 text-[10px] sm:text-xs font-semibold"
               >
                 ENTER
               </button>
@@ -156,7 +156,7 @@ export default function CatdleBoard({
               <button
                 key={k}
                 onClick={() => onKey(k)}
-                className={`flex-1 h-11 rounded-sm border border-border text-sm font-semibold ${
+                className={`flex-1 min-w-0 px-0 h-11 rounded-sm border border-border text-xs sm:text-sm font-semibold ${
                   keyState[k] ? MARK_BG[keyState[k]] : "bg-surface-2"
                 }`}
               >
@@ -166,7 +166,7 @@ export default function CatdleBoard({
             {i === 2 && (
               <button
                 onClick={() => onKey("BACKSPACE")}
-                className="px-2 h-11 rounded-sm border border-border bg-surface-2 text-xs font-semibold"
+                className="px-1 sm:px-2 h-11 rounded-sm border border-border bg-surface-2 text-[10px] sm:text-xs font-semibold"
               >
                 ⌫
               </button>

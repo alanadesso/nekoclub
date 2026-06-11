@@ -123,7 +123,7 @@ export default function SearchModal() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-[6svh] sm:pt-[12vh] px-4">
       {/* Backdrop */}
       <div
         className="absolute inset-0 bg-[#14215A]/60"
@@ -207,8 +207,8 @@ export default function SearchModal() {
           )}
         </div>
 
-        {/* Footer hint */}
-        <div className="border-t-[3px] border-border px-4 py-2 flex gap-3 text-[10px] font-mono text-muted">
+        {/* Footer hint — keyboard shortcuts are meaningless on touch devices */}
+        <div className="border-t-[3px] border-border px-4 py-2 hidden [@media(pointer:fine)]:flex gap-3 text-[10px] font-mono text-muted">
           <span><kbd className="font-mono">↑↓</kbd> navigate</span>
           <span><kbd className="font-mono">↵</kbd> open</span>
           <span><kbd className="font-mono">Esc</kbd> close</span>

@@ -14,7 +14,7 @@ export default function ArticleCard({ article, photo }: { article: Article; phot
       )}
       <h2 className="font-display text-2xl font-bold">{article.title}</h2>
       <div
-        className="prose-sm flex flex-col gap-3 leading-relaxed [&_p]:opacity-90"
+        className="prose-sm flex flex-col gap-3 leading-relaxed break-words [&_p]:opacity-90"
         dangerouslySetInnerHTML={{ __html: renderMarkdownLite(article.body_md) }}
       />
       <a

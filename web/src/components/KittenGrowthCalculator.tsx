@@ -75,7 +75,8 @@ export default function KittenGrowthCalculator() {
         <summary className="cursor-pointer text-sm font-semibold">
           Full growth table
         </summary>
-        <table className="w-full text-sm mt-3">
+        <div className="overflow-x-auto">
+        <table className="w-full min-w-[26rem] text-sm mt-3">
           <thead className="font-mono text-left text-foreground/65 uppercase tracking-[0.14em] text-xs">
             <tr>
               <th className="py-1">Week</th>
@@ -97,6 +98,7 @@ export default function KittenGrowthCalculator() {
             ))}
           </tbody>
         </table>
+        </div>
       </details>
 
       <p className="font-mono text-xs text-foreground/55">
