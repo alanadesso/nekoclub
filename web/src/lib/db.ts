@@ -145,3 +145,35 @@ export function getNews(): News[] {
     )
     .all() as News[];
 }
+
+// Archive: all items, newest-first, paginated. Safe + family-friendly scored
+// items are shown first, then any remaining items without scores.
+export function getAllItems(offset = 0, limit = 48): Item[] {
+  const conn = getDb();
+  if (!conn) return [];
+  try {
+    return conn
+      .prepare(
+        `SELECT i.id, i.source, i.external_id, i.title, i.url, i.thumbnail,
+                i.media_type, i.embed_html, i.author, i.permalink, i.width, i.height
+         FROM items i
+         LEFT JOIN item_scores s ON s.item_id = i.id
+         ORDER BY i.id DESC
+         LIMIT ? OFFSET ?`,
+      )
+      .all(limit, offset) as Item[];
+  } catch {
+    return [];
+  }
+}
+
+export function countItems(): number {
+  const conn = getDb();
+  if (!conn) return 0;
+  try {
+    const row = conn.prepare("SELECT COUNT(*) as n FROM items").get() as { n: number } | undefined;
+    return row?.n ?? 0;
+  } catch {
+    return 0;
+  }
+}

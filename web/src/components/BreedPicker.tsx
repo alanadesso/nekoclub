@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { BREEDS, LEVEL_NUM, type Breed, type Level } from "@/lib/breeds";
 import AffiliateCard from "@/components/AffiliateCard";
 import { CAT_PRODUCTS } from "@/lib/products";
@@ -48,42 +49,64 @@ function score(breed: Breed, prefs: Required<Prefs>): number {
 }
 
 function BreedCard({ breed, match }: { breed: Breed; match?: boolean }) {
+  // Short teaser for the card — first sentence of the description
+  const teaser = breed.description.split(". ")[0] + ".";
   return (
-    <article className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col">
-      <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
-        {breed.image ? (
-          // object-contain shows the whole cat (no cropping); neutral box keeps cards even.
-          <Image src={breed.image} alt={breed.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-contain" />
-        ) : (
-          <div className="w-full h-full grid place-items-center text-4xl" aria-hidden>
-            {breed.emoji}
+    <Link href={`/breeds/${breed.slug}`} className="block">
+      <article className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col h-full hover:bg-primary/5 transition-colors">
+        <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
+          {breed.imageUrl ? (
+            // object-contain shows the whole cat (no cropping); neutral box keeps cards even.
+            <Image
+              src={breed.imageUrl}
+              alt={breed.name}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-contain"
+            />
+          ) : (
+            <div className="w-full h-full grid place-items-center text-4xl" aria-hidden>
+              {breed.emoji}
+            </div>
+          )}
+          {match && (
+            <span className="absolute top-2 left-2 font-mono uppercase tracking-[0.14em] rounded-sm bg-primary text-white text-[10px] font-semibold px-2 py-0.5 border-2 border-border">
+              Top match
+            </span>
+          )}
+        </div>
+        <div className="p-4 flex flex-col gap-1">
+          <div className="flex items-center gap-1.5">
+            <span aria-hidden>{breed.emoji}</span>
+            <h3 className="font-display text-base font-semibold leading-tight">{breed.name}</h3>
           </div>
-        )}
-        {match && (
-          <span className="absolute top-2 left-2 font-mono uppercase tracking-[0.14em] rounded-sm bg-primary text-white text-[10px] font-semibold px-2 py-0.5 border-2 border-border">
-            Top match
-          </span>
-        )}
-      </div>
-      <div className="p-4 flex flex-col gap-1">
-        <div className="flex items-center gap-1.5">
-          <span aria-hidden>{breed.emoji}</span>
-          <h3 className="font-display text-base font-semibold leading-tight">{breed.name}</h3>
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/55">{breed.origin}</p>
+          <p className="text-sm text-foreground/75 mt-1 line-clamp-3">{teaser}</p>
+          <div className="flex flex-wrap gap-1.5 mt-2 font-mono text-[10px]">
+            <span className="rounded-sm border border-border bg-surface-2 px-2 py-0.5">energy: {breed.activity}</span>
+            <span className="rounded-sm border border-border bg-surface-2 px-2 py-0.5">affection: {breed.affection}</span>
+            <span className="rounded-sm border border-border bg-surface-2 px-2 py-0.5">grooming: {breed.grooming}</span>
+          </div>
+          {breed.imageCredit && breed.imageHref && (
+            <span
+              className="font-mono text-[10px] text-foreground/45 mt-1"
+              onClick={(e) => e.preventDefault()}
+            >
+              📷{" "}
+              <a
+                href={breed.imageHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {breed.imageCredit}
+              </a>
+            </span>
+          )}
         </div>
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/55">{breed.origin}</p>
-        <p className="text-sm text-foreground/75 mt-1">{breed.blurb}</p>
-        <div className="flex flex-wrap gap-1.5 mt-2 font-mono text-[10px]">
-          <span className="rounded-sm border border-border bg-surface-2 px-2 py-0.5">energy: {breed.activity}</span>
-          <span className="rounded-sm border border-border bg-surface-2 px-2 py-0.5">affection: {breed.affection}</span>
-          <span className="rounded-sm border border-border bg-surface-2 px-2 py-0.5">grooming: {breed.grooming}</span>
-        </div>
-        {breed.imageCredit && (
-          <a href={breed.image} target="_blank" rel="noopener noreferrer" className="font-mono text-[10px] text-foreground/45 hover:underline w-fit mt-1">
-            📷 {breed.imageCredit} · Wikimedia
-          </a>
-        )}
-      </div>
-    </article>
+      </article>
+    </Link>
   );
 }
 
@@ -128,12 +151,12 @@ export default function BreedPicker() {
       </h2>
       <p className="text-foreground/70 mb-4 text-sm">
         {complete
-          ? "Ranked to your answers — but every breed is here to browse."
-          : "Browse the full line-up, or answer above to rank them to your lifestyle."}
+          ? "Ranked to your answers — but every breed is here to browse. Click any card for the full profile."
+          : "Browse the full line-up, or answer above to rank them to your lifestyle. Click any card for the full profile."}
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 neko-fade-in">
         {ranked.map((b) => (
-          <BreedCard key={b.name} breed={b} match={topMatches.has(b.name)} />
+          <BreedCard key={b.slug} breed={b} match={topMatches.has(b.name)} />
         ))}
       </div>
 
