@@ -9,6 +9,7 @@ const exploreLinks = [
   { href: "/culture", label: "Culture hub" },
   { href: "/links", label: "Cat web directory" },
   { href: "/litterbox", label: "The litter box 🐾" },
+  { href: "/about", label: "About NekoClub" },
   { href: "/disclosure", label: "Affiliate disclosure" },
 ];
 

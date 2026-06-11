@@ -21,6 +21,8 @@ done, add new ones) in your PRs.
   3. Actions tab → "Daily content refresh" → *Run workflow* once; confirm it commits a refreshed
      `web/data/nekoclub.db`.
   4. Uncomment the `schedule:` block in `.github/workflows/refresh.yml`, commit.
+  5. *(Optional)* Tune `NEWS_QUERIES` and `NEWS_LIMIT_PER_QUERY` env vars in the workflow to
+     adjust coverage vs. LLM cost (default: 7 queries × 10 stories, capped at 30 LLM calls).
 
 - [ ] **Enable Vercel Web Analytics** *(Wave 4b ships `<Analytics />` — inert until enabled)* —
   Vercel dashboard → project `nekoclub` → Analytics → Enable. Cookieless, no consent banner needed.
@@ -56,5 +58,7 @@ done, add new ones) in your PRs.
 ## 🧹 Cleanup (optional)
 
 - [ ] **Delete obsolete `SUPABASE_*` env vars from Vercel** (Supabase retired June 2026).
-- [ ] Spot-check `docs/image-candidates.md` (written by Wave 2c) — every applied image should be
-  PD/CC with correct attribution; revert any wrong-subject picks (entries fail soft to emoji).
+- [ ] Spot-check `docs/image-candidates.md` (written by Wave 2c, 2026-06-11) — every ✅ Applied
+  image should be PD/CC with correct attribution; revert any wrong-subject picks by removing
+  the `image`/`imageCredit`/`imageHref` fields (entries fail soft to emoji without them).
+  Run `node web/scripts/find-images.mjs` to generate exact URLs for 🔲 Candidate entries.

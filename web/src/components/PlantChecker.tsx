@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { PLANTS, PLANT_SAFETY_META, type Plant } from "@/lib/plants";
 
 const CATEGORIES: { key: Plant["category"] | "any"; label: string }[] = [
@@ -17,6 +18,27 @@ const CATEGORIES: { key: Plant["category"] | "any"; label: string }[] = [
 function sortPlants(a: Plant, b: Plant): number {
   const r = PLANT_SAFETY_META[a.safety].rank - PLANT_SAFETY_META[b.safety].rank;
   return r !== 0 ? r : a.name.localeCompare(b.name);
+}
+
+function PlantImage({ plant }: { plant: Plant }) {
+  if (!plant.image) {
+    return (
+      <div className="text-2xl shrink-0" aria-hidden>
+        {plant.emoji}
+      </div>
+    );
+  }
+  return (
+    <div className="relative w-16 h-16 rounded-sm border-2 border-border overflow-hidden shrink-0 bg-surface-2">
+      <Image
+        src={plant.image}
+        alt={plant.name}
+        fill
+        sizes="64px"
+        className="object-cover"
+      />
+    </div>
+  );
 }
 
 export default function PlantChecker() {
@@ -73,23 +95,38 @@ export default function PlantChecker() {
           {results.map((p) => (
             <li
               key={p.slug}
-              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
+              className="sticker-card rounded-md bg-surface p-4 flex gap-3"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-base font-semibold">
-                  <span aria-hidden className="mr-1.5">{p.emoji}</span>
-                  {p.name}
-                </span>
-                <span
-                  className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] rounded-sm border border-border px-2 py-0.5 ${PLANT_SAFETY_META[p.safety].badge}`}
-                >
-                  {PLANT_SAFETY_META[p.safety].label}
-                </span>
+              <PlantImage plant={p} />
+              <div className="flex flex-col gap-1 flex-1 min-w-0">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-base font-semibold">
+                    {!p.image && <span aria-hidden className="mr-1.5">{p.emoji}</span>}
+                    {p.name}
+                  </span>
+                  <span
+                    className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] rounded-sm border border-border px-2 py-0.5 shrink-0 ${PLANT_SAFETY_META[p.safety].badge}`}
+                  >
+                    {PLANT_SAFETY_META[p.safety].label}
+                  </span>
+                </div>
+                <p className="text-sm text-foreground/75">{p.note}</p>
+                <div className="flex items-center justify-between mt-1">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/55">
+                    #{p.category}
+                  </span>
+                  {p.imageCredit && (
+                    <a
+                      href={p.imageHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-[10px] text-foreground/45 hover:underline"
+                    >
+                      Photo: {p.imageCredit} · Wikimedia Commons
+                    </a>
+                  )}
+                </div>
               </div>
-              <p className="text-sm text-foreground/75">{p.note}</p>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground/55 mt-1">
-                #{p.category}
-              </span>
             </li>
           ))}
         </ul>

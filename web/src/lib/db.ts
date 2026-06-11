@@ -141,7 +141,7 @@ export function getNews(): News[] {
   if (!conn) return [];
   return conn
     .prepare(
-      "SELECT * FROM news ORDER BY published_at IS NULL, published_at DESC",
+      "SELECT * FROM news ORDER BY published_at IS NULL, published_at DESC LIMIT 60",
     )
     .all() as News[];
 }
