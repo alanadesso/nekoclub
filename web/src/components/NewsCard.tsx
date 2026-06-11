@@ -42,7 +42,7 @@ export default function NewsCard({ item, photo }: { item: News; photo?: string }
         >
           Read more →
         </a>
-        <ShareButton title={item.headline} text={`${item.headline} 🐾`} url={item.source_url} />
+        <ShareButton menu title={item.headline} text={`${item.headline} 🐾`} url={item.source_url} />
       </div>
     </article>
   );

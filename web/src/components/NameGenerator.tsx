@@ -8,6 +8,7 @@ import {
   type NameGender,
   type NameTheme,
 } from "@/lib/names";
+import ShareButton from "@/components/ShareButton";
 
 const COLOR_OPTIONS = [
   "any",
@@ -117,6 +118,15 @@ export default function NameGenerator() {
                 {THEME_LABELS[t]}
               </span>
             ))}
+          </div>
+          <div className="mt-4 flex justify-center">
+            <ShareButton
+              menu
+              title="Cat Name Generator"
+              text={`My cat's name might be ${spinnerName.name} 🐾 — spin yours!`}
+              url="/names"
+              label="share this name ↗"
+            />
           </div>
         </div>
       )}

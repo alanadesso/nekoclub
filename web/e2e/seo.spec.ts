@@ -54,3 +54,32 @@ test("sitemap lists /breeds; robots resolves; /litterbox is noindexed", async ({
     /noindex/,
   );
 });
+
+test("og:image is present and serves a PNG on / and a breed detail page", async ({
+  page,
+  request,
+}) => {
+  // Resolve the og:image against the local server (metadataBase may point at
+  // the production origin) so the check stays hermetic.
+  const checkOgImage = async () => {
+    const content = await page
+      .locator('meta[property="og:image"]')
+      .first()
+      .getAttribute("content");
+    expect(content).toBeTruthy();
+    const { pathname, search } = new URL(content!, "http://localhost:3000");
+    const res = await request.get(pathname + search);
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("image/png");
+  };
+
+  await page.goto("/");
+  await checkOgImage();
+
+  // First breed detail link found on the index (content-agnostic).
+  await page.goto("/breeds");
+  const href = await page.locator('a[href^="/breeds/"]').first().getAttribute("href");
+  expect(href).toBeTruthy();
+  await page.goto(href!);
+  await checkOgImage();
+});

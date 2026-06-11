@@ -7,6 +7,7 @@ import {
   signForDate,
   type Sign,
 } from "@/lib/zodiac";
+import ShareButton from "@/components/ShareButton";
 
 function todayISO(): string {
   const d = new Date();
@@ -63,6 +64,15 @@ export default function ZodiacFinder() {
         <div>
           <h2 className="font-display text-xl font-semibold mb-2">Today says…</h2>
           <SignCard sign={todaySign} highlight />
+          <div className="mt-3">
+            <ShareButton
+              menu
+              title="Cat Zodiac"
+              text={`My cat is ${todaySign.catName} ${todaySign.emoji} — find your cat's sign!`}
+              url="/zodiac"
+              label="share my sign ↗"
+            />
+          </div>
         </div>
       )}
 

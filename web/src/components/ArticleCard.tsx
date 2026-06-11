@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Article } from "@/lib/db";
 import { renderMarkdownLite } from "@/lib/markdown";
+import ShareButton from "@/components/ShareButton";
 
 // `photo` is a decorative cat photo from TheCatAPI (fail-soft); when absent the
 // card degrades to its original text-only layout.
@@ -17,14 +18,18 @@ export default function ArticleCard({ article, photo }: { article: Article; phot
         className="prose-sm flex flex-col gap-3 leading-relaxed break-words [&_p]:opacity-90"
         dangerouslySetInnerHTML={{ __html: renderMarkdownLite(article.body_md) }}
       />
-      <a
-        href={article.source_url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-sm font-semibold text-primary hover:underline w-fit"
-      >
-        Source →
-      </a>
+      <div className="mt-1 flex items-center justify-between gap-2 flex-wrap">
+        <a
+          href={article.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm font-semibold text-primary hover:underline w-fit"
+        >
+          Source →
+        </a>
+        {/* Articles have no detail page (yet) — share the Japan Corner feed. */}
+        <ShareButton menu title={article.title} text={`${article.title} 🇯🇵🐾`} url="/japan" />
+      </div>
     </article>
   );
 }

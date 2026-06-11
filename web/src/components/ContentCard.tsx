@@ -82,9 +82,11 @@ export default function ContentCard({
             {item.source}
           </span>
           <ShareButton
+            menu
             title={alt}
             text={`${alt} 🐾 via NekoClub`}
             url={item.permalink ?? item.url}
+            media={item.thumbnail ?? (item.media_type === "image" ? item.url : undefined)}
           />
           {item.author &&
             (item.permalink ? (

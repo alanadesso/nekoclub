@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AffiliateCard from "@/components/AffiliateCard";
+import ShareButton from "@/components/ShareButton";
 import KineticDivider from "@/components/KineticDivider";
 import { CAT_PRODUCTS, PRODUCT_CATEGORIES, type ProductCategory } from "@/lib/products";
 
@@ -49,7 +50,10 @@ export default function GearPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted mb-1">
           The Gear Shelf 🛍
         </p>
-        <h1 className="font-display mb-2">Cat gear we&apos;d actually buy</h1>
+        <div className="flex items-start justify-between gap-3 flex-wrap mb-2">
+          <h1 className="font-display">Cat gear we&apos;d actually buy</h1>
+          <ShareButton menu title="The NekoClub Gear Shelf" text="Staff-picked cat gear cat people actually rave about 🛍🐾" url="/gear" />
+        </div>
         <p className="text-sm text-foreground/70 max-w-2xl">
           {CAT_PRODUCTS.length} staff picks across {byCategory.length} categories — real
           products on their official store pages, with honest price bands. These are

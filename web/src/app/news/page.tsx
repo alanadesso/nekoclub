@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import NewsCard from "@/components/NewsCard";
+import ShareButton from "@/components/ShareButton";
 import Reveal from "@/components/fx/Reveal";
 import { getCatImages } from "@/lib/catImages";
 import { getNews } from "@/lib/db";
@@ -22,7 +23,10 @@ export default async function NewsPage() {
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">News Desk</p>
-      <h1 className="font-display mb-2">Worldwide cat news 📰</h1>
+      <div className="flex items-start justify-between gap-3 flex-wrap mb-2">
+        <h1 className="font-display">Worldwide cat news 📰</h1>
+        <ShareButton menu title="NekoClub Cat News" text="Wholesome cat news from around the world 📰🐾" url="/news" />
+      </div>
       <p className="text-sm text-foreground/70 mb-6">
         Wholesome cat news from around the world, summarised by AI — always linking the source.
       </p>

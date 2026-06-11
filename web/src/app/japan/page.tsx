@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ArticleCard from "@/components/ArticleCard";
+import ShareButton from "@/components/ShareButton";
 import Reveal from "@/components/fx/Reveal";
 import { getCatImages } from "@/lib/catImages";
 import { getArticles } from "@/lib/db";
@@ -22,7 +23,10 @@ export default async function JapanPage() {
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Japan Corner</p>
-      <h1 className="font-display mb-2">Recreated Japanese cat posts 🇯🇵</h1>
+      <div className="flex items-start justify-between gap-3 flex-wrap mb-2">
+        <h1 className="font-display">Recreated Japanese cat posts 🇯🇵</h1>
+        <ShareButton menu title="NekoClub Japan Corner" text="Japan's best cat stories, retold in English 🇯🇵🐾" url="/japan" />
+      </div>
       <p className="text-sm text-foreground/70 mb-6">
         Japanese cat posts, recreated as original English write-ups — always crediting the source.
       </p>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BREEDS } from "@/lib/breeds";
 import RelatedGear from "@/components/RelatedGear";
+import ShareButton from "@/components/ShareButton";
 
 export function generateStaticParams() {
   return BREEDS.map((b) => ({ slug: b.slug }));
@@ -47,14 +48,12 @@ export async function generateMetadata({
   return {
     title,
     description,
+    // og:image comes from the file-convention opengraph-image.tsx next door.
     openGraph: {
       title,
       description,
       type: "website",
       url: `${SITE_URL}/breeds/${breed.slug}`,
-      ...(breed.imageUrl
-        ? { images: [{ url: breed.imageUrl, alt: breed.name }] }
-        : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -140,6 +139,13 @@ export default async function BreedDetailPage({
             {breed.aka && (
               <p className="font-mono text-xs text-foreground/55 mb-3">Also known as: {breed.aka}</p>
             )}
+            <ShareButton
+              menu
+              title={breed.name}
+              text={`${breed.emoji} ${breed.name} — breed profile on NekoClub`}
+              url={`/breeds/${slug}`}
+              media={breed.imageUrl}
+            />
           </div>
 
           {/* Quick facts */}

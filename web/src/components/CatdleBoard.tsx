@@ -133,6 +133,7 @@ export default function CatdleBoard({
             {won ? "🎉 Nailed it!" : `😿 The word was ${solution}`}
           </p>
           <ShareButton
+            menu
             title={`Catdle #${dayNumber}`}
             text={shareText}
             url="/catdle"

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { humanAge, lifeStage, SENIOR_STAGES } from "@/lib/catAge";
 import AffiliateCard from "@/components/AffiliateCard";
+import ShareButton from "@/components/ShareButton";
 
 export default function CatAgeCalculator({ photo }: { photo?: string }) {
   const [years, setYears] = useState(3);
@@ -44,6 +45,15 @@ export default function CatAgeCalculator({ photo }: { photo?: string }) {
           <p className="mt-3 text-sm">
             <span className="font-semibold">{stage.label}</span> — {stage.note}
           </p>
+          <div className="mt-3">
+            <ShareButton
+              menu
+              title="Cat Years Calculator"
+              text={`My cat is ${human} in human years 🐾 (${stage.label})`}
+              url="/cat-years"
+              label="share my result ↗"
+            />
+          </div>
         </div>
       </div>
 

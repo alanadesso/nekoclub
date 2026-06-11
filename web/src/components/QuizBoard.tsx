@@ -35,6 +35,7 @@ function Trivia() {
         <p className="font-mono text-foreground/70">{grid}</p>
         <div className="flex gap-2">
           <ShareButton
+            menu
             title="NekoClub Cat Quiz"
             text={`NekoClub Cat Quiz: ${score}/${questions.length}\n${grid}\nCan you beat me?`}
             url="/quiz"
@@ -126,6 +127,7 @@ function Personality() {
         <p className="text-foreground/75 max-w-md">{a.blurb}</p>
         <div className="flex gap-2">
           <ShareButton
+            menu
             title="Which cat are you?"
             text={`I'm ${a.name} ${a.emoji} — which cat are you?`}
             url="/quiz"
