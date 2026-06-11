@@ -6,10 +6,12 @@ import "./globals.css";
 import Footer from "@/components/Footer";
 import ThemeToggle from "@/components/ThemeToggle";
 import SoundToggle from "@/components/SoundToggle";
+import NavMenu from "@/components/NavMenu";
 import FxCanvas from "@/components/fx/FxCanvas";
 import EggProvider from "@/components/eggs/EggProvider";
 import CursorFx from "@/components/fx/CursorFx";
 import { Analytics } from "@vercel/analytics/next";
+import SearchModalRoot from "@/components/SearchModalRoot";
 
 // Runs before paint to set the theme class and the persisted site mode
 // (cat/sleepy — see lib/mode.ts) — no flash of the wrong theme or mode.
@@ -58,36 +60,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "NekoClub 🐱", description: "The home for cat people." },
 };
 
-// Nav order is curated for discoverability: core feed pages first, then the
-// three "menu" entries the owner wants prominent (Games / Quiz / Brands),
-// then discovery + content. Keep the prominent items near the front.
-const navLinks = [
-  { href: "/", label: "Photos" },
-  { href: "/videos", label: "Videos" },
-  { href: "/news", label: "News" },
-  { href: "/japan", label: "Japan" },
-  // Top-bar menus (prominent, owner-requested)
-  { href: "/games", label: "Games ▸" },
-  { href: "/quiz", label: "Quiz" },
-  { href: "/brands", label: "Brands" },
-  { href: "/gear", label: "Gear 🛍" },
-  // Discovery
-  { href: "/random", label: "Random 🎲" },
-  { href: "/breeds", label: "Breeds" },
-  { href: "/culture", label: "Culture ▸" },
-  { href: "/tools", label: "Tools ▸" },
-  // Content & tools
-  { href: "/names", label: "Names" },
-  { href: "/plants", label: "Plants" },
-  { href: "/coats", label: "Coats" },
-  { href: "/zodiac", label: "Zodiac" },
-  { href: "/cat-years", label: "Cat Years" },
-  { href: "/can-cats-eat", label: "Can Eat?" },
-  { href: "/body-language", label: "Body Talk" },
-  { href: "/legends", label: "Legends" },
-  { href: "/sounds", label: "Sounds" },
-  { href: "/links", label: "Links" },
-];
 
 const websiteLd = {
   "@context": "https://schema.org",
@@ -123,7 +95,7 @@ export default function RootLayout({
           {JSON.stringify(organizationLd).replace(/</g, "\\u003c")}
         </script>
         <header className="sticky top-0 z-10 bg-surface border-b-[3px] border-border">
-          <nav className="max-w-5xl mx-auto flex items-center gap-4 px-4 h-16 overflow-x-auto">
+          <nav className="max-w-5xl mx-auto flex items-center gap-3 px-4 h-16" aria-label="Site">
             <a
               href="/"
               id="neko-logo"
@@ -134,18 +106,12 @@ export default function RootLayout({
               {/* Caturday confetti lives on this span (html.caturday CSS). */}
               <span className="caturday-party" aria-hidden />
             </a>
-            <div className="flex items-center gap-1.5">
-              {navLinks.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  data-magnetic
-                  className="sticker-chip sticker-chip--int whitespace-nowrap text-foreground"
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
+
+            {/* NavMenu: desktop dropdowns + mobile hamburger (Client Component).
+                Dispatches "neko:open-search" window event internally to trigger
+                the lazy-loaded SearchModal. */}
+            <NavMenu />
+
             <div className="ml-auto flex items-center gap-1.5 shrink-0">
               <SoundToggle />
               <ThemeToggle />
@@ -160,6 +126,7 @@ export default function RootLayout({
         <FxCanvas />
         <EggProvider />
         <CursorFx />
+        <SearchModalRoot />
         {/* Cookieless privacy-friendly analytics — enable in Vercel dashboard */}
         <Analytics />
         {/* Skimlinks sub-affiliate backstop — loads only when env var is set */}

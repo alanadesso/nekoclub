@@ -175,3 +175,46 @@ export function subscribe(cb: () => void): () => void {
     subs.delete(cb);
   };
 }
+
+// ── Stats & timeline helpers ─────────────────────────────────────────────────
+
+export type TimelineEntry = { egg: (typeof EGGS)[number]; isoDate: string };
+
+/** All found eggs sorted chronologically (oldest first). */
+export function getTimeline(): TimelineEntry[] {
+  const found = getFound();
+  return EGGS.filter((egg) => found[egg.id])
+    .map((egg) => ({ egg, isoDate: found[egg.id]! }))
+    .sort((a, b) => new Date(a.isoDate).getTime() - new Date(b.isoDate).getTime());
+}
+
+export type EggStats = {
+  count: number;
+  total: number;
+  firstIso: string | null;
+  latestIso: string | null;
+  daysCollecting: number | null;
+};
+
+/** Summary stats derived from localStorage — safe to call during SSR (returns zeros). */
+export function getEggStats(): EggStats {
+  if (typeof window === "undefined") {
+    return { count: 0, total: EGGS.length, firstIso: null, latestIso: null, daysCollecting: null };
+  }
+  const found = getFound();
+  const dates = Object.values(found).filter(Boolean) as string[];
+  if (dates.length === 0) {
+    return { count: 0, total: EGGS.length, firstIso: null, latestIso: null, daysCollecting: null };
+  }
+  const stamps = dates.map((d) => new Date(d).getTime()).filter((t) => !Number.isNaN(t));
+  const minTs = Math.min(...stamps);
+  const maxTs = Math.max(...stamps);
+  const diffDays = Math.round((maxTs - minTs) / (1000 * 60 * 60 * 24));
+  return {
+    count: dates.length,
+    total: EGGS.length,
+    firstIso: new Date(minTs).toISOString(),
+    latestIso: new Date(maxTs).toISOString(),
+    daysCollecting: dates.length > 1 ? Math.max(1, diffDays) : null,
+  };
+}
