@@ -58,6 +58,11 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image", title: "NekoClub 🐱", description: "The home for cat people." },
+  // Search Console ownership proof — env-gated, renders nothing until the owner
+  // sets GOOGLE_SITE_VERIFICATION in Vercel (see docs/owner-actions.md).
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 

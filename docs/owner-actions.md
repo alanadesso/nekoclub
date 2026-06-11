@@ -50,10 +50,14 @@ done, add new ones) in your PRs.
   2. After approval, set `NEXT_PUBLIC_AMAZON_TAG=yourstore-20` in Vercel env vars → redeploy.
   One env var = all 20 Amazon product links are now monetised. No code changes needed.
 
-- [ ] **Google Search Console** — blocks SEO measurement (Wave 5). Add the property for
-  `https://nekoclub.vercel.app`, verify via the HTML-tag method (`GOOGLE_SITE_VERIFICATION`
-  env var if Wave 5 added the metadata hook, else upload method), then submit
-  `https://nekoclub.vercel.app/sitemap.xml`.
+- [ ] **Google Search Console** — blocks SEO measurement.
+  1. https://search.google.com/search-console → Add property → URL prefix
+     `https://nekoclub.vercel.app`.
+  2. Choose the **HTML tag** method, copy the `content="…"` value.
+  3. Set it as `GOOGLE_SITE_VERIFICATION` in Vercel env vars → redeploy (the layout metadata
+     hook is already wired, env-gated) → click Verify.
+  4. Submit `https://nekoclub.vercel.app/sitemap.xml` (now includes the 65 breed pages,
+     /archive, /about).
 
 ## 🧹 Cleanup (optional)
 

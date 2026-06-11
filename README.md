@@ -25,6 +25,15 @@ with a magnetic trailing paw-ring, scroll reveals, Web-Audio SFX (muted by defau
 reduced-motion fallbacks everywhere. See [`PROJECT.md`](PROJECT.md) for the spec and
 [`next_steps.md`](next_steps.md) for what's next.
 
+**Professionalization waves (2026-06-11, all shipped):** `/about` transparency page · multi-query
+news agent · Wikimedia Commons images across the content libs · 65-breed A–Z encyclopedia with
+per-breed pages · paginated `/archive` · grouped nav + ⌘K site search · litter-box discovery
+timeline · `feed.xml` RSS · Vercel Analytics · env-gated Amazon/Skimlinks affiliate plumbing ·
+38-test Playwright suite + CI. Activation switches that need a human are tracked in
+[`docs/owner-actions.md`](docs/owner-actions.md); growth strategy lives in
+[`docs/marketing-plan.md`](docs/marketing-plan.md) and
+[`docs/affiliate-strategy.md`](docs/affiliate-strategy.md).
+
 ---
 
 ## Quickstart (local dev)
