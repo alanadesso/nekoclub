@@ -21,6 +21,7 @@ const HIGH_PRIORITY: Record<string, number> = {
   "/can-cats-eat": 0.8,
   "/quiz": 0.8,
   "/catdle": 0.8,
+  "/about": 0.7,
 };
 
 const STATIC_ROUTES = [
@@ -69,6 +70,8 @@ const STATIC_ROUTES = [
   "/culture/calendar",
   // directory
   "/links",
+  // about
+  "/about",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

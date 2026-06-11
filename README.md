@@ -114,6 +114,13 @@ what redeploys the site). It's **manual-only** (`workflow_dispatch`) until you u
 `schedule:` cron. To enable: add the agent-side secrets under GitHub → Settings → Secrets →
 Actions, test via *Run workflow*, then uncomment the cron.
 
+**News multi-query (Wave 2b):** The `news` agent now searches across multiple queries
+(`NEWS_QUERIES` env, default: `cats,kittens,cat rescue,cat adoption,cat science,cat health,cat cafe`).
+Each query fetches up to `NEWS_LIMIT_PER_QUERY` (default 10) stories; total LLM calls are capped
+at 30 per run. Duplicate stories (same `external_id` OR same normalised title) are skipped.
+The web feed shows the latest 60 rows. To activate the scheduled cron, complete the GitHub Actions
+secrets step in `docs/owner-actions.md`.
+
 ---
 
 ## Repo structure
