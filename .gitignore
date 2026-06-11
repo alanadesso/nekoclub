@@ -30,3 +30,7 @@ next-env.d.ts
 .DS_Store
 *.log
 *.pem
+
+# Playwright
+playwright-report/
+test-results/

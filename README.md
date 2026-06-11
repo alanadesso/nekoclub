@@ -42,7 +42,9 @@ Pinterest need no key. **No database service** — SQLite ships in the repo.
    make web       # Next.js dev server at http://localhost:3000
    make lint      # ruff check + format (agents)
    make build     # production build (prerenders the feeds from the db)
+   make test      # build + Playwright e2e suite, headless (same suite CI runs)
    # individual: make scout | judge | japan | news ; make db (init empty schema)
+   # watch the tests run: cd web && pnpm test:e2e:ui   (or pnpm test:e2e:headed)
    ```
    Each agent is idempotent (safe to re-run) and fails soft (one bad feed won't abort the run).
 3. **Publish content** — commit the refreshed `web/data/nekoclub.db` and push; Vercel rebuilds
@@ -94,6 +96,15 @@ Deployed at **https://nekoclub.vercel.app** (public). **Root Directory:** `web`.
 pinned in [`web/vercel.json`](web/vercel.json) (`{"framework":"nextjs"}`) — *gotcha:* without it,
 the import detects `framework: null` and every route 404s. **Auto-deploys** from `main`; the
 feeds rebuild from the committed db on every deploy.
+
+## CI (Playwright e2e)
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every PR and push to `main`:
+it builds the web app against the committed db and runs the Playwright suite (16 e2e tests in
+[`web/e2e/`](web/e2e/) — feeds, tools, eggs, SEO, affiliate compliance, plus a reduced-motion
+pass). Tests are **content-agnostic** (they assert shapes/counts, never exact titles) so the
+daily db refresh can't break them. No AIHUB/LANGFUSE secrets are referenced (fork-safe). Run
+locally with `make test`, or watch it work with `cd web && pnpm test:e2e:ui`.
 
 ## Daily content refresh (scaffolded, OFF)
 
