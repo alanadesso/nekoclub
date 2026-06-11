@@ -22,24 +22,31 @@ done, add new ones) in your PRs.
      `web/data/nekoclub.db`.
   4. Uncomment the `schedule:` block in `.github/workflows/refresh.yml`, commit.
 
-- [ ] **Enable Vercel Web Analytics** — blocks measurement (Wave 4b adds the `<Analytics />`
-  component; it's inert until enabled).
-  Vercel dashboard → project `nekoclub` → Analytics → Enable.
+- [ ] **Enable Vercel Web Analytics** *(Wave 4b ships `<Analytics />` — inert until enabled)* —
+  Vercel dashboard → project `nekoclub` → Analytics → Enable. Cookieless, no consent banner needed.
 
 ## 🟠 Pending — signups (need a human identity)
 
 - [ ] **Create social accounts** (X + Reddit + Instagram first) — blocks live footer social
-  links (Wave 4a renders only non-null links from `web/src/lib/socials.ts`) and the marketing
-  plan's distribution channels. After signup, fill the `href` values in `socials.ts`.
+  links. Wave 4a renders only non-null links from `web/src/lib/socials.ts` so the footer is
+  clean until you fill in real hrefs. After signup, update `href` values in `socials.ts` and
+  push a commit.
 
-- [ ] **Skimlinks signup** — backstop affiliate monetisation. After approval, set
-  `NEXT_PUBLIC_SKIMLINKS_ID` in Vercel → project → Settings → Environment Variables → redeploy.
-  (Wave 4c ships the script env-gated; without the var, nothing loads.)
+- [ ] **Skimlinks signup** *(Wave 4c ships the script, env-gated — no load until var is set)* —
+  backstop affiliate monetisation.
+  1. Sign up at https://skimlinks.com/publishers/
+  2. After approval, set `NEXT_PUBLIC_SKIMLINKS_ID=<your-publisher-id>` in
+     Vercel → project → Settings → Environment Variables → redeploy.
+  See `docs/affiliate-strategy.md` for full context.
 
-- [ ] **Amazon Associates application** — primary affiliate program. Note the eligibility rule:
-  **3 qualifying sales within 180 days** of acceptance, so apply once the site has some traffic
-  (see `docs/affiliate-strategy.md` after Wave 4). After approval, set `NEXT_PUBLIC_AMAZON_TAG`
-  in Vercel env vars → redeploy. One env var = monetisation on; no code changes needed.
+- [ ] **Amazon Associates application** *(Wave 4c ships Amazon links + `withAmazonTag()` helper —
+  inert until `NEXT_PUBLIC_AMAZON_TAG` is set)*.
+  **Important:** apply only once the site has consistent traffic — Amazon requires 3 qualifying
+  sales within 180 days of approval. See `docs/affiliate-strategy.md` for the eligibility rule
+  and activation sequence.
+  1. Apply at https://affiliate-program.amazon.com
+  2. After approval, set `NEXT_PUBLIC_AMAZON_TAG=yourstore-20` in Vercel env vars → redeploy.
+  One env var = all 20 Amazon product links are now monetised. No code changes needed.
 
 - [ ] **Google Search Console** — blocks SEO measurement (Wave 5). Add the property for
   `https://nekoclub.vercel.app`, verify via the HTML-tag method (`GOOGLE_SITE_VERIFICATION`

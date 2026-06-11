@@ -1,19 +1,18 @@
 import Image from "next/image";
+import { withAmazonTag } from "@/lib/products";
 
 export type AffiliateProduct = {
   title: string;
   blurb: string;
   priceHint?: string;
-  href?: string; // real product page (no affiliate tag yet)
+  href?: string; // brand/retailer product page
+  amazonHref?: string; // verified Amazon product page (https://www.amazon.com/dp/ASIN)
   image?: string; // freely-licensed representative photo (Wikimedia Commons)
   imageCredit?: string; // licence, e.g. "CC BY-SA 3.0"
   imageHref?: string; // Commons file page
-  emoji?: string; // tile fallback when no freely-licensed photo exists (we never hotlink retailer images)
+  emoji?: string; // tile fallback when no freely-licensed photo exists
 };
 
-// Real product links (no affiliate tag yet) with freely-licensed representative
-// images. Carries rel="sponsored nofollow" + a clear disclosure. Add an Amazon
-// Associates / retailer tag to `href` when monetisation goes live.
 export default function AffiliateCard({ product }: { product: AffiliateProduct }) {
   return (
     <div className="sticker-card bg-surface overflow-hidden flex flex-col">
@@ -42,7 +41,7 @@ export default function AffiliateCard({ product }: { product: AffiliateProduct }
         </span>
         <h4 className="font-display text-lg font-bold leading-tight">{product.title}</h4>
         <p className="text-sm text-foreground/75">{product.blurb}</p>
-        <div className="mt-auto pt-2 flex items-center justify-between">
+        <div className="mt-auto pt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
           {product.priceHint && (
             <span className="font-mono text-sm font-medium">{product.priceHint}</span>
           )}
@@ -54,6 +53,16 @@ export default function AffiliateCard({ product }: { product: AffiliateProduct }
           >
             View product →
           </a>
+          {product.amazonHref && (
+            <a
+              href={withAmazonTag(product.amazonHref)}
+              target="_blank"
+              rel="sponsored nofollow noopener noreferrer"
+              className="text-sm font-semibold text-primary hover:underline"
+            >
+              View on Amazon →
+            </a>
+          )}
         </div>
         {product.imageCredit && (
           <a

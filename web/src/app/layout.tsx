@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Script from "next/script";
 import { Open_Sans, Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
@@ -8,6 +9,7 @@ import SoundToggle from "@/components/SoundToggle";
 import FxCanvas from "@/components/fx/FxCanvas";
 import EggProvider from "@/components/eggs/EggProvider";
 import CursorFx from "@/components/fx/CursorFx";
+import { Analytics } from "@vercel/analytics/next";
 
 // Runs before paint to set the theme class and the persisted site mode
 // (cat/sleepy — see lib/mode.ts) — no flash of the wrong theme or mode.
@@ -158,6 +160,15 @@ export default function RootLayout({
         <FxCanvas />
         <EggProvider />
         <CursorFx />
+        {/* Cookieless privacy-friendly analytics — enable in Vercel dashboard */}
+        <Analytics />
+        {/* Skimlinks sub-affiliate backstop — loads only when env var is set */}
+        {process.env.NEXT_PUBLIC_SKIMLINKS_ID && (
+          <Script
+            src={`https://s.skimresources.com/js/${process.env.NEXT_PUBLIC_SKIMLINKS_ID}.skimlinks.js`}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

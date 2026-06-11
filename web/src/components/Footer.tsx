@@ -1,6 +1,4 @@
-// Placeholders for future social, newsletter, and accounts. Nothing here is wired
-// up yet — links go to "#", the newsletter button is inert. Real versions land later.
-const socials = ["X", "IG", "YouTube", "TikTok", "Reddit"];
+import { SOCIALS } from "@/lib/socials";
 
 const exploreLinks = [
   { href: "/catdle", label: "Catdle" },
@@ -14,7 +12,6 @@ const exploreLinks = [
   { href: "/disclosure", label: "Affiliate disclosure" },
 ];
 
-// Second internal-linking row: the high-value pages, kept compact as chips.
 const popularLinks = [
   { href: "/gear", label: "Cat gear" },
   { href: "/brands", label: "Brands" },
@@ -30,6 +27,8 @@ const popularLinks = [
 // Navy sticker-panel band. Text inside is near-white (#F1EFFA via the panel's
 // data-tone) with lime hover accents — lime text is fine on navy (never on light).
 export default function Footer() {
+  const activeSocials = SOCIALS.filter((s) => s.href !== null);
+
   return (
     <footer className="mt-16 px-4 pb-8 max-w-5xl mx-auto w-full">
       <div
@@ -43,15 +42,6 @@ export default function Footer() {
               NekoClub <span aria-hidden>🐱</span>
             </div>
             <p className="opacity-75 mt-2">The home for cat people. Built by AI agents.</p>
-            {/* future: user accounts */}
-            <button
-              type="button"
-              disabled
-              className="sticker-chip mt-3 bg-surface text-foreground border-[#14215A] opacity-50 cursor-not-allowed"
-              title="Coming soon"
-            >
-              Sign in — soon
-            </button>
           </div>
 
           <div>
@@ -73,44 +63,48 @@ export default function Footer() {
             <div className="font-display font-bold mb-2 uppercase tracking-wide text-secondary">
               Follow along
             </div>
-            <div className="flex flex-wrap gap-2">
-              {socials.map((s) => (
-                <a
-                  key={s}
-                  href="#"
-                  aria-label={`${s} (coming soon)`}
-                  title="Coming soon"
-                  className="sticker-chip sticker-chip--int bg-surface text-foreground border-[#14215A]"
-                >
-                  {s}
-                </a>
-              ))}
-            </div>
-            {/* future: community feed, comments, voting */}
-            <p className="opacity-60 text-xs mt-3">Community &amp; profiles coming soon.</p>
+            {activeSocials.length > 0 ? (
+              <div className="flex flex-wrap gap-2">
+                {activeSocials.map((s) => (
+                  <a
+                    key={s.platform}
+                    href={s.href!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.platform}
+                    className="sticker-chip sticker-chip--int bg-surface text-foreground border-[#14215A]"
+                  >
+                    {s.label}
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p className="opacity-60 text-xs">Socials coming soon.</p>
+            )}
           </div>
 
           <div>
             <div className="font-display font-bold mb-2 uppercase tracking-wide text-secondary">
-              Weekly cat digest
+              Stay updated
             </div>
-            <p className="opacity-75 text-xs mb-2">Get the best cat content in your inbox (soon).</p>
-            {/* Placeholder only — not wired to any backend. */}
-            <form className="flex gap-2" aria-label="Newsletter signup (coming soon)">
-              <input
-                type="email"
-                placeholder="you@example.com"
-                className="flex-1 min-w-0 rounded-full border-2 border-[#F1EFFA]/40 bg-surface text-foreground px-3 py-1.5 text-xs focus:outline-none focus:border-secondary"
-                aria-label="Email address"
-              />
-              <button
-                type="button"
-                title="Coming soon"
-                className="sticker-chip bg-primary-pop text-white border-[#14215A]"
+            <p className="opacity-75 text-xs mb-3">Get fresh cat news via RSS — works in any feed reader.</p>
+            <a
+              href="/feed.xml"
+              className="sticker-chip sticker-chip--int bg-surface text-foreground border-[#14215A] inline-flex items-center gap-1.5"
+              aria-label="Subscribe to NekoClub RSS feed"
+            >
+              <svg
+                aria-hidden
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="shrink-0"
               >
-                Notify
-              </button>
-            </form>
+                <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19.01 7.38 20 6.18 20C4.98 20 4 19.01 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z" />
+              </svg>
+              RSS feed
+            </a>
           </div>
         </div>
         <div className="border-t-[3px] border-[#F1EFFA]/25 px-6 sm:px-8 py-4">
