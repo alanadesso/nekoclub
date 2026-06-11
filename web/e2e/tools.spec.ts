@@ -1,10 +1,22 @@
 import { test, expect } from "@playwright/test";
 
-test("header nav navigates to /breeds", async ({ page }) => {
+test("header nav navigates to /breeds via Guides dropdown", async ({ page }) => {
   await page.goto("/");
-  await page.locator('header a[href="/breeds"], nav a[href="/breeds"]').first().click();
+  // Open the Guides dropdown (desktop layout).
+  await page.getByRole("button", { name: /guides/i }).first().click();
+  // Click the Breeds link inside the dropdown.
+  await page.locator('[data-nav-dropdown="guides"] a[href="/breeds"]').click();
   await expect(page).toHaveURL(/\/breeds$/);
   await expect(page.locator("h1")).toContainText("Find your ideal cat");
+});
+
+test("header nav dropdown opens and a contained link is navigable", async ({ page }) => {
+  await page.goto("/");
+  // Open Play dropdown and navigate to /catdle.
+  await page.getByRole("button", { name: /play/i }).first().click();
+  await expect(page.locator('[data-nav-dropdown="play"]')).toBeVisible();
+  await page.locator('[data-nav-dropdown="play"] a[href="/catdle"]').click();
+  await expect(page).toHaveURL(/\/catdle$/);
 });
 
 test("catdle accepts a typed guess and evaluates the row", async ({ page }) => {
