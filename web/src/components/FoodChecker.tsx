@@ -78,7 +78,7 @@ export default function FoodChecker() {
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-2 text-sm">
+      <p className="hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-2 text-sm">
         ⚠️ General information, not veterinary advice — when in doubt, call your vet.
       </p>
 
@@ -94,14 +94,14 @@ export default function FoodChecker() {
       />
 
       {showAiPrompt && (
-        <div className="dither-frame rounded-md bg-primary/5 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="sticker-card rounded-md bg-primary/5 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">
             No match for &ldquo;<strong>{query}</strong>&rdquo; in our list. Ask the AI to check?
           </p>
           <button
             type="button"
             onClick={lookupViaAi}
-            className="dither-frame rounded-md bg-primary text-white font-semibold px-4 py-2 text-sm shrink-0"
+            className="sticker-card rounded-md bg-primary text-white font-semibold px-4 py-2 text-sm shrink-0"
           >
             🤖 Ask the AI
           </button>
@@ -109,13 +109,13 @@ export default function FoodChecker() {
       )}
 
       {aiLoading && (
-        <div className="dither-frame rounded-md bg-surface p-4 text-sm text-foreground/70 animate-pulse">
+        <div className="sticker-card rounded-md bg-surface p-4 text-sm text-foreground/70 animate-pulse">
           Asking the AI…
         </div>
       )}
 
       {aiResult && aiResult.kind === "ok" && (
-        <div className="dither-frame rounded-md bg-primary/5 p-4 flex gap-4">
+        <div className="sticker-card rounded-md bg-primary/5 p-4 flex gap-4">
           {aiResult.image ? (
             <div className="relative w-24 h-24 rounded-sm border-2 border-border overflow-hidden shrink-0 bg-surface-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -152,7 +152,7 @@ export default function FoodChecker() {
       )}
 
       {aiResult && (aiResult.kind === "not_configured" || aiResult.kind === "error") && (
-        <div className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 p-4 text-sm">
+        <div className="hatch rounded-sm border-2 border-warning bg-warning/10 p-4 text-sm">
           {aiResult.message}
         </div>
       )}
@@ -169,7 +169,7 @@ export default function FoodChecker() {
           {results.map((f) => (
             <li
               key={f.slug}
-              className="dither-frame rounded-md bg-surface p-4 flex gap-3"
+              className="sticker-card rounded-md bg-surface p-4 flex gap-3"
             >
               <FoodImage food={f} />
               <div className="flex flex-col gap-1 flex-1 min-w-0">

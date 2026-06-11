@@ -1,32 +1,28 @@
 import type { Metadata } from "next";
 import ArticleCard from "@/components/ArticleCard";
+import Reveal from "@/components/fx/Reveal";
 import { getCatImages } from "@/lib/catImages";
-import { getSupabase, type Article } from "@/lib/supabase";
+import { getArticles } from "@/lib/db";
 
 export const metadata: Metadata = {
   title: "Japan Corner",
   description: "Japanese cat stories, recreated as original English write-ups that credit and link the source.",
+  openGraph: {
+    title: "Japan Corner 🇯🇵",
+    description:
+      "Japan's best cat stories, retold in English — station-master cats, shrine cats and the internet's favourite nekos, sources always linked.",
+    type: "website",
+  },
 };
 
-export const dynamic = "force-dynamic";
-
-async function getArticles(): Promise<Article[]> {
-  const { data, error } = await getSupabase()
-    .from("articles")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if (error) throw error;
-  return (data ?? []) as Article[];
-}
-
 export default async function JapanPage() {
-  const articles = await getArticles();
+  const articles = getArticles();
   // Decorative photos, one per article (fail-soft: [] ⇒ cards render text-only).
   const photos = articles.length ? await getCatImages(articles.length) : [];
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Japan Corner</p>
-      <h1 className="font-display text-3xl font-bold mb-2">Recreated Japanese cat posts 🇯🇵</h1>
+      <h1 className="font-display mb-2">Recreated Japanese cat posts 🇯🇵</h1>
       <p className="text-sm text-foreground/70 mb-6">
         Japanese cat posts, recreated as original English write-ups — always crediting the source.
       </p>
@@ -35,11 +31,14 @@ export default async function JapanPage() {
           No articles yet. Run the agent: <code>japan</code>.
         </p>
       ) : (
-        <div className="flex flex-col gap-6">
-          {articles.map((a, i) => (
-            <ArticleCard key={a.id} article={a} photo={photos[i]} />
-          ))}
-        </div>
+        <Reveal variant="rise">
+          {/* mt-3 + roomier gap give the taped cards headroom for their washi strips. */}
+          <div className="flex flex-col gap-8 mt-3">
+            {articles.map((a, i) => (
+              <ArticleCard key={a.id} article={a} photo={photos[i]} />
+            ))}
+          </div>
+        </Reveal>
       )}
     </section>
   );

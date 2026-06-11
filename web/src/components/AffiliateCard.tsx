@@ -8,6 +8,7 @@ export type AffiliateProduct = {
   image?: string; // freely-licensed representative photo (Wikimedia Commons)
   imageCredit?: string; // licence, e.g. "CC BY-SA 3.0"
   imageHref?: string; // Commons file page
+  emoji?: string; // tile fallback when no freely-licensed photo exists (we never hotlink retailer images)
 };
 
 // Real product links (no affiliate tag yet) with freely-licensed representative
@@ -15,9 +16,9 @@ export type AffiliateProduct = {
 // Associates / retailer tag to `href` when monetisation goes live.
 export default function AffiliateCard({ product }: { product: AffiliateProduct }) {
   return (
-    <div className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
-      {product.image && (
-        <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
+    <div className="sticker-card bg-surface overflow-hidden flex flex-col">
+      {product.image ? (
+        <div className="relative aspect-[4/3] bg-surface-2 border-b-[3px] border-border">
           <Image
             src={product.image}
             alt={product.title}
@@ -26,12 +27,20 @@ export default function AffiliateCard({ product }: { product: AffiliateProduct }
             className="object-contain"
           />
         </div>
-      )}
+      ) : product.emoji ? (
+        <div
+          aria-hidden
+          className="aspect-[4/3] bg-surface-2 border-b-[3px] border-border grid place-items-center text-6xl"
+        >
+          {product.emoji}
+        </div>
+      ) : null}
       <div className="p-4 flex flex-col gap-1.5 flex-1">
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold text-secondary">
+        {/* Lime is a surface, never light-bg text — chip with navy text. */}
+        <span className="sticker-chip w-fit bg-secondary text-[#14215A] border-[#14215A]">
           Affiliate pick
         </span>
-        <h4 className="font-display text-lg font-semibold leading-tight">{product.title}</h4>
+        <h4 className="font-display text-lg font-bold leading-tight">{product.title}</h4>
         <p className="text-sm text-foreground/75">{product.blurb}</p>
         <div className="mt-auto pt-2 flex items-center justify-between">
           {product.priceHint && (

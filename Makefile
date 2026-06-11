@@ -1,10 +1,11 @@
 # NekoClub — convenience runner. Run from the repo root.
 # `make agents` runs the four agents sequentially in order.
-.PHONY: help setup scout judge japan news agents lint web build
+.PHONY: help setup db scout judge japan news agents lint web build
 
 help:
 	@echo "NekoClub make targets:"
 	@echo "  make setup    - install deps (uv sync + pnpm install)"
+	@echo "  make db       - create web/data/nekoclub.db + apply db/schema.sql"
 	@echo "  make agents   - run scout -> judge -> japan -> news (in order)"
 	@echo "  make scout    - fetch images + YouTube videos"
 	@echo "  make judge    - score un-scored items"
@@ -17,6 +18,9 @@ help:
 setup:
 	cd agents && uv sync
 	cd web && pnpm install
+
+db:
+	cd agents && uv run python -c "from newsroom import db; db.connect(); print(f'db ready: {db.DB_PATH}')"
 
 scout:
 	cd agents && uv run python -m newsroom.scout

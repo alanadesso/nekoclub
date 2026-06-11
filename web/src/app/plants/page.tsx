@@ -31,7 +31,7 @@ export default function PlantsPage() {
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Plant Safety</p>
-      <h1 className="font-display text-3xl font-bold mb-2">Cat-safe plants &amp; toxins 🌿</h1>
+      <h1 className="font-display mb-2">Cat-safe plants &amp; toxins 🌿</h1>
       <p className="text-sm text-foreground/70 mb-6">
         Search a plant, flower, herb, essential oil or household item — see if
         it&rsquo;s safe to have around a cat, worth caution, or seriously toxic.

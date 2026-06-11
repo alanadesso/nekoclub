@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 function FamousCard({ cat }: { cat: FamousCat }) {
   return (
-    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
+    <article className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col">
       {cat.image && (
         <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
@@ -67,7 +67,7 @@ export default function FamousPage() {
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
         Famous Cats in History ⭐
       </p>
-      <h1 className="font-display text-3xl font-bold mb-2">Governors, sailors, astronauts</h1>
+      <h1 className="font-display mb-2">Governors, sailors, astronauts</h1>
       <p className="text-foreground/70 mb-6 text-sm">
         Cats who ran governments, sailed oceans, went to space, and were cloned —
         in roughly that order.

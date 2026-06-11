@@ -1,8 +1,29 @@
 # Next steps — the NekoClub roadmap
 
 NekoClub is **live** at [https://nekoclub.vercel.app](https://nekoclub.vercel.app) (Next.js 16
-on Vercel, Supabase **RLS on**, public). This file is the single source of truth for what to
-build next.
+on Vercel, public; DB = **committed SQLite** at `web/data/nekoclub.db` since June 2026 —
+Supabase retired). This file is the single source of truth for what to build next.
+
+---
+
+## Done (June 2026) — interactive refactor + SQLite migration
+
+One branch delivered (see CLAUDE.md "Interactive refactor + SQLite migration" for the
+authoritative inventory): Supabase → committed SQLite (static feeds; the refresh workflow now
+commits the db); scout gained Reddit/Giphy/multi-YouTube/3×TheCatAPI with author credits; the
+dither look was replaced by the sticker×maximalist magenta/lime/navy design system; masonry
+photo wall; 13-egg easter-egg system + hidden `/litterbox` tracker; SFX (muted default) +
+Cat/Sleepy modes + CursorFx + Mascot + sticker physics; `/gear` (22 products) + RelatedGear
+strips; JSON-LD/OG SEO pass + ShareButtons.
+
+### Owner TODO from that wave
+- **Delete `SUPABASE_URL`/`SUPABASE_ANON_KEY` from Vercel** (obsolete).
+- **Create a free Reddit script app** (reddit.com/prefs/apps) and set
+  `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` in `.env` — keyless Reddit access is blocked, so
+  the reddit feed source skips until then.
+- **Optional: `GIPHY_API_KEY`** (developers.giphy.com) to enable the GIF source.
+- **AI Hub default model**: `gpt-oss-120b-sovereign` upstream was down 2026-06-10; seeding used
+  `AIHUB_MODEL=gpt-4.1-mini`. Re-check the default or set `AIHUB_MODEL_SCORING` permanently.
 
 > **Sequencing principle:** content, tools, wordplay, recommendations, the link directory and SEO
 > all deliver value (and revenue) with **zero users** — do these first. Identity / personalization

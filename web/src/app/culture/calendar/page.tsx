@@ -14,7 +14,7 @@ export default function CalendarPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cat Calendar 📆
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">
+        <h1 className="font-display mb-2">
           {CAT_HOLIDAYS.length} reasons to celebrate
         </h1>
         <p className="text-foreground/70 text-sm">
@@ -26,7 +26,7 @@ export default function CalendarPage() {
         {CAT_HOLIDAYS.map((h) => (
           <li
             key={h.name}
-            className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+            className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
           >
             <div className="flex items-start gap-2">
               <span aria-hidden className="text-2xl">

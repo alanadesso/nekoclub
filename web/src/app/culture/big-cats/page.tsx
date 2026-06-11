@@ -18,7 +18,7 @@ const STATUS_META: Record<BigCat["status"], string> = {
 
 function BigCatCard({ cat }: { cat: BigCat }) {
   return (
-    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
+    <article className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col">
       {cat.image && (
         <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
@@ -77,7 +77,7 @@ export default function BigCatsPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Big Cats & Conservation 🐅
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">Twenty wild Felidae</h1>
+        <h1 className="font-display mb-2">Twenty wild Felidae</h1>
         <p className="text-foreground/70 text-sm">
           The Felidae family is bigger than you think — twenty wild species,
           from the king of the savannah to a 1.5 kg sand cat that lives in
@@ -100,7 +100,7 @@ export default function BigCatsPage() {
           {CONSERVATION_ORGS.map((o) => (
             <li
               key={o.name}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1"
             >
               <div className="flex items-start justify-between gap-2">
                 <a

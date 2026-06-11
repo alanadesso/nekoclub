@@ -16,7 +16,7 @@ function todayISO(): string {
 function SignCard({ sign, highlight }: { sign: Sign; highlight?: boolean }) {
   return (
     <article
-      className={`dither-frame rounded-md p-4 flex flex-col gap-2 ${
+      className={`sticker-card rounded-md p-4 flex flex-col gap-2 ${
         highlight ? "bg-primary/10" : "bg-surface"
       }`}
     >

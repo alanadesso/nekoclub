@@ -12,7 +12,7 @@ export default function FoodCostPage() {
     <section className="flex flex-col gap-6">
       <header>
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Cost Calculator</p>
-        <h1 className="font-display text-3xl font-bold mb-2">Food &amp; litter, per year 💸</h1>
+        <h1 className="font-display mb-2">Food &amp; litter, per year 💸</h1>
         <p className="text-sm text-foreground/70">
           A quick estimate of what feeding and changing the litter actually
           costs each year.

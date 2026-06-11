@@ -12,7 +12,7 @@ export default function LegendsPage() {
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Legends &amp; Culture</p>
-      <h1 className="font-display text-3xl font-bold mb-2">Gods, memes &amp; cartoon icons 🏛️</h1>
+      <h1 className="font-display mb-2">Gods, memes &amp; cartoon icons 🏛️</h1>
       <p className="text-sm text-foreground/70 mb-8">
         Cats have been gods, memes, record-holders, and cartoon icons. A quick tour.
       </p>

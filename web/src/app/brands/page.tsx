@@ -6,6 +6,29 @@ export const metadata: Metadata = {
   title: "Cool Cat-Named Brands — PUMA, Caterpillar, Catbird, Hello Kitty & more",
   description:
     "Thirty-plus brands whose name, logo or aesthetic nods to a cat — from PUMA and Caterpillar Footwear to Hello Kitty, Pusheen, Jaguar, and Panthera. Plus our affiliate disclosure.",
+  openGraph: {
+    title: "Cool cat-named brands 🐾",
+    description:
+      "PUMA, Hello Kitty, Pusheen, Jaguar and 30+ more brands with a cat in their DNA — all in one showcase.",
+    type: "website",
+  },
+};
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+// ItemList of the showcased brands (name + url only — no fabricated ratings).
+const brandListLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Cat-named and cat-aesthetic brands",
+  url: `${SITE_URL}/brands`,
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: b.name,
+    url: b.url,
+  })),
 };
 
 const STATUS_META: Record<
@@ -18,7 +41,7 @@ const STATUS_META: Record<
   },
   "indirect-via-amazon-etc": {
     label: "Indirect (Amazon etc.)",
-    className: "bg-secondary/15 text-secondary border border-secondary",
+    className: "bg-secondary text-[#14215A] border border-[#14215A]",
   },
   "no-affiliate": {
     label: "No affiliate",
@@ -36,7 +59,7 @@ function BrandCard({ brand }: { brand: Brand }) {
     brand.affiliate_status === "live-affiliate" ||
     brand.affiliate_status === "indirect-via-amazon-etc";
   return (
-    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
+    <article className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col">
       {brand.image && (
         <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
@@ -106,7 +129,7 @@ export default function BrandsPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cool Cat Brands 🐾
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">Cat-named, cat-aesthetic</h1>
+        <h1 className="font-display mb-2">Cat-named, cat-aesthetic</h1>
         <p className="text-foreground/70 text-sm">
           A showcase of brands whose name, logo or aesthetic nods to a cat —
           plus where to find them. Affiliate-supported. See our{" "}
@@ -116,6 +139,21 @@ export default function BrandsPage() {
           .
         </p>
       </header>
+
+      {/* Cross-link to the product-level picks. */}
+      <a
+        href="/gear"
+        className="sticker-panel block px-5 py-4 hover:-translate-y-0.5 transition-transform"
+        data-tone="magenta"
+      >
+        <span className="font-display font-bold">
+          Want specific picks, not just brands? → the gear shelf 🛍
+        </span>
+        <span className="block text-sm opacity-85 mt-0.5">
+          20+ staff-picked products — toys, litter tech, fountains, carriers — with honest
+          price bands.
+        </span>
+      </a>
 
       <div>
         <h2 className="font-display text-2xl font-semibold mb-3">Featured</h2>
@@ -153,6 +191,10 @@ export default function BrandsPage() {
         </a>{" "}
         for the full breakdown.
       </p>
+
+      <script type="application/ld+json" suppressHydrationWarning>
+        {JSON.stringify(brandListLd).replace(/</g, "\\u003c")}
+      </script>
     </section>
   );
 }

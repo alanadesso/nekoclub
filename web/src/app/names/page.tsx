@@ -39,7 +39,7 @@ export default async function NamesPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cat Name Generator 🧧
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">170+ original cat names</h1>
+        <h1 className="font-display mb-2">170+ original cat names</h1>
         <p className="text-foreground/70 text-sm">
           Browse by theme, gender and colour — or spin the wheel.
         </p>
@@ -50,7 +50,7 @@ export default async function NamesPage() {
         <img
           src={photo}
           alt="A cat that hasn't been named yet"
-          className="dither-frame w-full max-h-64 object-cover rounded-md"
+          className="sticker-card w-full max-h-64 object-cover rounded-md"
         />
       )}
 

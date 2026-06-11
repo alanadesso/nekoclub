@@ -10,7 +10,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
-from .clients import MODEL_SCORING, flush, structured_call, supabase
+from . import db
+from .clients import MODEL_SCORING, flush, structured_call
 
 SYSTEM = (
     "You are a playful but careful curator for a family-friendly cat website. "
@@ -31,11 +32,8 @@ class Score(BaseModel):
 
 
 def _unscored() -> list[dict]:
-    scored = {
-        r["item_id"]
-        for r in supabase.table("item_scores").select("item_id").execute().data
-    }
-    items = supabase.table("items").select("*").execute().data
+    scored = {r["item_id"] for r in db.select("item_scores", "item_id")}
+    items = db.select("items")
     return [it for it in items if it["id"] not in scored]
 
 
@@ -60,9 +58,12 @@ def main() -> None:
                 schema=Score,
                 name="judge-score",
             )
-            supabase.table("item_scores").upsert(
-                {"item_id": item["id"], **score.model_dump()}, on_conflict="item_id"
-            ).execute()
+            # SQLite has no bool type — db.upsert stores booleans as 0/1.
+            db.upsert(
+                "item_scores",
+                [{"item_id": item["id"], **score.model_dump()}],
+                ("item_id",),
+            )
             print(f"  scored #{item['id']} ({score.viral_potential}) {score.ai_title}")
         except Exception as exc:  # one bad item must not abort the run
             print(f"  ! failed #{item['id']}: {exc}")

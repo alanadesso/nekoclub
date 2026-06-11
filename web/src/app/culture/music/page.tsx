@@ -33,7 +33,7 @@ export default function MusicPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cat Music Jukebox 🎵
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">Twenty-four cat-tinged tracks</h1>
+        <h1 className="font-display mb-2">Twenty-four cat-tinged tracks</h1>
         <p className="text-foreground/70 text-sm">
           Songs that mention cats, are about cats, or are by someone with
           &ldquo;cat&rdquo; in their name. Each links to the official video.
@@ -41,7 +41,7 @@ export default function MusicPage() {
       </header>
 
       {SPOTIFY_PLAYLIST_ID ? (
-        <div className="dither-frame rounded-lg overflow-hidden bg-surface-2">
+        <div className="sticker-card rounded-lg overflow-hidden bg-surface-2">
           <iframe
             title="Cat-themed Spotify playlist"
             src={`https://open.spotify.com/embed/playlist/${SPOTIFY_PLAYLIST_ID}?utm_source=generator&theme=0`}
@@ -55,7 +55,7 @@ export default function MusicPage() {
           />
         </div>
       ) : (
-        <div className="dither-frame rounded-lg bg-surface-2 p-6 text-center">
+        <div className="sticker-card rounded-lg bg-surface-2 p-6 text-center">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-2">
             Spotify playlist 🎧
           </p>
@@ -74,7 +74,7 @@ export default function MusicPage() {
               {g.items.map((t) => (
                 <li
                   key={`${t.title}-${t.artist}`}
-                  className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+                  className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-display text-lg font-semibold leading-tight">{t.title}</h3>
@@ -119,7 +119,7 @@ export default function MusicPage() {
           {CAT_ARTISTS.map((a) => (
             <li
               key={a.name}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="font-display text-lg font-semibold">{a.name}</span>

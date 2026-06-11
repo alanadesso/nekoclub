@@ -35,14 +35,14 @@ export default function FoodCostCalculator() {
           <button
             key={p.label}
             onClick={() => applyPreset(p)}
-            className="dither-frame rounded-sm bg-surface px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] hover:bg-primary/10 hover:text-primary transition"
+            className="sticker-card rounded-sm bg-surface px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] hover:bg-primary/10 hover:text-primary transition"
           >
             {p.label}
           </button>
         ))}
       </div>
 
-      <div className="dither-frame rounded-md bg-surface p-5 flex flex-col gap-4">
+      <div className="sticker-card rounded-md bg-surface p-5 flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-2 text-sm font-medium">
             Cat weight (kg)
@@ -106,7 +106,7 @@ export default function FoodCostCalculator() {
         </div>
       </div>
 
-      <div className="dither-panel dither-frame rounded-md p-6" data-tone="primary">
+      <div className="sticker-panel sticker-card rounded-md p-6" data-tone="magenta">
         <p className="font-mono text-xs uppercase tracking-[0.18em] font-semibold opacity-80 mb-2">
           Annual estimate
         </p>

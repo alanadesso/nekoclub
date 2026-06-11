@@ -54,7 +54,7 @@ export default function GamesHub() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Games 🎮
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">NekoClub games hub</h1>
+        <h1 className="font-display mb-2">NekoClub games hub</h1>
         <p className="text-foreground/70 text-sm max-w-xl">
           Light, cat-themed games. No accounts, no leaderboards — just something fun to click on
           while your real cat naps on the keyboard.
@@ -68,7 +68,7 @@ export default function GamesHub() {
             <li key={g.href}>
               <a
                 href={g.href}
-                className="dither-frame group block h-full rounded-md bg-surface p-5 hover:bg-primary/5 hover:border-primary transition"
+                className="sticker-card group block h-full rounded-md bg-surface p-5 hover:bg-primary/5 hover:border-primary transition"
               >
                 <div className="flex items-baseline justify-between gap-2 mb-2">
                   <div className="flex items-baseline gap-2">
@@ -96,7 +96,7 @@ export default function GamesHub() {
           {COMING_SOON.map((c) => (
             <li
               key={c.title}
-              className="dither-frame rounded-md bg-surface-2 p-4 opacity-70"
+              className="sticker-card rounded-md bg-surface-2 p-4 opacity-70"
             >
               <div className="flex items-baseline gap-2 mb-1">
                 <span aria-hidden className="text-lg">{c.emoji}</span>

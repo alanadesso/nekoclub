@@ -66,14 +66,14 @@ export default function CatCafePlaceholder() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cat-Café Finder ☕🐱
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">Where to sip with cats</h1>
+        <h1 className="font-display mb-2">Where to sip with cats</h1>
         <p className="text-foreground/70 text-sm">
           A live map by city is coming. Until then, here&rsquo;s a curated
           shortlist of well-known cat cafés worldwide.
         </p>
       </header>
 
-      <div className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-3 text-sm">
+      <div className="hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-3 text-sm">
         ⚙️ <strong>Coming soon:</strong> a live map powered by{" "}
         <a
           href="https://developers.google.com/maps"
@@ -90,7 +90,7 @@ export default function CatCafePlaceholder() {
         {STARTER_CAFES.map((entry) => (
           <li
             key={entry.name}
-            className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+            className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
           >
             <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/60">
               {entry.city}

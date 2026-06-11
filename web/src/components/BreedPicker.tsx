@@ -49,7 +49,7 @@ function score(breed: Breed, prefs: Required<Prefs>): number {
 
 function BreedCard({ breed, match }: { breed: Breed; match?: boolean }) {
   return (
-    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
+    <article className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col">
       <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
         {breed.image ? (
           // object-contain shows the whole cat (no cropping); neutral box keeps cards even.

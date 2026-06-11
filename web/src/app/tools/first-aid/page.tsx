@@ -36,13 +36,13 @@ export default function FirstAidPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cat First-Aid 🚨
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">Until you reach the vet</h1>
+        <h1 className="font-display mb-2">Until you reach the vet</h1>
         <p className="text-foreground/70 text-sm">
           Quick steps to keep your cat safe until you reach a vet.
         </p>
       </header>
 
-      <p className="dither-hatch rounded-sm border-2 border-danger bg-danger/10 px-4 py-3 text-sm font-medium">
+      <p className="hatch rounded-sm border-2 border-danger bg-danger/10 px-4 py-3 text-sm font-medium">
         🩺 {DISCLAIMER}
       </p>
 
@@ -52,7 +52,7 @@ export default function FirstAidPage() {
           {POISON_HOTLINES.map((h) => (
             <li
               key={`${h.region}-${h.name}`}
-              className="dither-frame rounded-md bg-surface p-3 text-sm"
+              className="sticker-card rounded-md bg-surface p-3 text-sm"
             >
               <div className="flex items-center justify-between mb-0.5">
                 <span className="font-display font-semibold">{h.name}</span>
@@ -84,7 +84,7 @@ export default function FirstAidPage() {
             return (
               <li
                 key={e.slug}
-                className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-2"
+                className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-lg font-semibold flex items-center gap-1.5">
@@ -138,7 +138,7 @@ export default function FirstAidPage() {
           {KIT_ITEMS.map((k) => (
             <li
               key={k.item}
-              className="dither-frame rounded-md bg-surface p-3 text-sm flex flex-col"
+              className="sticker-card rounded-md bg-surface p-3 text-sm flex flex-col"
             >
               <span className="font-display font-semibold">{k.item}</span>
               <span className="text-foreground/65 text-xs">{k.why}</span>

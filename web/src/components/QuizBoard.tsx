@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ARCHETYPES, PERSONALITY, TRIVIA } from "@/lib/quiz";
+import ShareButton from "@/components/ShareButton";
 
 type Mode = "trivia" | "personality";
 
@@ -13,23 +14,6 @@ function shuffle<T>(arr: readonly T[]): T[] {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
-}
-
-function ShareButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      onClick={() => {
-        navigator.clipboard?.writeText(text).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1500);
-        });
-      }}
-      className="dither-frame rounded-md bg-primary text-white px-4 py-2 text-sm font-semibold"
-    >
-      {copied ? "Copied!" : "Share result"}
-    </button>
-  );
 }
 
 function Trivia() {
@@ -50,7 +34,12 @@ function Trivia() {
         </p>
         <p className="font-mono text-foreground/70">{grid}</p>
         <div className="flex gap-2">
-          <ShareButton text={`NekoClub Cat Quiz: ${score}/${questions.length}\n${grid}\nplay at /quiz`} />
+          <ShareButton
+            title="NekoClub Cat Quiz"
+            text={`NekoClub Cat Quiz: ${score}/${questions.length}\n${grid}\nCan you beat me?`}
+            url="/quiz"
+            label="Share result"
+          />
           <button
             onClick={() => {
               setQuestions(shuffle(TRIVIA));
@@ -58,7 +47,7 @@ function Trivia() {
               setPicked(null);
               setResults([]);
             }}
-            className="dither-frame rounded-md bg-surface px-4 py-2 text-sm font-semibold"
+            className="sticker-card rounded-md bg-surface px-4 py-2 text-sm font-semibold"
           >
             Play again
           </button>
@@ -108,7 +97,7 @@ function Trivia() {
               setStep((s) => s + 1);
               setPicked(null);
             }}
-            className="dither-frame shrink-0 rounded-md bg-foreground text-background px-4 py-2 text-sm font-semibold"
+            className="sticker-card shrink-0 rounded-md bg-foreground text-background px-4 py-2 text-sm font-semibold"
           >
             {step + 1 === questions.length ? "See score" : "Next"}
           </button>
@@ -136,14 +125,19 @@ function Personality() {
         <p className="font-display text-2xl font-bold">{a.name}</p>
         <p className="text-foreground/75 max-w-md">{a.blurb}</p>
         <div className="flex gap-2">
-          <ShareButton text={`I'm ${a.name} ${a.emoji} — which cat are you? /quiz`} />
+          <ShareButton
+            title="Which cat are you?"
+            text={`I'm ${a.name} ${a.emoji} — which cat are you?`}
+            url="/quiz"
+            label="Share result"
+          />
           <button
             onClick={() => {
               setQuestions(shuffle(PERSONALITY));
               setStep(0);
               setTally({});
             }}
-            className="dither-frame rounded-md bg-surface px-4 py-2 text-sm font-semibold"
+            className="sticker-card rounded-md bg-surface px-4 py-2 text-sm font-semibold"
           >
             Retake
           </button>
@@ -186,7 +180,7 @@ export default function QuizBoard() {
           <button
             key={m}
             onClick={() => setMode(m)}
-            className={`dither-frame rounded-md px-4 py-1.5 text-sm font-semibold transition ${
+            className={`sticker-card rounded-md px-4 py-1.5 text-sm font-semibold transition ${
               mode === m ? "bg-primary text-white" : "bg-surface text-foreground/75"
             }`}
           >

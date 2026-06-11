@@ -11,7 +11,7 @@ export default function SoundsPage() {
   return (
     <section>
       <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">Cat Sounds</p>
-      <h1 className="font-display text-3xl font-bold mb-2">Purr, meow, chirp &amp; trill 🔊</h1>
+      <h1 className="font-display mb-2">Purr, meow, chirp &amp; trill 🔊</h1>
       <p className="text-sm text-foreground/70 mb-6">
         Real cat recordings (freely licensed from Wikimedia Commons) plus playful synthesised
         approximations generated live in your browser. Turn your volume up — a real cat purrs at

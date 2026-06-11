@@ -23,7 +23,6 @@ from langchain_openai import ChatOpenAI  # noqa: E402
 from langfuse import get_client  # noqa: E402
 from langfuse.langchain import CallbackHandler  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
-from supabase import Client, create_client  # noqa: E402
 
 # Models are whatever your AI Hub exposes. One default for all calls, with
 # optional per-task overrides via env. Set these to a Claude model if AI Hub
@@ -44,9 +43,6 @@ def _require(name: str) -> str:
     return val
 
 
-supabase: Client = create_client(
-    _require("SUPABASE_URL"), _require("SUPABASE_SERVICE_KEY")
-)
 langfuse = get_client()
 _callback = CallbackHandler()
 

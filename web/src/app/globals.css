@@ -1,62 +1,73 @@
 @import "tailwindcss";
 
-/* Class-based dark variant, off by default → consistent retro-light theme. */
+/* Class-based dark variant, off by default → consistent light theme. */
 @variant dark (&:where(.dark, .dark *));
 
 /* ---------------------------------------------------------------------------
-   Dithered design system (typeui.sh "dithered" skill).
-   Dot-pattern rendering technique simulating shades with a limited palette.
-   Modern + minimal foundations · WCAG 2.2 AA · keyboard-first focus states.
+   NekoClub sticker-wall design system.
+   Sticker-wall × clean-maximalist-grid hybrid in a Y2K magenta + electric
+   lime + navy palette. Saturated color blocking, chunky navy borders, hard
+   offset "sticker" shadows, washi-tape accents, oversized display type.
 
-   Tokens are the source of truth — never hard-code colours/spacing in components.
+   CONTRAST RULES (WCAG 2.2 AA — non-negotiable):
+   · Body text on light surfaces: navy --foreground #14215A (13.9:1 on cream).
+   · Body text on dark surfaces:  near-white --foreground #F1EFFA.
+   · #D1126B (--primary) is the ONLY magenta used as text/links on light bg.
+   · #FF2E9B (--primary-pop) is for FILLS and oversized display type only —
+     never body text.
+   · Lime (--secondary) is a SURFACE color: fills, highlights, focus rings.
+     NEVER lime text on a light background; text on lime is always navy.
+   · Text on navy panels: #F1EFFA (or lime for accents — fine on navy).
+
+   Tokens are the source of truth — never hard-code colours in components.
 --------------------------------------------------------------------------- */
 
 :root {
-  /* Surfaces */
-  --background: #f5f3ee; /* off-white paper, kinder than #FFFFFF for halftone */
+  /* LIGHT — warm cream paper + navy ink */
+  --background: #fbf7f0;
   --surface: #ffffff;
-  --surface-2: #ebe6dc; /* subtle band, used behind dithered patterns */
-  --foreground: #111827; /* dithered.text */
-  --muted: #475569;
-  --border: #1f2937; /* high-contrast hairlines, retro print look */
-  --border-soft: #d6d1c4;
+  --surface-2: #f1ece0;
+  --foreground: #14215a; /* navy text, 13.9:1 on cream */
+  --muted: #4a5380;
+  --border: #14215a;
+  --border-soft: #d8d2c2;
 
-  /* Palette (dithered tokens) */
-  --primary: #3b82f6; /* blue-500 */
-  --secondary: #8b5cf6; /* violet-500 */
-  --success: #16a34a;
-  --warning: #d97706;
-  --danger: #dc2626;
-
-  /* Legacy aliases — kept so existing components don't break.
-     `accent` was hot-pink in the warm theme; remap to primary (blue). */
+  --primary: #d1126b; /* magenta — the AA-safe text/link magenta */
+  --primary-pop: #ff2e9b; /* loud magenta: fills + display type only, never body text */
+  --secondary: #c8ff2e; /* electric lime: fills/highlights/focus rings ONLY; text on lime = navy */
   --accent: var(--primary);
   --accent-2: var(--secondary);
 
-  /* Halftone (dotted pattern) defaults — used by .dithered-* utilities */
-  --dither-dot: rgba(17, 24, 39, 0.7);
-  --dither-size: 6px;
+  --sticker-shadow: #14215a;
+  --tape: rgba(200, 255, 46, 0.55);
+
+  --success: #0f8a4f;
+  --warning: #b45309;
+  --danger: #d11212;
 }
 
 .dark {
-  --background: #0b0f1a; /* deep ink */
-  --surface: #111827;
-  --surface-2: #1e293b;
-  --foreground: #e5e7eb;
-  --muted: #94a3b8;
-  --border: #cbd5e1;
-  --border-soft: #334155;
+  /* DARK — navy-first, saturation kept */
+  --background: #0e1433;
+  --surface: #18204a;
+  --surface-2: #222b5e;
+  --foreground: #f1effa;
+  --muted: #aab1d6;
+  --border: #f1effa;
+  --border-soft: #2e3870;
 
-  --primary: #60a5fa; /* blue-400 — softer in the dark */
-  --secondary: #a78bfa; /* violet-400 */
-  --success: #22c55e;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-
+  --primary: #ff4fa3;
+  --primary-pop: #ff4fa3;
+  --secondary: #c8ff2e;
   --accent: var(--primary);
   --accent-2: var(--secondary);
 
-  --dither-dot: rgba(229, 231, 235, 0.7);
+  --sticker-shadow: #060a1f;
+  --tape: rgba(200, 255, 46, 0.35);
+
+  --success: #34d27b;
+  --warning: #fbbf24;
+  --danger: #ff6b6b;
 }
 
 @theme inline {
@@ -68,17 +79,19 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-primary: var(--primary);
+  --color-primary-pop: var(--primary-pop);
   --color-secondary: var(--secondary);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
   --color-border: var(--border);
   --color-border-soft: var(--border-soft);
+  --color-sticker-shadow: var(--sticker-shadow);
 
-  /* Typography — dithered specifies Open Sans / Space Grotesk / IBM Plex Mono.
+  /* Typography — Open Sans body / Bricolage Grotesque display / IBM Plex Mono.
      Variables are wired in layout.tsx via next/font. */
   --font-sans: var(--font-open-sans), system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-display-face), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
@@ -87,121 +100,248 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   font-feature-settings: "ss01" on, "cv11" on;
-  /* Subtle paper-grain via a halftone overlay. Fixed-attachment so it doesn't
-     scroll, and very low opacity so it reads as texture, not noise. */
-  background-image:
-    radial-gradient(var(--dither-dot) 0.6px, transparent 0.7px),
-    radial-gradient(var(--dither-dot) 0.6px, transparent 0.7px);
-  background-size: var(--dither-size) var(--dither-size), var(--dither-size) var(--dither-size);
-  background-position: 0 0, calc(var(--dither-size) / 2) calc(var(--dither-size) / 2);
+  /* A whisper of texture: faint navy dot grid (see .doodle-grid). */
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 6%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
   background-attachment: fixed;
-  /* Dim the global halftone with a soft veil — keeps text crisp. */
-  background-blend-mode: normal;
   /* Cat cursors stay (original CC0 SVGs). */
   cursor: url("/cat-cursor.svg") 5 4, auto;
 }
 
-/* Lift the halftone slightly when paper feels too busy: 25% strength by default
-   (the body uses ~70% above, this fades the visual weight of surface cards). */
-.dither-bg {
-  background-image:
-    radial-gradient(color-mix(in oklab, var(--foreground) 30%, transparent) 0.6px, transparent 0.7px),
-    radial-gradient(color-mix(in oklab, var(--foreground) 30%, transparent) 0.6px, transparent 0.7px);
-  background-size: var(--dither-size) var(--dither-size), var(--dither-size) var(--dither-size);
-  background-position: 0 0, calc(var(--dither-size) / 2) calc(var(--dither-size) / 2);
+/* Very faint dot grid for opt-in section texture (matches the body). */
+.doodle-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 6%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
 }
 
-/* A high-contrast halftone block — used for hero panels, tagline strips.
-   Switches between primary/secondary/foreground depending on `data-tone`. */
-.dither-panel {
-  background-color: var(--surface-2);
-  background-image:
-    radial-gradient(var(--dither-dot) 1.4px, transparent 1.6px);
-  background-size: 8px 8px;
-  background-position: 0 0;
+/* ---------------------------------------------------------------------------
+   Sticker primitives.
+   Layer note: background-color and border-color live in @layer components so
+   Tailwind utilities (bg-primary, border-[#14215A]…) can still recolor a
+   sticker. The structural rules (border width/radius/shadow/motion) are
+   unlayered on purpose — they always win over stray rounded-* utilities.
+--------------------------------------------------------------------------- */
+@layer components {
+  .sticker-card,
+  .sticker-chip,
+  .sticker-panel {
+    background-color: var(--surface);
+    border-color: var(--border);
+  }
+}
+
+/* Sticker card — chunky border, hard offset shadow, springy peel on hover. */
+.sticker-card {
+  border-width: 3px;
+  border-style: solid;
+  border-radius: 14px;
+  box-shadow: 5px 6px 0 var(--sticker-shadow);
+  transition:
+    transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.sticker-card:hover {
+  transform: translate(-2px, -2px) rotate(var(--peel, -0.5deg));
+  box-shadow: 7px 8px 0 var(--sticker-shadow);
+}
+.sticker-card:active {
+  transform: translate(2px, 3px);
+  box-shadow: 2px 2px 0 var(--sticker-shadow);
+}
+/* Deterministic tilt variance — CSS only (never JS random; hydration-safe).
+   The second pair covers masonry walls, where cards sit in wrapper divs. */
+.sticker-card:nth-child(3n),
+.break-inside-avoid:nth-child(3n) > .sticker-card {
+  --peel: 0.6deg;
+}
+.sticker-card:nth-child(5n),
+.break-inside-avoid:nth-child(5n) > .sticker-card {
+  --peel: -0.8deg;
+}
+
+/* Sticker panel — flat saturated color block. */
+.sticker-panel {
+  border-width: 3px;
+  border-style: solid;
+  border-radius: 18px;
   color: var(--foreground);
 }
-.dither-panel[data-tone="primary"] {
-  background-color: var(--primary);
-  --dither-dot: rgba(255, 255, 255, 0.4);
+.sticker-panel[data-tone="magenta"] {
+  background-color: var(--primary-pop);
   color: #ffffff;
+  border-color: #14215a;
 }
-.dither-panel[data-tone="secondary"] {
+.sticker-panel[data-tone="lime"] {
   background-color: var(--secondary);
-  --dither-dot: rgba(255, 255, 255, 0.4);
-  color: #ffffff;
+  color: #14215a; /* navy on lime, even in dark mode */
+  border-color: #14215a;
+}
+.sticker-panel[data-tone="navy"] {
+  background-color: #14215a;
+  color: #f1effa;
+}
+.dark .sticker-panel[data-tone="navy"] {
+  border-color: var(--border);
 }
 
-/* A diagonal hatch alternative for warning/danger callouts. */
-.dither-hatch {
+/* Washi-tape strip — scrapbook flavor on cards/chips. */
+.tape {
+  position: relative;
+}
+.tape::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  background: var(--tape);
+  transform: translateX(-50%) rotate(-4deg);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Mono uppercase pill — labels, badges, nav links. */
+.sticker-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Interactive chips (nav links, toggles): lime on hover, navy text always. */
+.sticker-chip--int {
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.sticker-chip--int:hover {
+  background-color: var(--secondary);
+  color: #14215a;
+  border-color: #14215a;
+}
+
+/* Diagonal lime hatch for callouts (warning/danger blocks layer it over tints). */
+.hatch {
   background-image: repeating-linear-gradient(
-    -45deg,
-    var(--dither-dot) 0,
-    var(--dither-dot) 1px,
-    transparent 1px,
-    transparent 6px
+    45deg,
+    color-mix(in srgb, var(--secondary) 22%, transparent) 0,
+    color-mix(in srgb, var(--secondary) 22%, transparent) 2px,
+    transparent 2px,
+    transparent 9px
   );
 }
 
-/* A bold print-style border — solid 2px in foreground (high contrast).
-   Cards/buttons opt into this via `.dither-frame`. */
-.dither-frame {
-  border: 2px solid var(--border);
-  /* Hard offset shadow for the retro pixel-print feel. */
-  box-shadow: 4px 4px 0 0 var(--border);
+/* ---------------------------------------------------------------------------
+   Kinetic display type — oversized, confident, two-tone option.
+--------------------------------------------------------------------------- */
+.kinetic-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-size: var(--kinetic-size, clamp(3rem, 9vw, 7rem));
 }
-.dither-frame:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 0 var(--border);
+.kinetic-display--duo {
+  /* Solid fallback first — browsers without background-clip:text show this. */
+  color: var(--primary-pop);
+  background: linear-gradient(90deg, var(--primary-pop), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
 }
-.dither-frame:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 0 var(--border);
-}
-.dither-frame,
-.dither-frame:hover,
-.dither-frame:active {
-  transition:
-    transform 80ms ease,
-    box-shadow 80ms ease;
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .kinetic-display--duo {
+    color: transparent;
+  }
 }
 
-/* Focus-visible: dithered requires WCAG 2.2 AA focus. A 2px secondary ring
-   plus a thick offset works for both light and dark themes. */
+/* Per-letter stagger used by KineticDivider (delay set inline per index). */
+.kd-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em) rotate(4deg);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.is-revealed .kd-letter {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Reveal-on-scroll partners (components/fx/Reveal.tsx toggles .is-revealed).
+--------------------------------------------------------------------------- */
+.reveal-rise {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal-pop {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.reveal-tilt {
+  opacity: 0;
+  transform: rotate(-2deg) translateY(10px);
+}
+.reveal-rise.is-revealed,
+.reveal-pop.is-revealed,
+.reveal-tilt.is-revealed {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Focus-visible — WCAG 2.2 AA keyboard focus: thick lime ring. */
 *:focus-visible {
-  outline: 2px solid var(--secondary);
+  outline: 3px solid var(--secondary);
   outline-offset: 2px;
 }
 
-/* Selection — primary, not the pink it used to be. */
+/* Selection — magenta wash, navy/near-white text stays readable. */
 ::selection {
-  background: color-mix(in oklab, var(--primary) 30%, transparent);
+  background: color-mix(in srgb, var(--primary) 28%, transparent);
   color: var(--foreground);
 }
 
-/* Display headings use Space Grotesk (`.font-display`) — Tailwind picks up
-   `--font-display` via the theme inline above. */
+/* Display headings — oversized confident type is the default voice.
+   Sizes live in @layer base so an explicit text-* utility (sub-headings inside
+   cards/widgets) can still dial a heading down; bare h1/h2 go BIG. */
 .font-display,
 h1,
 h2 {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+}
+@layer base {
+  h1 {
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    line-height: 1.02;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    line-height: 1.08;
+    font-weight: 700;
+  }
 }
 
-/* Display sizes per the dithered scale: 14/16/18/24/32/40px.
-   These act as defaults — components can still override with utilities. */
-h1 {
-  font-size: 2.5rem; /* 40px */
-  line-height: 1.1;
-  font-weight: 700;
-}
-h2 {
-  font-size: 2rem; /* 32px */
-  line-height: 1.15;
-  font-weight: 600;
-}
-
-/* Inline code + label callouts in mono — dithered's third font slot. */
+/* Inline code + label callouts in mono. */
 code,
 kbd {
   font-family: var(--font-mono);
@@ -229,11 +369,225 @@ textarea {
   cursor: text;
 }
 
-/* Reduced motion respect — drop the hard-offset hover shadows. */
+/* ---------------------------------------------------------------------------
+   Site modes — Cat Mode & Sleepy Mode (egg engine). Keyed off
+   html[data-mode], set pre-paint by the no-flash script and at runtime by
+   lib/mode.ts. They COEXIST with .dark: html[data-mode] (0,1,1) outranks
+   :root (0,1,0); html.dark[data-mode] (0,2,1) outranks .dark (0,1,0).
+--------------------------------------------------------------------------- */
+/* Cat Mode — everything a touch pinker, ears on the wordmark, peel doubled. */
+html[data-mode="cat"] {
+  --background: #fff0f7;
+  --surface: #ffffff;
+  --surface-2: #ffe3f0;
+  --primary-pop: #ff1f8f;
+  --tape: rgba(255, 46, 155, 0.4);
+}
+html.dark[data-mode="cat"] {
+  --background: #2a0f22;
+  --surface: #3b1530;
+  --surface-2: #4a1c3d;
+  --tape: rgba(255, 46, 155, 0.35);
+}
+html[data-mode="cat"] .sticker-card:hover {
+  transform: translate(-2px, -2px) rotate(calc(var(--peel, -0.5deg) * 2));
+}
+/* CSS-triangle cat ears on the header wordmark. */
+html[data-mode="cat"] #neko-logo {
+  position: relative;
+}
+html[data-mode="cat"] #neko-logo::before,
+html[data-mode="cat"] #neko-logo::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 12px solid var(--primary-pop);
+  pointer-events: none;
+}
+html[data-mode="cat"] #neko-logo::before {
+  left: 44px;
+  transform: rotate(-10deg);
+}
+html[data-mode="cat"] #neko-logo::after {
+  left: 74px;
+  transform: rotate(10deg);
+}
+
+/* Sleepy Mode — dimmed warm dusk, slowed transitions, moon tint on panels. */
+html[data-mode="sleepy"] {
+  --background: #f3ebe3;
+  --foreground: #3a3357;
+  --muted: #6b647f;
+  --border-soft: #cfc6bb;
+  --primary-pop: #c2407f;
+  --secondary: #d9e8a8;
+  --tape: rgba(160, 150, 200, 0.35);
+}
+html.dark[data-mode="sleepy"] {
+  --background: #080b22;
+  --surface: #101536;
+  --surface-2: #181e44;
+  --foreground: #d7d3ea;
+  --muted: #9a94bd;
+}
+html[data-mode="sleepy"] .sticker-card,
+html[data-mode="sleepy"] .sticker-chip--int {
+  transition-duration: 420ms;
+}
+html[data-mode="sleepy"] .sticker-panel {
+  background-image: linear-gradient(rgba(110, 100, 170, 0.14), rgba(110, 100, 170, 0.14));
+}
+
+/* Caturday — quiet festive touches (egg engine adds html.caturday on Sat). */
+html.caturday {
+  --tape: rgba(200, 255, 46, 0.85);
+}
+html.caturday .caturday-party::after {
+  content: "🎉";
+  font-size: 0.8em;
+  margin-left: 0.1rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Interactive-layer keyframes: zoomies shake, boop pop, mascot, toasts, peek.
+--------------------------------------------------------------------------- */
+/* Typed "zoomies": the feed cards do a quick skew/shake for ~1.5s. */
+@keyframes neko-zoomies-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: skewX(-2.5deg) translateX(-3px);
+  }
+  65% {
+    transform: skewX(2.5deg) translateX(3px);
+  }
+}
+body.zoomies-active .sticker-card {
+  animation: neko-zoomies-shake 0.4s ease-in-out 3;
+}
+
+/* Snoot boop scale-pop. */
+@keyframes neko-boop-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.3) rotate(-6deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.boop-pop {
+  animation: neko-boop-pop 0.3s ease;
+}
+
+/* Egg toast entrance. */
+@keyframes neko-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.neko-toast {
+  position: relative;
+  animation: neko-toast-in 0.25s ease both;
+}
+
+/* Idle 😴 fade-in. */
+@keyframes neko-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.neko-idle-zzz {
+  animation: neko-fade 0.6s ease both;
+}
+
+/* Edge-peek cat slides in/out (springy). */
+.neko-peek {
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+}
+
+/* Mascot poses (cursor-chasing mini-cat). */
+.neko-mascot {
+  transition: opacity 0.4s ease;
+}
+.neko-mascot svg {
+  transition: transform 0.2s ease;
+  transform-origin: 50% 80%;
+}
+@keyframes neko-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.neko-mascot[data-pose="run"] svg {
+  animation: neko-bob 0.35s ease-in-out infinite;
+}
+.neko-mascot .mascot-zzz {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.neko-mascot[data-pose="sleep"] .mascot-zzz {
+  opacity: 1;
+}
+.neko-mascot[data-pose="sleep"] svg {
+  transform: rotate(10deg) !important;
+}
+
+/* Reduced motion — every animation gets a calm, instant fallback. */
 @media (prefers-reduced-motion: reduce) {
-  .dither-frame,
-  .dither-frame:hover,
-  .dither-frame:active {
+  body.zoomies-active .sticker-card,
+  .boop-pop,
+  .neko-mascot[data-pose="run"] svg {
+    animation: none;
+  }
+  .neko-toast {
+    animation-duration: 0.01s;
+  }
+  .neko-peek,
+  .neko-mascot svg {
+    transition: none;
+  }
+  .sticker-card,
+  .sticker-card:hover,
+  .sticker-card:active {
+    transform: none;
+    transition: none;
+  }
+  .reveal-rise,
+  .reveal-pop,
+  .reveal-tilt,
+  .reveal-rise.is-revealed,
+  .reveal-pop.is-revealed,
+  .reveal-tilt.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .kd-letter,
+  .is-revealed .kd-letter {
+    opacity: 1;
     transform: none;
     transition: none;
   }
@@ -255,4 +609,36 @@ textarea {
 }
 .neko-fade-in {
   animation: neko-fade-in 0.4s ease both;
+}
+
+/* CursorFx — trailing paw-ring (desktop fine-pointer only; element injected
+   by components/fx/CursorFx.tsx, which already honors reduced motion). */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--primary-pop);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 70;
+  opacity: 0.65;
+  transition: border-color 160ms ease, opacity 160ms ease;
+}
+.cursor-ring--hot {
+  border-color: var(--secondary);
+  opacity: 0.9;
+}
+[data-magnetic] {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring {
+    display: none;
+  }
+  [data-magnetic] {
+    transition: none;
+  }
 }

@@ -3,7 +3,7 @@
        place of the OS hand. Pink fill + white outline so it stays visible on
        both warm-light and warm-dark themes. Static (no animation). Hotspot is
        the top of the paw (~16,5). -->
-  <g fill="#ec4899" stroke="#ffffff" stroke-width="1.2">
+  <g fill="#FF2E9B" stroke="#ffffff" stroke-width="1.2">
     <!-- four toe beans -->
     <ellipse cx="8.5" cy="13" rx="2.6" ry="3.3"/>
     <ellipse cx="13.5" cy="9" rx="2.8" ry="3.6"/>

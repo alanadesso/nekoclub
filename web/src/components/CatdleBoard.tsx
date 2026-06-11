@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import ShareButton from "@/components/ShareButton";
 
 type Mark = "correct" | "present" | "absent";
 const MAX_GUESSES = 6;
@@ -26,7 +27,7 @@ function scoreGuess(guess: string, solution: string): Mark[] {
 }
 
 // Wordle-standard tile palette (green/yellow/grey) is genre convention.
-// Pair with thicker print-style borders so it sits within the dithered system.
+// Pair with thicker print-style borders so it sits within the sticker design system.
 const MARK_BG: Record<Mark, string> = {
   correct: "bg-success text-white border-border",
   present: "bg-warning text-white border-border",
@@ -45,7 +46,6 @@ export default function CatdleBoard({
 }) {
   const [guesses, setGuesses] = useState<string[]>([]);
   const [current, setCurrent] = useState("");
-  const [copied, setCopied] = useState(false);
 
   const won = guesses[guesses.length - 1] === solution;
   const done = won || guesses.length >= MAX_GUESSES;
@@ -88,16 +88,11 @@ export default function CatdleBoard({
     });
   }
 
-  const share = () => {
-    const grid = guesses
-      .map((g) => scoreGuess(g, solution).map((m) => MARK_EMOJI[m]).join(""))
-      .join("\n");
-    const text = `Catdle #${dayNumber} ${won ? guesses.length : "X"}/${MAX_GUESSES}\n${grid}`;
-    navigator.clipboard?.writeText(text).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    });
-  };
+  // Wordle-style shareable emoji grid, built from the existing guess state.
+  const shareGrid = guesses
+    .map((g) => scoreGuess(g, solution).map((m) => MARK_EMOJI[m]).join(""))
+    .join("\n");
+  const shareText = `Catdle #${dayNumber} ${won ? guesses.length : "X"}/${MAX_GUESSES}\n${shareGrid}`;
 
   const rows = Array.from({ length: MAX_GUESSES }, (_, r) => {
     if (r < guesses.length) return { letters: guesses[r], marks: scoreGuess(guesses[r], solution) };
@@ -137,12 +132,12 @@ export default function CatdleBoard({
           <p className="font-display text-xl font-semibold">
             {won ? "🎉 Nailed it!" : `😿 The word was ${solution}`}
           </p>
-          <button
-            onClick={share}
-            className="dither-frame rounded-md bg-foreground text-background px-4 py-2 text-sm font-semibold"
-          >
-            {copied ? "Copied!" : "Share result"}
-          </button>
+          <ShareButton
+            title={`Catdle #${dayNumber}`}
+            text={shareText}
+            url="/catdle"
+            label="Share result"
+          />
         </div>
       )}
 

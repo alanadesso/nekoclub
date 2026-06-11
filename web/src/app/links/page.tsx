@@ -18,7 +18,7 @@ const TRUST_META: Record<CatLink["trust"], { label: string; className: string }>
   },
   "reputable-community": {
     label: "Community",
-    className: "bg-secondary/15 text-secondary border border-secondary",
+    className: "bg-secondary text-[#14215A] border border-[#14215A]",
   },
   creator: {
     label: "Creator",
@@ -33,14 +33,14 @@ export default function LinksPage() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Cat Web Directory 🔗
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">The best of the cat internet</h1>
+        <h1 className="font-display mb-2">The best of the cat internet</h1>
         <p className="text-foreground/70 text-sm">
           Hand-picked and vetted. Link-out only — we never republish content
           from these sites.
         </p>
       </header>
 
-      <nav className="dither-frame rounded-md bg-surface p-4">
+      <nav className="sticker-card rounded-md bg-surface p-4">
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 font-semibold mb-2">
           Jump to a section
         </p>
@@ -71,7 +71,7 @@ export default function LinksPage() {
               return (
                 <li
                   key={link.url}
-                  className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+                  className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <a

@@ -48,7 +48,7 @@ export default async function AdoptionPlaceholder() {
         <p className="font-mono text-xs uppercase tracking-[0.18em] text-foreground/60 mb-1">
           Adopt a Cat 🏠
         </p>
-        <h1 className="font-display text-3xl font-bold mb-2">Find your new best friend</h1>
+        <h1 className="font-display mb-2">Find your new best friend</h1>
         <p className="text-foreground/70 text-sm">
           A location-aware finder powered by the Petfinder API is coming next.
           Until then, start here.
@@ -56,7 +56,7 @@ export default async function AdoptionPlaceholder() {
       </header>
 
       {photo && (
-        <div className="dither-frame relative w-full max-h-72 overflow-hidden rounded-md">
+        <div className="sticker-card relative w-full max-h-72 overflow-hidden rounded-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={photo}
@@ -66,7 +66,7 @@ export default async function AdoptionPlaceholder() {
         </div>
       )}
 
-      <div className="dither-hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-3 text-sm">
+      <div className="hatch rounded-sm border-2 border-warning bg-warning/10 px-4 py-3 text-sm">
         ⚙️ <strong>Coming soon:</strong> live search by location and breed via the{" "}
         <a
           href="https://www.petfinder.com/developers/"
@@ -85,7 +85,7 @@ export default async function AdoptionPlaceholder() {
           {DIRECT_LINKS.map((entry) => (
             <li
               key={entry.name}
-              className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1.5"
+              className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-display text-lg font-semibold">{entry.name}</span>

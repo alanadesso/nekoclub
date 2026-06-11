@@ -1,44 +1,105 @@
 import Image from "next/image";
-import type { ScoredItem } from "@/lib/supabase";
+import type { ScoredItem } from "@/lib/db";
+import GifCard from "@/components/GifCard";
+import BoopButton from "@/components/BoopButton";
+import ShareButton from "@/components/ShareButton";
 
-/** Renders a curated item by media_type: video -> oEmbed iframe, image -> next/image. */
-export default function ContentCard({ row }: { row: ScoredItem }) {
+/**
+ * Sticker card for a curated item, by media_type:
+ * - video → trusted oEmbed iframe (fixed aspect; embeds never enter masonry columns)
+ * - gif   → GifCard (client: still-first, animates in view, reduced-motion opt-in)
+ * - image → next/image with the item's true aspect ratio when width/height exist
+ *   (masonry-friendly: the card takes the photo's natural shape).
+ * Embed rows that carry a thumbnail render as plain images (e.g. Pinterest pins).
+ */
+export default function ContentCard({
+  row,
+  eager = false,
+}: {
+  row: ScoredItem;
+  eager?: boolean;
+}) {
   const item = row.items;
+  const isGif = item.media_type === "gif";
+  const ratio = item.width && item.height ? item.width / item.height : undefined;
+  const alt = row.ai_title ?? item.title;
+  // Pinterest-style rows store an anchor in embed_html; when they also carry a
+  // thumbnail we show the image directly (lighter + masonry-safe).
+  const imageSrc = item.embed_html ? item.thumbnail : item.url;
+  const showEmbed = Boolean(item.embed_html) && !item.thumbnail;
+
   return (
-    <article className="dither-frame rounded-md bg-surface overflow-hidden flex flex-col">
-      <div className="aspect-video bg-surface-2 border-b-2 border-border">
-        {item.embed_html ? (
-          // Trusted official embeds (YouTube/TikTok/Instagram/Pinterest), hydrated
-          // client-side by their widget scripts. Iframes are scaled to fill the card.
+    <article className="sticker-card bg-surface overflow-hidden flex flex-col">
+      {isGif ? (
+        <div className="relative border-b-[3px] border-border">
+          <GifCard
+            url={item.url}
+            thumbnail={item.thumbnail}
+            alt={alt}
+            width={item.width}
+            height={item.height}
+          />
+          <BoopButton boopKey={`${item.source}:${item.external_id}`} />
+        </div>
+      ) : showEmbed ? (
+        // Trusted official embeds (YouTube/TikTok/Instagram/Pinterest), hydrated
+        // client-side by their widget scripts. Iframes are scaled to fill the card.
+        <div className="aspect-video bg-surface-2 border-b-[3px] border-border">
           <div
             className="w-full h-full overflow-auto [&>iframe]:w-full [&>iframe]:h-full"
-            dangerouslySetInnerHTML={{ __html: item.embed_html }}
+            dangerouslySetInnerHTML={{ __html: item.embed_html! }}
           />
-        ) : (
+        </div>
+      ) : (
+        <div
+          className={`relative bg-surface-2 border-b-[3px] border-border ${ratio ? "" : "aspect-video"}`}
+          style={ratio ? { aspectRatio: ratio } : undefined}
+        >
           <Image
-            src={item.url}
-            alt={row.ai_title ?? item.title}
-            width={480}
-            height={270}
-            className="w-full h-full object-cover"
+            src={imageSrc ?? item.url}
+            alt={alt}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover"
+            priority={eager}
+            loading={eager ? "eager" : "lazy"}
           />
-        )}
-      </div>
+          <BoopButton boopKey={`${item.source}:${item.external_id}`} />
+        </div>
+      )}
       <div className="p-4 flex flex-col gap-1.5">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-base font-semibold leading-tight">
-            {row.ai_title ?? item.title}
-          </h3>
+          <h3 className="font-display text-base font-bold leading-tight">{alt}</h3>
           {row.viral_potential != null && (
-            <span className="shrink-0 font-mono text-xs rounded-sm border border-border bg-warning/15 text-warning px-2 py-0.5 font-semibold">
+            <span className="sticker-chip shrink-0 bg-secondary text-[#14215A] border-[#14215A]">
               🔥 {row.viral_potential}
             </span>
           )}
         </div>
         {row.ai_blurb && <p className="text-sm text-foreground/75">{row.ai_blurb}</p>}
-        <span className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground/50">
-          {item.source}
-        </span>
+        <div className="mt-1 flex items-center justify-between gap-2 flex-wrap">
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+            {item.source}
+          </span>
+          <ShareButton
+            title={alt}
+            text={`${alt} 🐾 via NekoClub`}
+            url={item.permalink ?? item.url}
+          />
+          {item.author &&
+            (item.permalink ? (
+              <a
+                href={item.permalink}
+                target="_blank"
+                rel="noopener nofollow"
+                className="font-mono text-[11px] text-muted hover:text-primary hover:underline"
+              >
+                by {item.author} ↗
+              </a>
+            ) : (
+              <span className="font-mono text-[11px] text-muted">by {item.author}</span>
+            ))}
+        </div>
       </div>
     </article>
   );

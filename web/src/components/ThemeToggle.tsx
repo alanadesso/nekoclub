@@ -24,9 +24,10 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
+      data-magnetic
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light mode" : "Dark mode"}
-      className="dither-frame ml-auto shrink-0 rounded-sm bg-surface w-9 h-9 grid place-items-center"
+      className="sticker-chip sticker-chip--int shrink-0 w-9 h-9 justify-center p-0 text-foreground"
     >
       <span aria-hidden>{dark ? "☀️" : "🌙"}</span>
     </button>

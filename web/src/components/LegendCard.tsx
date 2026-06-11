@@ -3,7 +3,7 @@ import type { Legend } from "@/lib/legends";
 
 export default function LegendCard({ legend }: { legend: Legend }) {
   return (
-    <article className="dither-frame rounded-md bg-surface p-4 flex flex-col gap-1">
+    <article className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1">
       {legend.image && (
         // Freely-licensed Commons image (PD/CC). object-contain shows it in full
         // (never cropped); the neutral box keeps card heights consistent.
