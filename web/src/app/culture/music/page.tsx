@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import LiteEmbed from "@/components/LiteEmbed";
 import { TRACKS, CAT_ARTISTS, type Track } from "@/lib/catMusic";
 
 export const metadata: Metadata = {
@@ -76,6 +77,12 @@ export default function MusicPage() {
                   key={`${t.title}-${t.artist}`}
                   className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
                 >
+                  {t.youtubeId && (
+                    <LiteEmbed
+                      youtubeId={t.youtubeId}
+                      title={`${t.title} — ${t.artist} (official video)`}
+                    />
+                  )}
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-display text-lg font-semibold leading-tight">{t.title}</h3>
                     <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60 whitespace-nowrap">

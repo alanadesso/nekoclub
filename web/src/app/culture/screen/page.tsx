@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import LiteEmbed from "@/components/LiteEmbed";
 import { SCREEN, type Screen } from "@/lib/catScreen";
 
 export const metadata: Metadata = {
@@ -32,6 +33,12 @@ export default function ScreenPage() {
             key={`${s.title}-${s.year}`}
             className="sticker-card rounded-md bg-surface p-4 flex flex-col gap-1.5"
           >
+            {s.youtubeId && (
+              <LiteEmbed
+                youtubeId={s.youtubeId}
+                title={`${s.title} — official trailer/clip`}
+              />
+            )}
             <div className="flex items-start justify-between gap-2">
               <h3 className="font-display text-lg font-semibold leading-tight">{s.title}</h3>
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60 whitespace-nowrap">

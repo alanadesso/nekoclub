@@ -421,6 +421,10 @@ export const BRANDS: Brand[] = [
     affiliate_notes:
       "Standard CJ Affiliate retailer terms; check the dashboard for current % after approval.",
     region: "US / Canada",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Petsmart.png/960px-Petsmart.png",
+    imageCredit: "CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Petsmart.png",
   },
   {
     slug: "catit",

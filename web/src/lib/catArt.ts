@@ -98,6 +98,11 @@ export const ART_WORKS: ArtWork[] = [
     blurb:
       "A famous ukiyo-e print in which a group of cats curl, stretch and tangle their bodies into the kanji for 'catfish'. It is one of the earliest examples of a cat picture that is also a visual pun.",
     medium: "woodblock",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Cats_forming_the_caracters_for_catfish.jpg/960px-Cats_forming_the_caracters_for_catfish.jpg",
+    imageCredit: "Public domain",
+    imageHref:
+      "https://commons.wikimedia.org/wiki/File:Cats_forming_the_caracters_for_catfish.jpg",
     source_url: "https://en.wikipedia.org/wiki/Utagawa_Kuniyoshi",
   },
   {
@@ -121,6 +126,11 @@ export const ART_WORKS: ArtWork[] = [
     blurb:
       "The Nabi painter Vuillard tucked cats into many of his intimate domestic scenes — a striped tail on a patterned sofa, a loaf-shaped silhouette by a window. The cat was, for him, part of the wallpaper of Parisian bourgeois life.",
     medium: "painting",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/f/fd/Edouard_Vuillard_-_La_causette_%28The_Chat%29_-_GMA_2934_-_National_Galleries_of_Scotland.jpg",
+    imageCredit: "Public domain",
+    imageHref:
+      "https://commons.wikimedia.org/wiki/File:Edouard_Vuillard_-_La_causette_(The_Chat)_-_GMA_2934_-_National_Galleries_of_Scotland.jpg",
     source_url: "https://en.wikipedia.org/wiki/%C3%89douard_Vuillard",
   },
   {
@@ -179,6 +189,10 @@ export const ART_WORKS: ArtWork[] = [
     blurb:
       "Eliot wrote these whimsical cat poems — Macavity, Mr Mistoffelees, Bustopher Jones — as letters to his godchildren. Decades later they became the bones of Andrew Lloyd Webber's musical Cats.",
     medium: "poem",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/T.S._Eliot%2C_1923.JPG/960px-T.S._Eliot%2C_1923.JPG",
+    imageCredit: "Lady Ottoline Morrell, Public domain",
+    imageHref: "https://commons.wikimedia.org/wiki/File:T.S._Eliot,_1923.JPG",
     source_url: "https://en.wikipedia.org/wiki/Old_Possum%27s_Book_of_Practical_Cats",
   },
   {
@@ -211,6 +225,11 @@ export const ART_WORKS: ArtWork[] = [
     blurb:
       "Written in an asylum, Smart's long religious poem includes a sublime tribute to his cat Jeoffry: 'For I will consider my Cat Jeoffry…'. It is probably the most loving cat passage in the English language.",
     medium: "poem",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Christopher_Smart_from_NPG_retouched.jpeg/960px-Christopher_Smart_from_NPG_retouched.jpeg",
+    imageCredit: "Public domain",
+    imageHref:
+      "https://commons.wikimedia.org/wiki/File:Christopher_Smart_from_NPG_retouched.jpeg",
     source_url: "https://en.wikipedia.org/wiki/Jubilate_Agno",
   },
   {
@@ -220,6 +239,10 @@ export const ART_WORKS: ArtWork[] = [
     blurb:
       "Baudelaire wrote three cat poems for Les Fleurs du mal, treating the cat as a small, household sphinx — equal parts sensuality, mystery and disdain. He famously believed all great Parisian apartments needed one.",
     medium: "poem",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Fleurs_du_mal.jpg/960px-Fleurs_du_mal.jpg",
+    imageCredit: "Public domain",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Fleurs_du_mal.jpg",
     source_url: "https://en.wikipedia.org/wiki/Les_Fleurs_du_mal",
   },
   {
@@ -229,6 +252,11 @@ export const ART_WORKS: ArtWork[] = [
     blurb:
       "A Just So Story explaining why the cat — alone of all the wild animals — would never quite submit to humans. 'I am the Cat who walks by himself, and all places are alike to me.'",
     medium: "literature",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Illustration_to_The_Cat_that_Walked_by_Himself_%28Doubleday_ed.%29.jpg/960px-Illustration_to_The_Cat_that_Walked_by_Himself_%28Doubleday_ed.%29.jpg",
+    imageCredit: "Joseph M. Gleeson, Public domain",
+    imageHref:
+      "https://commons.wikimedia.org/wiki/File:Illustration_to_The_Cat_that_Walked_by_Himself_(Doubleday_ed.).jpg",
     source_url:
       "https://en.wikipedia.org/wiki/Just_So_Stories#The_Cat_that_Walked_by_Himself",
   },
@@ -239,6 +267,11 @@ export const ART_WORKS: ArtWork[] = [
     blurb:
       "Home to two of literature's most famous cats — Alice's bewildered tabby Dinah and the cryptic, grinning Cheshire Cat who can vanish at will. The Cheshire Cat alone has shaped every grinning cartoon cat since.",
     medium: "literature",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/b/be/Alice_in_Wonderland_with_Cheshire_Cat.png",
+    imageCredit: "John Tenniel, Public domain",
+    imageHref:
+      "https://commons.wikimedia.org/wiki/File:Alice_in_Wonderland_with_Cheshire_Cat.png",
     source_url: "https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland",
   },
   {
@@ -248,6 +281,11 @@ export const ART_WORKS: ArtWork[] = [
     blurb:
       "A nameless house cat narrates this Meiji-era satire of Japanese intellectuals, observing his hapless human family with bottomless condescension. It made Sōseki famous and remains one of Japan's best-loved novels.",
     medium: "literature",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/a/ad/Illustration_of_%22I_Am_a_Cat%22_by_Asai_Ch%C5%AB.jpg",
+    imageCredit: "Asai Chū, Public domain",
+    imageHref:
+      "https://commons.wikimedia.org/wiki/File:Illustration_of_%22I_Am_a_Cat%22_by_Asai_Ch%C5%AB.jpg",
     source_url: "https://en.wikipedia.org/wiki/I_Am_a_Cat",
   },
   {
@@ -257,6 +295,10 @@ export const ART_WORKS: ArtWork[] = [
     blurb:
       "A short novel about a young husband who loves his Russian Blue, Saha, more than his bride — with predictable, jealous consequences. Colette herself adored cats and wrote about them all her life.",
     medium: "literature",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Colette_1932_%283%29.jpg/960px-Colette_1932_%283%29.jpg",
+    imageCredit: "Public domain",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Colette_1932_(3).jpg",
     source_url: "https://en.wikipedia.org/wiki/Colette",
   },
   {

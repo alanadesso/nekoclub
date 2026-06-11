@@ -79,7 +79,15 @@ const raw: Omit<Food, "slug">[] = [
     imageCredit: "Public domain",
     imageHref: "https://commons.wikimedia.org/wiki/File:Roasted_coffee_beans.jpg",
   },
-  { name: "Alcohol", safety: "toxic", emoji: "🍺", note: "Tiny amounts can cause serious poisoning — never let a cat near it." },
+  {
+    name: "Alcohol",
+    safety: "toxic",
+    emoji: "🍺",
+    note: "Tiny amounts can cause serious poisoning — never let a cat near it.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Beer_wuerzburger_hofbraue_v.jpg/960px-Beer_wuerzburger_hofbraue_v.jpg",
+    imageCredit: "CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Beer_wuerzburger_hofbraue_v.jpg",
+  },
   {
     name: "Xylitol",
     safety: "toxic",

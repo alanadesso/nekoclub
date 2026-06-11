@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import LiteEmbed from "@/components/LiteEmbed";
 import { FAMOUS_CATS, type FamousCat } from "@/lib/famousCats";
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 function FamousCard({ cat }: { cat: FamousCat }) {
   return (
     <article className="sticker-card rounded-md bg-surface overflow-hidden flex flex-col">
-      {cat.image && (
+      {cat.image ? (
         <div className="relative aspect-[4/3] bg-surface-2 border-b-2 border-border">
           <Image
             src={cat.image}
@@ -21,6 +22,15 @@ function FamousCard({ cat }: { cat: FamousCat }) {
             className="object-cover"
           />
         </div>
+      ) : (
+        cat.youtubeId && (
+          <div className="p-3 pb-0">
+            <LiteEmbed
+              youtubeId={cat.youtubeId}
+              title={`${cat.name} — famous video`}
+            />
+          </div>
+        )
       )}
       <div className="p-4 flex flex-col gap-1.5 flex-1">
         <div className="flex items-start justify-between gap-2">

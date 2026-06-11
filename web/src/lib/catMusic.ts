@@ -1,7 +1,10 @@
 // The cat music jukebox. Tracks that actually mention cats, are by cat-named
-// artists, or are cat-themed. Per NekoClub guardrails: no iframe embeds in the
-// data file — just official YouTube watch URLs and Spotify track URLs.
-// Pages should render link cards, not embedded players.
+// artists, or are cat-themed. Per NekoClub guardrails: no raw iframe HTML in
+// the data file — just official YouTube watch URLs plus, where verified, the
+// bare video id of an OFFICIAL upload (VEVO / artist / label / rights-holder
+// channel), checked via the keyless YouTube oEmbed endpoint. The page renders
+// those ids as click-to-load official embeds (LiteEmbed); unverified tracks
+// stay link-only.
 
 export type Track = {
   title: string;
@@ -11,6 +14,8 @@ export type Track = {
   blurb: string;
   watch_url?: string;
   spotify_url?: string;
+  /** oEmbed-verified official upload (channel recorded in a comment per id). */
+  youtubeId?: string;
 };
 
 export const TRACKS: Track[] = [
@@ -21,7 +26,8 @@ export const TRACKS: Track[] = [
     category: "cat-in-title",
     blurb:
       "Robert Smith at his most playful — a double-bass-driven jangle pop song about two cats curled up together against the world.",
-    watch_url: "https://www.youtube.com/watch?v=axI1JuMTvJ4",
+    watch_url: "https://www.youtube.com/watch?v=mcUza_wWCfA",
+    youtubeId: "mcUza_wWCfA", // oEmbed-verified channel: TheCureVEVO
   },
   {
     title: "Year of the Cat",
@@ -30,7 +36,8 @@ export const TRACKS: Track[] = [
     category: "cat-in-title",
     blurb:
       "A soft-rock travelogue named after the Vietnamese zodiac year that replaces the rabbit with a cat. The saxophone solo became its calling card.",
-    watch_url: "https://www.youtube.com/watch?v=8wY5_aLfMTk",
+    watch_url: "https://www.youtube.com/watch?v=Ak_MTXQALa0",
+    youtubeId: "Ak_MTXQALa0", // oEmbed-verified channel: RHINO
   },
   {
     title: "Honky Cat",
@@ -39,7 +46,8 @@ export const TRACKS: Track[] = [
     category: "cat-in-title",
     blurb:
       "The opening track of Honky Château, a rolling barrelhouse-piano ode to swapping the country for the city. The 'honky cat' is Elton himself.",
-    watch_url: "https://www.youtube.com/watch?v=tdwfFqI0_BU",
+    watch_url: "https://www.youtube.com/watch?v=FfGhQOBJHFE",
+    youtubeId: "FfGhQOBJHFE", // oEmbed-verified channel: EltonJohnVEVO
   },
   {
     title: "Cat Scratch Fever",
@@ -48,7 +56,8 @@ export const TRACKS: Track[] = [
     category: "cat-in-title",
     blurb:
       "A double-entendre stadium-rock anthem built around one of the most recognisable guitar riffs of the 1970s. (The real cat-scratch disease is bacterial — Bartonella henselae.)",
-    watch_url: "https://www.youtube.com/watch?v=O9YBQg4Yflw",
+    watch_url: "https://www.youtube.com/watch?v=I47floRRAFs",
+    youtubeId: "I47floRRAFs", // oEmbed-verified channel: TedNugentVEVO
   },
   {
     title: "Cat's in the Cradle",
@@ -57,7 +66,8 @@ export const TRACKS: Track[] = [
     category: "cat-in-title",
     blurb:
       "A father-son ballad whose title comes from the Cat's Cradle string game. There is no real cat in the song, but generations of listeners have cried over it anyway.",
-    watch_url: "https://www.youtube.com/watch?v=YL_d6ggm-_M",
+    watch_url: "https://www.youtube.com/watch?v=5u-KWa3tL-0",
+    youtubeId: "5u-KWa3tL-0", // oEmbed-verified channel: RHINO
   },
   {
     title: "What's New Pussycat?",
@@ -66,7 +76,8 @@ export const TRACKS: Track[] = [
     category: "cat-in-title",
     blurb:
       "Burt Bacharach and Hal David wrote the title song for the Peter Sellers film of the same name, and Tom Jones gave it that unmistakable, brassy belt.",
-    watch_url: "https://www.youtube.com/watch?v=tEv8edUUgEY",
+    watch_url: "https://www.youtube.com/watch?v=qQvIAs-nPSo",
+    youtubeId: "qQvIAs-nPSo", // oEmbed-verified channel: Tom Jones - Topic
   },
   {
     title: "Stray Cat Strut",
@@ -75,7 +86,8 @@ export const TRACKS: Track[] = [
     category: "cat-artist",
     blurb:
       "Brian Setzer purrs and stalks his way through a rockabilly tale of an alley cat with no fixed address. The minor-key swing made it an MTV-era classic.",
-    watch_url: "https://www.youtube.com/watch?v=al9Eo2I4-Ek",
+    watch_url: "https://www.youtube.com/watch?v=mbAyj1h9vI0",
+    youtubeId: "mbAyj1h9vI0", // oEmbed-verified channel: StrayCatsVEVO
   },
   {
     title: "Rock This Town",
@@ -84,7 +96,8 @@ export const TRACKS: Track[] = [
     category: "cat-artist",
     blurb:
       "The band's first big hit — pure twang-and-slap-bass rockabilly that arrived just as everyone else was buying synthesizers.",
-    watch_url: "https://www.youtube.com/watch?v=BD2yXkv9MX0",
+    watch_url: "https://www.youtube.com/watch?v=pbYwxmr7tfM",
+    youtubeId: "pbYwxmr7tfM", // oEmbed-verified channel: StrayCatsVEVO
   },
   {
     title: "Memory",
@@ -93,7 +106,8 @@ export const TRACKS: Track[] = [
     category: "cat-themed",
     blurb:
       "Grizabella's showstopper from Cats, with a lyric Trevor Nunn stitched together from T. S. Eliot's unpublished fragments. Probably the most-performed musical-theatre song of the late 20th century.",
-    watch_url: "https://www.youtube.com/watch?v=Ji4tIzD2RVQ",
+    watch_url: "https://www.youtube.com/watch?v=mdBVJbzkoqo",
+    youtubeId: "mdBVJbzkoqo", // oEmbed-verified channel: The Shows Must Go On!
   },
   {
     title: "Mr. Mistoffelees",
@@ -102,7 +116,8 @@ export const TRACKS: Track[] = [
     category: "cat-themed",
     blurb:
       "The 'original conjuring cat' gets a sparkling, vaudeville-style introduction number with high kicks and a tail flick at every beat.",
-    watch_url: "https://www.youtube.com/watch?v=lupiSEicGcw",
+    watch_url: "https://www.youtube.com/watch?v=9Cou1WoNe0Y",
+    youtubeId: "9Cou1WoNe0Y", // oEmbed-verified channel: The Shows Must Go On!
   },
   {
     title: "Macavity: The Mystery Cat",
@@ -111,7 +126,8 @@ export const TRACKS: Track[] = [
     category: "cat-themed",
     blurb:
       "A jazzy, sinuous duet about a master criminal cat — 'Macavity's not there!' — taken almost verbatim from T. S. Eliot's poem.",
-    watch_url: "https://www.youtube.com/watch?v=Bey_TC7Q4xQ",
+    watch_url: "https://www.youtube.com/watch?v=hhQqcLOmMvQ",
+    youtubeId: "hhQqcLOmMvQ", // oEmbed-verified channel: The Shows Must Go On!
   },
   {
     title: "Eye of the Tiger",
@@ -121,6 +137,7 @@ export const TRACKS: Track[] = [
     blurb:
       "Sylvester Stallone reportedly couldn't get the rights to Queen's 'Another One Bites the Dust' for Rocky III, so Survivor wrote this instead. The tiger is implied, not seen — but the song is pure feline focus.",
     watch_url: "https://www.youtube.com/watch?v=btPJPFnesV4",
+    youtubeId: "btPJPFnesV4", // oEmbed-verified channel: SurvivorVEVO
   },
   {
     title: "Tiger Feet",
@@ -129,7 +146,8 @@ export const TRACKS: Track[] = [
     category: "cat-themed",
     blurb:
       "A glam-rock stomper that was the biggest-selling UK single of 1974. The 'tiger feet' are a strutting dance, not a literal big cat — but the line landed in a generation's heads.",
-    watch_url: "https://www.youtube.com/watch?v=eUyMcK20Wd4",
+    watch_url: "https://www.youtube.com/watch?v=2rrtXCFyMII",
+    youtubeId: "2rrtXCFyMII", // oEmbed-verified channel: MUD - Topic
   },
   {
     title: "Smelly Cat",
@@ -138,7 +156,8 @@ export const TRACKS: Track[] = [
     category: "cat-in-title",
     blurb:
       "Sung by Phoebe in Central Perk on Friends. It is structurally a real song — three verses, a refrain about a cat with hygiene problems, and a guitar riff anyone can play in two minutes.",
-    watch_url: "https://www.youtube.com/watch?v=A6dxYqhMd0c",
+    watch_url: "https://www.youtube.com/watch?v=BV-qirVPmtc",
+    youtubeId: "BV-qirVPmtc", // oEmbed-verified channel: Friends
   },
   {
     title: "Everybody Wants to Be a Cat",
@@ -147,7 +166,8 @@ export const TRACKS: Track[] = [
     category: "cat-themed",
     blurb:
       "Scat Cat's jazz band rips through the centrepiece of the Aristocats soundtrack — Disney's most overtly hip-cat number, dixieland meets Broadway.",
-    watch_url: "https://www.youtube.com/watch?v=NDxwc7TgxbY",
+    watch_url: "https://www.youtube.com/watch?v=qvvM9EdueZQ",
+    youtubeId: "qvvM9EdueZQ", // oEmbed-verified channel: Phil Harris - Topic
   },
   {
     title: "Thomas O'Malley Cat",
@@ -156,7 +176,8 @@ export const TRACKS: Track[] = [
     category: "cat-themed",
     blurb:
       "The streetwise alley-cat's swaggering theme tune — Phil Harris (also the voice of Baloo) playing exactly the kind of cat he was born to play.",
-    watch_url: "https://www.youtube.com/watch?v=fihp0bM3rxs",
+    watch_url: "https://www.youtube.com/watch?v=T7EV9UEsUTs",
+    youtubeId: "T7EV9UEsUTs", // oEmbed-verified channel: Phil Harris - Topic
   },
   {
     title: "The Siamese Cat Song",
@@ -165,7 +186,8 @@ export const TRACKS: Track[] = [
     category: "cat-themed",
     blurb:
       "Sung by Si and Am, the chaos-causing Siamese duo. Peggy Lee co-wrote it and voiced both cats; the cultural reading of the song has not aged especially well, but the melody is unforgettable.",
-    watch_url: "https://www.youtube.com/watch?v=zZH4G8EeZ74",
+    watch_url: "https://www.youtube.com/watch?v=KRx9nEMntYs",
+    youtubeId: "KRx9nEMntYs", // oEmbed-verified channel: Si and Am - Topic
   },
   {
     title: "The Pink Panther Theme",
@@ -174,7 +196,8 @@ export const TRACKS: Track[] = [
     category: "cat-themed",
     blurb:
       "Mancini's slinking, finger-snapping saxophone line — the platonic ideal of a cat sneaking across a Hollywood soundstage.",
-    watch_url: "https://www.youtube.com/watch?v=2HMSnfeNf8c",
+    watch_url: "https://www.youtube.com/watch?v=wDoDYEFIMas",
+    youtubeId: "wDoDYEFIMas", // oEmbed-verified channel: HenryManciniVEVO
   },
   {
     title: "Don't Cha",
@@ -183,7 +206,8 @@ export const TRACKS: Track[] = [
     category: "cat-artist",
     blurb:
       "The breakthrough single from a burlesque-troupe-turned-pop-group, with one of the catchiest pre-choruses of the 2000s. The 'cat' is in the band's name; the song earned them their first Grammy nomination.",
-    watch_url: "https://www.youtube.com/watch?v=0eGFD4PYIPM",
+    watch_url: "https://www.youtube.com/watch?v=YNSxNsr4wmA",
+    youtubeId: "YNSxNsr4wmA", // oEmbed-verified channel: ThePussycatDollsVEVO
   },
   {
     title: "Moonshadow",
@@ -192,7 +216,8 @@ export const TRACKS: Track[] = [
     category: "cat-artist",
     blurb:
       "Stevens — now Yusuf Islam — wrote his career-defining song in Spain after watching his own shadow shift in the moonlight. The 'cat' is just his stage name, but it stuck to the music forever.",
-    watch_url: "https://www.youtube.com/watch?v=NWnxqyu9zb0",
+    watch_url: "https://www.youtube.com/watch?v=AopGsKIKMp8",
+    youtubeId: "AopGsKIKMp8", // oEmbed-verified channel: Yusuf / Cat Stevens
   },
   {
     title: "The Greatest",
@@ -201,7 +226,8 @@ export const TRACKS: Track[] = [
     category: "cat-artist",
     blurb:
       "Chan Marshall released this title track from her Memphis-soul album as Cat Power; her stage name nods to a Caterpillar-tractor cap she used to wear, but the cat-in-the-name lineage is solid.",
-    watch_url: "https://www.youtube.com/watch?v=6_e6WSe9smY",
+    watch_url: "https://www.youtube.com/watch?v=gMU9m13ZTek",
+    youtubeId: "gMU9m13ZTek", // oEmbed-verified channel: Cat Power - Topic
   },
   {
     title: "Say So",
@@ -211,6 +237,7 @@ export const TRACKS: Track[] = [
     blurb:
       "A disco-pop earworm that went stratospheric on TikTok before becoming her first US number one (the remix with Nicki Minaj). The 'Doja' part is a strain of weed; the 'Cat' is just because she likes cats.",
     watch_url: "https://www.youtube.com/watch?v=pok8H_KF1FA",
+    youtubeId: "pok8H_KF1FA", // oEmbed-verified channel: dojacatVEVO
   },
   {
     title: "Whole Again",
@@ -219,7 +246,8 @@ export const TRACKS: Track[] = [
     category: "cat-artist",
     blurb:
       "The Liverpool girl group's biggest hit — a slow-burning, almost a cappella love song that spent a month at number one in the UK.",
-    watch_url: "https://www.youtube.com/watch?v=l0vKb_kP2c0",
+    watch_url: "https://www.youtube.com/watch?v=1V0xQkk9kbc",
+    youtubeId: "1V0xQkk9kbc", // oEmbed-verified channel: AtomicKittenVEVO
   },
   {
     title: "My Cat from Hell (theme)",
@@ -228,7 +256,6 @@ export const TRACKS: Track[] = [
     category: "cat-themed",
     blurb:
       "The brief, percussive, slightly menacing theme that introduces every episode of Jackson Galaxy's long-running cat-behaviour show. It is impossible to hear it without picturing a guitar-case-toting cat whisperer.",
-    watch_url: "https://www.youtube.com/watch?v=fF_X-qWfP9o",
   },
 ];
 

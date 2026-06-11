@@ -76,6 +76,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The American Bobtail's wild, bobbed tail is only part of the story — this breed has the heart of a therapy cat. Highly adaptable, it travels well and settles quickly into new homes. Its shaggy coat looks high-maintenance but actually resists matting and only needs a weekly brush. A rare mix of rugged looks and sweet, laid-back personality.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/American_bobtail_2.jpg/960px-American_bobtail_2.jpg",
+    imageCredit: "torbakhopper / CC BY 2.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:American_bobtail_2.jpg",
   },
   {
     name: "American Curl",
@@ -94,6 +97,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "Named for their elegantly backward-curling ears, American Curls are Peter Pan cats — they retain a kitten-like playfulness well into old age. The unique ear curl is a natural mutation that appeared in a California stray in 1981. They adjust beautifully to families, children, and even dogs, making them one of the most adaptable breeds around.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ef/American_curl_fond_blanc.jpg",
+    imageCredit: "Desaix83, after Cljk / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:American_curl_fond_blanc.jpg",
   },
   {
     name: "American Shorthair",
@@ -112,6 +118,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The American Shorthair is the working cat that became a companion. Descended from cats that crossed the Atlantic with early settlers, it has been bred for robust health and even temperament for generations. It gets along with everyone, doesn't demand constant attention, and keeps itself in good order with minimal grooming. One of the longest-lived breeds.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/American_shorthair_cat_Portrait.jpg/960px-American_shorthair_cat_Portrait.jpg",
+    imageCredit: "Lisa Campeau / CC BY 2.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:American_shorthair_cat_Portrait.jpg",
   },
   {
     name: "American Wirehair",
@@ -130,6 +139,9 @@ export const BREEDS: Breed[] = [
     vocality: 1,
     description:
       "The American Wirehair's unique crimped coat arose from a single spontaneous mutation in a New York barn in 1966 — every wirehaired cat alive today traces back to that litter. Beyond the distinctive coat, this breed is a calm, sturdy companion with an easygoing personality much like the American Shorthair, to which it is closely related.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/7f/American_Wirehair_-_CFF_cat_show_Heinola_2008-05-04_IMG_8721.JPG",
+    imageCredit: "Heikki Siltala / CC BY 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:American_Wirehair_-_CFF_cat_show_Heinola_2008-05-04_IMG_8721.JPG",
   },
   {
     name: "Balinese",
@@ -148,6 +160,9 @@ export const BREEDS: Breed[] = [
     vocality: 5,
     description:
       "All the intelligence and opinion of a Siamese in a longer, silkier package. Balinese cats never stop communicating — they'll narrate your morning routine, supervise the laundry, and deliver a full debrief when you get home. Despite their flowing coat, a single silky layer means far less shedding than most longhairs. They need interaction more than grooming.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Balinese-cat.jpg/960px-Balinese-cat.jpg",
+    imageCredit: "Pomewgranate / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Balinese-cat.jpg",
   },
   {
     name: "Bengal",
@@ -188,6 +203,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Birman's most distinctive feature is its pristine white 'gloves' — symmetrical white patches on all four paws that are a strict breed standard. Beyond the striking look, Birmans are unhurried, gentle companions that thrive in calm households. They enjoy company but won't pester you; they simply prefer being in the same room as their favourite people.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Tallulah%2C_a_Seal-Point_Birman_cat.jpg/960px-Tallulah%2C_a_Seal-Point_Birman_cat.jpg",
+    imageCredit: "Jon McKnight / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Tallulah,_a_Seal-Point_Birman_cat.jpg",
   },
   {
     name: "Bombay",
@@ -206,6 +224,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "Bred to look like a miniature black panther, the Bombay pairs that dramatic appearance with a remarkably people-focused personality. These cats follow their owners from room to room, greet guests enthusiastically, and can often be leash-trained. Their jet-black, patent-smooth coat is the lowest-maintenance in the feline world — a quick hand-polish keeps it gleaming.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/65/Bombay_Cat_-_1_Year_Old.JPG",
+    imageCredit: "BombayCat / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Bombay_Cat_-_1_Year_Old.JPG",
   },
   {
     name: "British Longhair",
@@ -224,6 +245,9 @@ export const BREEDS: Breed[] = [
     vocality: 1,
     description:
       "The British Longhair is the long-coated version of the iconic British Shorthair, combining that breed's plush teddy-bear physique with a flowing semi-long coat. Calm and unhurried, these cats are content to spend large portions of the day on a favourite perch. Weekly brushing keeps the dense coat in check and reduces shedding without much effort.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/British_longhair_2.JPG/960px-British_longhair_2.JPG",
+    imageCredit: "Fanni 93 / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:British_longhair_2.JPG",
   },
   {
     name: "British Shorthair",
@@ -284,6 +308,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Burmilla was an accidental but perfect combination — a Burmese cat met a Chinchilla Persian in a 1981 British household and the resulting kittens were so beautiful they became a breed. The signature silvery, glittering coat comes in many shades and the face retains a hint of the Persian's gentle expression. Playful without being exhausting, affectionate without being needy.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Burmilla_Fond_Blanc.jpg/960px-Burmilla_Fond_Blanc.jpg",
+    imageCredit: "Desaix83, after Heikki Siltala / CC BY 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Burmilla_Fond_Blanc.jpg",
   },
   {
     name: "Chartreux",
@@ -302,6 +329,9 @@ export const BREEDS: Breed[] = [
     vocality: 1,
     description:
       "The Chartreux is the silent philosopher of the cat world — ancient French monasteries were said to keep them, and their air of thoughtful calm lends credibility to the story. They rarely vocalise but communicate eloquently through body language. Their distinctive blue-grey coat has a breakaway woolly texture unlike any other breed. Loyal to their family, politely aloof with strangers.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Chartreux-cat-edouard-marie.jpg/960px-Chartreux-cat-edouard-marie.jpg",
+    imageCredit: "Stephanemartin / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Chartreux-cat-edouard-marie.jpg",
   },
   {
     name: "Chausie",
@@ -320,6 +350,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Chausie carries a small percentage of Jungle Cat ancestry, giving it a distinctively long, lean body and extraordinary athletic ability. These cats can leap over six feet vertically without a run-up and need large, enriched spaces to thrive. Bonded firmly to their chosen people, Chausies are intelligent and trainable but require experienced owners.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/08/Chausie_Fond_Blanc.jpg",
+    imageCredit: "Desaix83, after Wilczakrew / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Chausie_Fond_Blanc.jpg",
   },
   {
     name: "Cheetoh",
@@ -338,6 +371,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Cheetoh blends Bengal's dramatic spots with the Ocicat's gentle, sociable nature. The result is a strikingly patterned cat that looks wild but behaves like a devoted family companion. Developed in the early 2000s and still gaining CFA recognition, the Cheetoh is known for its large, muscular build and surprisingly quiet, patient temperament — less demanding than either parent breed.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/CheetohCatInGrass_%28cropped%29.jpg/960px-CheetohCatInGrass_%28cropped%29.jpg",
+    imageCredit: "Chris Rue / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:CheetohCatInGrass_(cropped).jpg",
   },
   {
     name: "Cornish Rex",
@@ -378,6 +414,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Cymric is the longhaired version of the Manx, sharing the same tailless or short-tailed genetics and the same bunny-hopping gait. The longer coat adds a ruff and full britches that give it a wilder appearance than the Manx. Cymrics are clever, loyal cats that develop strong bonds with their family and often enjoy carrying toys from room to room.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/d/d5/Cymric_Fond_Blanc.jpg",
+    imageCredit: "Desaix83, after Heikki Siltala / CC BY 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Cymric_Fond_Blanc.jpg",
   },
   {
     name: "Devon Rex",
@@ -396,6 +435,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "Fans call the Devon Rex a pixie or an alien cat — the oversized ears, huge eyes and delicate wavy coat give it an otherworldly appearance. Beneath that look is one of the most social, mischievous cats in existence. Devon Rexes want to be on your shoulder, inside your dinner, and under the duvet. They're warm-bodied, low-shedding, and genuinely terrible at leaving you alone (in the best way).",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Devon_rex_sweet_nose_%282416838046%29.jpg/960px-Devon_rex_sweet_nose_%282416838046%29.jpg",
+    imageCredit: "Nickolas Titkov / CC BY-SA 2.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Devon_rex_sweet_nose_(2416838046).jpg",
   },
   {
     name: "Donskoy",
@@ -415,6 +457,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "The Donskoy is Russia's answer to the Sphynx, discovered in 1987 when a rescued street cat in Rostov-on-Don carried a dominant hairless gene different from the Canadian Sphynx's recessive one. The skin wrinkles heavily when kittens move and smooths out as they grow. Donskoys are warm, affectionate, and unusually dog-like in their desire to follow their owners everywhere.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Donskoy_cat.JPG/960px-Donskoy_cat.JPG",
+    imageCredit: "Wikimedia Commons / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Donskoy_cat.JPG",
   },
   {
     name: "Egyptian Mau",
@@ -433,6 +478,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "The Egyptian Mau is the fastest domestic cat alive — capable of speeds over 30 mph. Its spots are entirely natural (not bred-in like the Bengal's rosettes) and appear in the fur and on the skin beneath. Revered in ancient Egypt, the modern Mau is a deeply loyal but selective companion, forming intense bonds with its family while remaining reserved with strangers.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/0/08/Mau_Egytien.jpg",
+    imageCredit: "Desaix83, after Heikki Siltala / CC BY 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Mau_Egytien.jpg",
   },
   {
     name: "European Shorthair",
@@ -451,6 +499,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The European Shorthair is continental Europe's equivalent of the American Shorthair — a naturally evolved, unexaggerated cat bred from the cats that worked alongside humans across the continent for millennia. Scandinavian registries take it especially seriously. The result is a robustly healthy, intelligent, genetically diverse cat that adapts readily to apartments, farms, and everything in between.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/European_shorthair_TUROK_cat_show_Turku_2010-03-27.JPG/960px-European_shorthair_TUROK_cat_show_Turku_2010-03-27.JPG",
+    imageCredit: "Heikki Siltala / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:European_shorthair_TUROK_cat_show_Turku_2010-03-27.JPG",
   },
   {
     name: "Exotic Shorthair",
@@ -469,6 +520,9 @@ export const BREEDS: Breed[] = [
     vocality: 1,
     description:
       "The Exotic Shorthair was developed by crossing Persians with American Shorthairs to create a low-maintenance Persian. The result is one of the most popular breeds in the world: calm, cuddly, and gently playful. The shorter coat still needs weekly combing, and the flat face requires regular cleaning of facial folds.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/67/Exotic_cat_transparent.png",
+    imageCredit: "Heikki Siltala / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Exotic_cat_transparent.png",
   },
   {
     name: "Havana Brown",
@@ -487,6 +541,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "Warm tobacco-brown from nose to paw, the Havana Brown is one of the rarest breeds in the world — fewer than 1,000 are estimated to exist. It has a distinctive mustache-like muzzle and an unusual habit of reaching out to touch things with its paws before examining them. Playful, warm, and deeply interested in its owners, the Havana Brown is a cat that actively seeks conversation.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bd/Havana_Brown_-_choco.jpg",
+    imageCredit: "Dave Scelfo / CC BY-SA 2.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Havana_Brown_-_choco.jpg",
   },
   {
     name: "Himalayan",
@@ -506,6 +563,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Himalayan combines the Persian's luxurious long coat and calm temperament with the Siamese's dramatic colourpoint markings. The result is a stunning, serene companion that's happiest on a soft surface near its favourite person. Daily grooming is non-negotiable — the thick double coat mats quickly — and the flat face needs regular cleaning, but devotees say the reward is a uniquely sweet-natured cat.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Himalayan_cat_Princess_by_Don_Ramey_Logan.jpg/960px-Himalayan_cat_Princess_by_Don_Ramey_Logan.jpg",
+    imageCredit: "Don Ramey Logan / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Himalayan_cat_Princess_by_Don_Ramey_Logan.jpg",
   },
   {
     name: "Japanese Bobtail",
@@ -524,6 +584,9 @@ export const BREEDS: Breed[] = [
     vocality: 4,
     description:
       "The iconic maneki-neko lucky cat of Japanese tradition is modelled on this breed, and the resemblance is obvious: a bright-eyed cat with a distinctive bunny-like bobbed tail. Japanese Bobtails are lively talkers that carry their toys everywhere and invent games out of thin air. They have been part of Japanese culture for over a thousand years and carry that history lightly.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Japanese_bobtail_curled.jpg/960px-Japanese_bobtail_curled.jpg",
+    imageCredit: "jonny-mt / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Japanese_bobtail_curled.jpg",
   },
   {
     name: "Javanese",
@@ -542,6 +605,9 @@ export const BREEDS: Breed[] = [
     vocality: 5,
     description:
       "The Javanese is a Balinese variant in non-traditional Siamese colours — the same silky single-layer coat, the same endless commentary, the same velcro devotion. If you want a cat that holds opinions about your schedule and will share them loudly, the Javanese will not disappoint. Their single coat sheds less than most longhairs but benefits from twice-weekly combing.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Oriental_Longhair_%28Javanese%2C_Mandarin%29%2C_Red_Classic_Tabby.jpg/960px-Oriental_Longhair_%28Javanese%2C_Mandarin%29%2C_Red_Classic_Tabby.jpg",
+    imageCredit: "Kamée / CC BY 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Oriental_Longhair_(Javanese,_Mandarin),_Red_Classic_Tabby.jpg",
   },
   {
     name: "Khao Manee",
@@ -561,6 +627,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "Khao Manee ('white gem' in Thai) cats were once exclusive to the Thai royal court, believed to bring good luck to their owners. The breed's defining feature is its eye colour: ideally odd-eyed (one blue, one gold), though all-blue and all-gold are also found. These pure-white cats are talkative, social, and remarkably confident — they walk into rooms as if they own them.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Tamra_khao_manee_cat_in_Bangkok_%28cropped%29.jpg/960px-Tamra_khao_manee_cat_in_Bangkok_%28cropped%29.jpg",
+    imageCredit: "Robotkung / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Tamra_khao_manee_cat_in_Bangkok_(cropped).jpg",
   },
   {
     name: "Korat",
@@ -579,6 +648,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "One of the oldest and most natural breeds, the Korat has been gifted between Thai royalty for centuries as a symbol of good luck. Its striking silver-blue coat has each hair tipped with silver, creating a halo effect in sunlight. Korats are intensely bonded to one or two people and are best in quiet homes — they have acute senses and are easily startled by loud noise.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Korat_cat_wikipedia.jpg/960px-Korat_cat_wikipedia.jpg",
+    imageCredit: "Jacques Julien Photo / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Korat_cat_wikipedia.jpg",
   },
   {
     name: "LaPerm",
@@ -597,6 +669,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The LaPerm arose from a bald kitten born on an Oregon farm in 1982 who grew back in with curly fur — a natural mutation now found in cats worldwide. The ringlets or waves feel surprisingly soft and springy, not coarse, and the low-shedding coat is manageable with minimal effort. LaPerms are affectionate without being overwhelming, curious without being destructive.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/5/5a/Laperm_LH_sealpoint.jpg",
+    imageCredit: "Bebopscrx / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Laperm_LH_sealpoint.jpg",
   },
   {
     name: "Lykoi",
@@ -616,6 +691,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Lykoi (Greek for 'wolf') is nicknamed the werewolf cat for its patchy, roan fur, bare mask around the eyes and muzzle, and golden eyes. A natural mutation found in feral cats, verified by veterinary dermatologists to be completely healthy, it was accepted for TICA championship in 2017. Despite the spooky appearance, Lykois are friendly, dog-like, and actively seek human company.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/1/1e/8-month-old_male_Lykoi.jpg",
+    imageCredit: "steptacular / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:8-month-old_male_Lykoi.jpg",
   },
   {
     name: "Maine Coon",
@@ -655,6 +733,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Manx is famous for one thing — no tail, or a tiny stub — but the story goes much deeper. This Isle of Man breed carries a natural mutation that varies from no tail at all to a full tail. They move with a distinctive rabbit-like gait and have a rounded, powerful back end. Loyal and dog-like, they have been fishing companions for centuries.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/45/Female_%27riser%27_Manx_cat_crouching.jpg",
+    imageCredit: "EliasAlucard / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Female_%27riser%27_Manx_cat_crouching.jpg",
   },
   {
     name: "Minskin",
@@ -673,6 +754,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Minskin is a Munchkin–Sphynx cross introduced in 2000. It has the Munchkin's short legs and the Sphynx's sparse fur pattern, with fur appearing only on the extremities while the body remains nearly bare. Still in development stage, Minskins are valued for their affectionate, sociable personalities and easy coat care.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/73/Minskin_Kitten_Female_blue_tabby_color-pattern.jpg",
+    imageCredit: "Paulmcsorley / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Minskin_Kitten_Female_blue_tabby_color-pattern.jpg",
   },
   {
     name: "Munchkin",
@@ -691,6 +775,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "The Munchkin's short legs — caused by a genetic mutation — are instantly recognisable and often debated. Despite shorter limbs, Munchkins compensate with extraordinary cornering speed and can reach most surfaces given enough determination. They have a magpie quality: collecting small shiny objects and ferrying them to favourite hiding spots. Outgoing and self-assured, they don't seem to know they're small.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Munchkin_cat_2_%28cropped%29.jpg/960px-Munchkin_cat_2_%28cropped%29.jpg",
+    imageCredit: "Tasy Hong / CC0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Munchkin_cat_2_(cropped).jpg",
   },
   {
     name: "Nebelung",
@@ -709,6 +796,9 @@ export const BREEDS: Breed[] = [
     vocality: 1,
     description:
       "The Nebelung (German for 'creature of the mist') is essentially a long-haired Russian Blue — the same shimmery blue coat, green eyes, and reserved personality, just with more coat. These cats are devoted to their inner circle but take considerable time to warm to strangers. Their silky double coat floats rather than drags, and regular combing keeps it pristine.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Nebelung_Cat_at_10.JPG/960px-Nebelung_Cat_at_10.JPG",
+    imageCredit: "Rden1234 / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Nebelung_Cat_at_10.JPG",
   },
   {
     name: "Norwegian Forest Cat",
@@ -749,6 +839,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "Despite looking like a small ocelot, the Ocicat has zero wild ancestry — it arose by accident from a Siamese–Abyssinian–American Shorthair breeding programme. The spots are entirely domestic, but the spotted coat draws constant stares. Ocicats are among the most dog-like of domestic cats: they walk on leashes, play fetch, come when called, and suffer badly from loneliness.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Ocicat_Charan-Rizzo_sitting.jpg/960px-Ocicat_Charan-Rizzo_sitting.jpg",
+    imageCredit: "Wikimedia Commons / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Ocicat_Charan-Rizzo_sitting.jpg",
   },
   {
     name: "Ojos Azules",
@@ -785,6 +878,9 @@ export const BREEDS: Breed[] = [
     vocality: 5,
     description:
       "The Oriental Shorthair is a Siamese with a broader colour palette — over 300 coat-colour and pattern combinations. The angular, wedge-shaped head, huge ears, and almond eyes give it a distinctly alien elegance. Orientals are emphatically not background cats: they'll supervise every task, voice objections to closed doors, and melt dramatically if ignored for too long. Best kept in pairs.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Black_Oriental_Shorthair.jpg/960px-Black_Oriental_Shorthair.jpg",
+    imageCredit: "Felinlove / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Black_Oriental_Shorthair.jpg",
   },
   {
     name: "Persian",
@@ -824,6 +920,9 @@ export const BREEDS: Breed[] = [
     vocality: 4,
     description:
       "The Peterbald is a Russian-bred hairless cat with the elegant, angular lines of an Oriental and all the warmth of a living hot-water bottle. Created by crossing a Donskoy with an Oriental Shorthair in 1994, the Peterbald combines eastern European hairless genetics with the chatty, sociable Oriental temperament. These cats demand company and warmth, often creeping under duvets to radiate heat.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Peterbald_blanc%2C_type_brush.jpg",
+    imageCredit: "Acracrabe / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Peterbald_blanc,_type_brush.jpg",
   },
   {
     name: "Pixiebob",
@@ -842,6 +941,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Pixiebob was developed to resemble the coastal red bobcat of the US Pacific Northwest — it has the heavy-boned, spotted body, tufted ears, and short tail to match. Polydactyly (extra toes) is common and accepted in the breed. Despite the wild look, Pixiebobs are devoted family cats that travel well, tolerate dogs, and have a distinctly dog-like quality of bonding to the whole household.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Pantanal_Pixie-Bob_2.jpg/960px-Pantanal_Pixie-Bob_2.jpg",
+    imageCredit: "Simone Johnsson / CC BY-SA 2.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Pantanal_Pixie-Bob_2.jpg",
   },
   {
     name: "Ragamuffin",
@@ -860,6 +962,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Ragamuffin is often confused with its ancestor the Ragdoll, but it comes in a wider range of colours and has an even more rabbit-soft coat that resists matting despite its length. These cats go fully limp when held — a trait inherited from the Ragdoll — and are famously tolerant of children, other pets, and the general chaos of busy households. Supreme lap cats.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/46/Ragamuffin.jpg",
+    imageCredit: "Ariele / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Ragamuffin.jpg",
   },
   {
     name: "Ragdoll",
@@ -920,6 +1025,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "The Savannah is the tallest domestic cat breed by far — a serval-hybrid that can stand over a foot at the shoulder. Early-generation Savannahs retain considerable wild traits and require specialist ownership; later generations are more domestic in temperament but still exceptionally athletic. They jump onto refrigerators from a standing start and thrive with experienced owners.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Savannah_Cat_closeup.jpg/960px-Savannah_Cat_closeup.jpg",
+    imageCredit: "Jason Douglas / Public domain",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Savannah_Cat_closeup.jpg",
   },
   {
     name: "Scottish Fold",
@@ -959,6 +1067,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Selkirk Rex has the most tangible curls of all the Rex cats — random, loose ringlets that feel like plush wool rather than refined silk. The breed was started with a single curly kitten found in a Montana shelter in 1987 and crossed with Persians for substance. The result is a solidly built, patient, good-natured cat that tolerates children, is rarely rattled, and has a coat that demands moderate but rewarding grooming.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Selkirk_Longhair.jpg/960px-Selkirk_Longhair.jpg",
+    imageCredit: "Desaix83, after Heikki Siltala / CC BY 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Selkirk_Longhair.jpg",
   },
   {
     name: "Serengeti",
@@ -977,6 +1088,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "The Serengeti was bred to resemble the African Serval without any wild blood — the Bengal's spots on an Oriental Shorthair's long-legged, angular frame. The result is a tall, spotted, athletic cat with long legs and large round ears. Active and vocal, Serengetis love vertical spaces, interactive play, and human company.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Serengetimalecat.jpg/960px-Serengetimalecat.jpg",
+    imageCredit: "Shandris / Public domain",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Serengetimalecat.jpg",
   },
   {
     name: "Siamese",
@@ -1016,6 +1130,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "Russia's national cat, the Siberian evolved over centuries in the extreme Siberian taiga, producing a triple-layered, oil-coated coat impervious to snow and cold. Modern Siberians are remarkably agile — they jump before they look and land with precision. Anecdotally, Siberians produce lower levels of the Fel d 1 allergen and are sometimes tolerated by cat-allergic people.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Siberian_black_tabby_blotched_cat_03.jpg/960px-Siberian_black_tabby_blotched_cat_03.jpg",
+    imageCredit: "Tadeáš Bednarz / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Siberian_black_tabby_blotched_cat_03.jpg",
   },
   {
     name: "Singapura",
@@ -1034,6 +1151,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "The Singapura is the world's smallest recognised cat breed — adults often weigh under 6 lbs — but its personality fills any room. The sepia-ticked coat comes in exactly one colour combination: warm ivory with dark brown ticking. These tiny cats are relentlessly curious, love to perch on shoulders, and exhibit what breeders call 'peeking-around-corners' behaviour: always observing before committing.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Singapura_cat%2C_crouching.JPG/960px-Singapura_cat%2C_crouching.JPG",
+    imageCredit: "Wikimedia Commons / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Singapura_cat,_crouching.JPG",
   },
   {
     name: "Snowshoe",
@@ -1052,6 +1172,9 @@ export const BREEDS: Breed[] = [
     vocality: 3,
     description:
       "The Snowshoe pairs Siamese colourpoint markings with distinctive white paws (hence the name) and a softer, more rounded face. Created in the 1960s from Siamese and American Shorthair crossings, it inherited the Siamese's sociability without the extreme vocal demands. Snowshoes are gentle, patient, and good with children — an accessible bridge for people who love Siamese looks but want a quieter companion.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Snowshoe_%28cat%29.JPG/960px-Snowshoe_%28cat%29.JPG",
+    imageCredit: "Cooseman22 / CC BY 2.5",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Snowshoe_(cat).JPG",
   },
   {
     name: "Somali",
@@ -1112,6 +1235,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Suphalak is one of the ancient natural breeds documented in Thailand's Tamra Maew (Cat Book Poems), alongside the Korat and Siamese. Its entire body is a warm, even copper-red — no tabby markings, no white, just a solid glowing tone. Extremely rare outside Thailand, it is being actively preserved there as a cultural heritage breed. Calm, loyal, and deeply bonded to its chosen family.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/SuphalakAyodia.jpg/960px-SuphalakAyodia.jpg",
+    imageCredit: "Maewboran / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:SuphalakAyodia.jpg",
   },
   {
     name: "Thai",
@@ -1131,6 +1257,9 @@ export const BREEDS: Breed[] = [
     vocality: 4,
     description:
       "The Thai cat — sometimes called the Old-Style or Traditional Siamese — preserves the original rounded Siamese look before Western show lines pushed toward extreme wedge-shaped heads. Thais are the living record of what Siamese cats looked like in the Thai royal court for centuries: sturdy, round-faced, and blue-eyed, with all the vocal affection of their modern relatives but a slightly softer temperament.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Thai_cats_eyeshine.JPG/960px-Thai_cats_eyeshine.JPG",
+    imageCredit: "Карма2 / CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Thai_cats_eyeshine.JPG",
   },
   {
     name: "Tiffany",
@@ -1150,6 +1279,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Tiffany (also called the Chantilly) emerged from North American Burmese breeding programmes in the 1960s and features a silky semi-long coat in chocolate, lilac, blue, and other solid shades. Unlike most longhairs, the single-layer coat resists tangling and only needs weekly attention. Tiffanys are quiet, devoted cats that bond deeply with one or two people and prefer calm, predictable households.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/2/20/Chantilly-cat-fancy-1995_%28borderless%29.jpg",
+    imageCredit: "Anne Helgren / CC0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Chantilly-cat-fancy-1995_(borderless).jpg",
   },
   {
     name: "Tonkinese",
@@ -1168,6 +1300,9 @@ export const BREEDS: Breed[] = [
     vocality: 4,
     description:
       "Cross a Burmese with a Siamese and you get a Tonkinese — the middle ground that takes the best traits from both parents. The distinctive aqua eyes are unique to the breed; the coat has a mink-like softness; and the personality is somewhere between the Siamese's vocal intensity and the Burmese's trusting warmth. Tonkinese thrive in pairs and are deeply unsuited to a quiet, solitary life.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Tonkinese_Cat.jpg/960px-Tonkinese_Cat.jpg",
+    imageCredit: "Stephen Dann / CC BY-SA 2.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Tonkinese_Cat.jpg",
   },
   {
     name: "Toyger",
@@ -1186,6 +1321,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "Bred since the 1980s to resemble a toy tiger, the Toyger's bold mackerel-striped coat is the product of decades of careful selective breeding. Despite the wild appearance, Toygers are relaxed, trainable, and willing to walk on a leash — the exact opposite of their namesake. They're still relatively rare, meaning high prices at reputable breeders, but enthusiasts consider the striking look worth it.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Olaf_Toyger_Bellille.jpg/960px-Olaf_Toyger_Bellille.jpg",
+    imageCredit: "Bellille / CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Olaf_Toyger_Bellille.jpg",
   },
   {
     name: "Turkish Angora",
@@ -1225,6 +1363,9 @@ export const BREEDS: Breed[] = [
     vocality: 2,
     description:
       "The Turkish Van is one of the very few cat breeds that genuinely loves water — they wade in paddling pools, turn on taps, and have been documented swimming in Lake Van in their homeland. The 'van pattern' (coloured head and tail, white body) takes its name from this breed. Highly athletic and independent, they bond firmly to their family but on their own timetable, not yours.",
+    imageUrl: "https://upload.wikimedia.org/wikipedia/commons/a/ad/Red_Turkish_Van_Male_Tom.png",
+    imageCredit: "SamD7 / CC BY 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Red_Turkish_Van_Male_Tom.png",
   },
   {
     name: "Domestic Shorthair",

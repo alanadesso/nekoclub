@@ -9,6 +9,14 @@ export type FamousCat = {
   role: string;
   story: string;
   legacy?: string;
+  /**
+   * For internet-era cats without a free Commons photo: the cat's actual
+   * famous video, from the original creator's / official channel only,
+   * verified via the keyless YouTube oEmbed endpoint (uploading channel
+   * recorded in a comment per id). Rendered as a click-to-load official
+   * embed (LiteEmbed).
+   */
+  youtubeId?: string;
   image?: string;
   imageCredit?: string;
   imageHref?: string;
@@ -92,6 +100,10 @@ export const FAMOUS_CATS: FamousCat[] = [
     legacy:
       "When Lagerfeld died in 2019 he reportedly left Choupette a sizeable fortune; she still appears in editorial shoots and brand campaigns.",
     source_url: "https://en.wikipedia.org/wiki/Choupette",
+    image:
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Karl_lagerfeld_%26_Choupette.jpg/960px-Karl_lagerfeld_%26_Choupette.jpg",
+    imageCredit: "CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Karl_lagerfeld_%26_Choupette.jpg",
   },
   {
     name: "Unsinkable Sam",
@@ -126,6 +138,9 @@ export const FAMOUS_CATS: FamousCat[] = [
     story:
       "Born in December 2001 at Texas A&M University, CC was the first cat (and indeed the first domestic pet of any kind) created by somatic-cell nuclear transfer. Her coat pattern didn't match her DNA donor's, an early lesson that cloning doesn't reproduce a beloved pet's looks.",
     source_url: "https://en.wikipedia.org/wiki/CC_(cat)",
+    image: "https://upload.wikimedia.org/wikipedia/commons/e/ea/Ccandowner2003.jpg",
+    imageCredit: "CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Ccandowner2003.jpg",
   },
   {
     name: "Félicette",
@@ -168,6 +183,7 @@ export const FAMOUS_CATS: FamousCat[] = [
     story:
       "A rescue cat from Mill Valley, California whose white-moustachioed face — a fluke of his coat genetics — made him an Instagram darling in the mid-2010s. He looks permanently like he's about to recommend a single-origin pour-over.",
     source_url: "https://en.wikipedia.org/wiki/Hamilton_the_Hipster_Cat",
+    youtubeId: "8I-lHN1UQUE", // "Hamilton The Hipster Cat" — oEmbed-verified channel: HamiltonHipsterCat (the creator's own channel)
   },
   {
     name: "Lil Bub",
@@ -202,6 +218,7 @@ export const FAMOUS_CATS: FamousCat[] = [
     story:
       "A male Scottish Fold living in Japan whose obsession with squeezing himself into every cardboard box, paper bag and basket within reach has drawn hundreds of millions of YouTube views. His owner films short, dialogue-free clips that read like silent comedies.",
     source_url: "https://en.wikipedia.org/wiki/Maru_(cat)",
+    youtubeId: "2XID_W4neJo", // "Many too small boxes and Maru" — oEmbed-verified channel: I am Maru.
   },
   {
     name: "Nala Cat",
@@ -210,6 +227,7 @@ export const FAMOUS_CATS: FamousCat[] = [
     story:
       "A blue-eyed Siamese/tabby cross adopted from a Los Angeles shelter in 2010, Nala now holds the Guinness World Record as the most-followed cat on Instagram — north of four million followers. Her own pet-food brand, Love, Nala, launched in 2020.",
     source_url: "https://en.wikipedia.org/wiki/Nala_Cat",
+    youtubeId: "tjK4nnh8tD0", // "Nala cat" — oEmbed-verified channel: IAmNalaCat
   },
   {
     name: "Smoothie the Cat",
@@ -218,6 +236,7 @@ export const FAMOUS_CATS: FamousCat[] = [
     story:
       "A British Longhair from the Netherlands whose enormous green eyes, neat colouring and perpetual catalogue-cover pose earned her the unofficial title of most photogenic cat alive. Her owner photographs her in soft natural light against minimalist backdrops.",
     source_url: "https://en.wikipedia.org/wiki/Smoothie_the_cat",
+    youtubeId: "KqiWAKwnAvw", // "Smoothie the cat has a lot of patience" — oEmbed-verified channel: smoothiethecat
   },
   {
     name: "Henri, le Chat Noir",
@@ -226,6 +245,7 @@ export const FAMOUS_CATS: FamousCat[] = [
     story:
       "A Seattle-based tuxedo cat whose deadpan, French-narrated short films — pitched as 'philosophical reflections' on the absurdity of indoor life — became cult hits in the early 2010s. Henri's owner won the first-ever Internet Cat Video Festival in Minneapolis with one of them.",
     source_url: "https://en.wikipedia.org/wiki/Henri,_le_Chat_Noir",
+    youtubeId: "Q34z5dCmC4M", // "Henri 2, Paw de Deux" — oEmbed-verified channel: Will Braden (the creator)
   },
   {
     name: "Snoopybabe",
@@ -234,6 +254,7 @@ export const FAMOUS_CATS: FamousCat[] = [
     story:
       "An exotic-shorthair cat from Chengdu, China, whose almost cartoonishly round face and slightly stunned expression won her millions of Weibo and Instagram followers in the early 2010s. She was a Chinese viral phenomenon before TikTok existed.",
     source_url: "https://en.wikipedia.org/wiki/Snoopybabe",
+    youtubeId: "nvSVwgPU14I", // "Snoopybabe, the new feline sensation on the web" — oEmbed-verified channel: FRANCE 24 English (official broadcaster)
   },
   {
     name: "Colonel Meow",
@@ -242,6 +263,7 @@ export const FAMOUS_CATS: FamousCat[] = [
     story:
       "A Himalayan/Persian crossbreed living in Los Angeles whose nine-inch (23 cm) fur was certified by Guinness World Records as the longest of any domestic cat. He carried his fluffy mane with a permanent expression of mild outrage.",
     source_url: "https://en.wikipedia.org/wiki/Colonel_Meow",
+    youtubeId: "IPJGW_ymx5A", // "We're gonna need a bigger fan" — oEmbed-verified channel: Colonel Meow
   },
   {
     name: "Towser",

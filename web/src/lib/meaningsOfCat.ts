@@ -50,6 +50,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "A boot and work-wear brand licensed by Caterpillar Inc. since 1994. Its chunky steel-toed boots became a streetwear staple in the late 1990s, far beyond the building sites they were designed for.",
     isActuallyCat: false,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Caterpillar-brand_work_boot.jpg/960px-Caterpillar-brand_work_boot.jpg",
+    imageCredit: "Public domain",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Caterpillar-brand_work_boot.jpg",
   },
   {
     term: "cat (Unix command)",
@@ -107,6 +110,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "A branch of pure mathematics that abstracts away the contents of structures and focuses on the arrows (morphisms) between them. Born from 1940s work by Eilenberg and Mac Lane, it underpins modern functional programming languages like Haskell.",
     isActuallyCat: false,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Commutative_diagram_to_string_diagram.svg/960px-Commutative_diagram_to_string_diagram.svg.png",
+    imageCredit: "Pintoch, CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Commutative_diagram_to_string_diagram.svg",
   },
   {
     term: "catalogue",
@@ -114,6 +120,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "An ordered list — of library books, museum holdings or end-of-season sale items. The word reaches English via Latin 'catalogus' from Greek 'katalogos' (to count down). Nothing whiskered about it.",
     isActuallyCat: false,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Schlagwortkatalog.jpg/960px-Schlagwortkatalog.jpg",
+    imageCredit: "Dr. Marcus Gossler, CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Schlagwortkatalog.jpg",
   },
   {
     term: "catalyst",
@@ -121,6 +130,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "A substance that speeds up a chemical reaction without itself being used up. Industrial chemistry runs on them — from the platinum-rhodium in a car's catalytic converter to enzymes in your gut breaking down lunch.",
     isActuallyCat: false,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Catalytic_converter_20230510.jpg/960px-Catalytic_converter_20230510.jpg",
+    imageCredit: "Santeri Viinamäki, CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Catalytic_converter_20230510.jpg",
   },
   {
     term: "cataract",
@@ -128,6 +140,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "A clouding of the eye's natural lens, the leading cause of treatable blindness worldwide. The word also means a steep waterfall — both from Greek 'katarrhaktes', something that rushes down.",
     isActuallyCat: false,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Cataract_in_human_eye.png/960px-Cataract_in_human_eye.png",
+    imageCredit: "Rakesh Ahuja, MD, CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Cataract_in_human_eye.png",
   },
   {
     term: "catastrophe",
@@ -143,6 +158,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
       "The wriggly, leaf-munching larval stage of butterflies and moths. The English name comes from Old French 'chatepelose', literally 'hairy cat' — a folk-etymology born of fuzzy caterpillar coats.",
     isActuallyCat: false,
     fun_fact: "The fluffy 'fur' on many caterpillars isn't fur at all but stiff bristles called setae, sometimes loaded with irritant venom.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Spilosoma_canescens_caterpillar.jpg/960px-Spilosoma_canescens_caterpillar.jpg",
+    imageCredit: "Toby Hudson, CC BY-SA 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Spilosoma_canescens_caterpillar.jpg",
   },
   {
     term: "Schrödinger's cat",
@@ -196,6 +214,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "To make a long, harsh, wailing noise — usually a singer who can't, a baby who won't stop, or politicians on a bad day. The verb has been in English since the 1300s and really does come from the howling of cats on a fence at midnight.",
     isActuallyCat: true,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/The_Loud_Cat.jpg/960px-The_Loud_Cat.jpg",
+    imageCredit: "Vic.sups, CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:The_Loud_Cat.jpg",
   },
   {
     term: "cat-eye glasses",
@@ -203,6 +224,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "Spectacles with frames that sweep upward at the outer corners, evoking a cat's upturned eyes. They became a 1950s fashion staple and have rebooted every decade since — Marilyn Monroe, Audrey Hepburn and a dozen indie revivals later.",
     isActuallyCat: false,
+    image: "https://upload.wikimedia.org/wikipedia/commons/1/11/1950sGlasses_%28cropped%29.jpg",
+    imageCredit: "Tom Oates, CC BY 3.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:1950sGlasses_(cropped).jpg",
   },
   {
     term: "cat's eye (road reflector)",
@@ -240,6 +264,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "The UK and Ireland name for the body-spray brand sold elsewhere as Axe. Both are owned by Unilever; the British 'Lynx' label dodged a 1980s trademark clash with French perfume house Axe.",
     isActuallyCat: true,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/UNILEVER_AXE_%28aka_LYNX%29_DEODORANT_CHINA_VERSION.jpg/960px-UNILEVER_AXE_%28aka_LYNX%29_DEODORANT_CHINA_VERSION.jpg",
+    imageCredit: "Dinkun Chen, CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:UNILEVER_AXE_(aka_LYNX)_DEODORANT_CHINA_VERSION.jpg",
   },
   {
     term: "Puma (animal & brand)",
@@ -247,6 +274,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "Both the mountain lion (Puma concolor) — North America's largest wild cat — and the German sportswear company founded in 1948 by Rudolf Dassler, whose brother Adi founded Adidas next door. Their leaping-puma logo dates from 1968.",
     isActuallyCat: true,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Puma_%28Puma_concolor_concolor%29_female_Leona_Amarga_6.jpg/960px-Puma_%28Puma_concolor_concolor%29_female_Leona_Amarga_6.jpg",
+    imageCredit: "Charles J. Sharp, CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Puma_(Puma_concolor_concolor)_female_Leona_Amarga_6.jpg",
   },
   {
     term: "Hurricane categories (Cat 1–Cat 5)",
@@ -255,6 +285,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
       "The Saffir-Simpson Hurricane Wind Scale rates tropical cyclones from Category 1 (74–95 mph) up to Category 5 (157+ mph). 'Cat 4' and 'Cat 5' are shorthand familiar to anyone who's lived through a hurricane season.",
     isActuallyCat: false,
     fun_fact: "The original 1971 scale also factored in storm surge and pressure, but those were dropped in 2009 to keep the categories purely wind-based.",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Hurricane_Mitch_with_a_central_pressure_of_906_mb_and_sustained_winds_of_195_mph_%282268-375%29.jpg/960px-Hurricane_Mitch_with_a_central_pressure_of_906_mb_and_sustained_winds_of_195_mph_%282268-375%29.jpg",
+    imageCredit: "NOAA, Public domain",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Hurricane_Mitch_with_a_central_pressure_of_906_mb_and_sustained_winds_of_195_mph_(2268-375).jpg",
   },
   {
     term: "copycat",
@@ -262,6 +295,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "A lazy imitator — and in criminology, a 'copycat crime' is one that mimics another widely reported offence. The schoolyard insult dates to the 1880s, playing on how kittens learn by copying their mother.",
     isActuallyCat: true,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Two_kittens.jpg/960px-Two_kittens.jpg",
+    imageCredit: "Revital Salomon, CC BY-SA 4.0",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Two_kittens.jpg",
   },
   {
     term: "cat's cradle",
@@ -269,6 +305,9 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "The children's string game in which a loop of yarn is passed between hands to build ever-changing geometric figures. Recorded under that name in England since the 1760s; Kurt Vonnegut borrowed it as the title of his 1963 novel.",
     isActuallyCat: false,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Cats-cradle.svg/960px-Cats-cradle.svg.png",
+    imageCredit: "Public domain",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Cats-cradle.svg",
   },
   {
     term: "Sea Cat (catamaran ferry)",
@@ -276,5 +315,8 @@ export const CAT_MEANINGS: CatMeaning[] = [
     blurb:
       "The brand of high-speed wave-piercing catamaran ferries built by Australia's Incat shipyard from the 1990s. Sea Cats once raced across the English Channel and Irish Sea at over 40 knots, more than twice the speed of conventional ferries.",
     isActuallyCat: false,
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Mersey_Cammel_Ferry_SeaCat.jpg/960px-Mersey_Cammel_Ferry_SeaCat.jpg",
+    imageCredit: "Irate (Wikimedia Commons), CC BY 2.5",
+    imageHref: "https://commons.wikimedia.org/wiki/File:Mersey_Cammel_Ferry_SeaCat.jpg",
   },
 ];
