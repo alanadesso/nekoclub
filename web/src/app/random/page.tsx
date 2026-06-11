@@ -86,8 +86,8 @@ function spin(): Pick {
       emoji: b.emoji,
       title: b.name,
       subtitle: `Origin: ${b.origin}`,
-      blurb: b.blurb,
-      image: b.image,
+      blurb: b.description.split(". ")[0] + ".",
+      image: b.imageUrl,
       imageAlt: b.name,
     };
   }

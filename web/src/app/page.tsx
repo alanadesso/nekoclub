@@ -198,6 +198,18 @@ export default async function Home() {
           </div>
         </Reveal>
       </section>
+
+      <div className="mt-10 pt-6 border-t-2 border-border-soft text-center">
+        <p className="text-sm text-foreground/60 mb-2">
+          Looking for older content?
+        </p>
+        <a
+          href="/archive"
+          className="font-mono text-xs uppercase tracking-[0.18em] text-primary hover:underline font-semibold"
+        >
+          Full archive →
+        </a>
+      </div>
     </>
   );
 }
