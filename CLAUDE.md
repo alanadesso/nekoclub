@@ -72,13 +72,15 @@ agents/newsroom/{clients,db,scout,judge,japan,news}.py
 #   Hidden:      /litterbox (easter-egg tracker, noindex — not in nav)
 #   Boilerplate: /disclosure
 #   API routes:  web/src/app/api/food-check/route.ts  (AI Hub food lookup)
-web/src/app/{sitemap,robots}.ts                          # SEO
+#                web/src/app/api/boop/route.ts  (global boop counts — Upstash REST, optional env)
+#   OG images:   file-convention opengraph-image.tsx (root, /breeds/[slug], 7 top routes) via lib/og.tsx
+web/src/app/{sitemap,robots,manifest}.ts                 # SEO + PWA
 web/src/app/{layout,globals.css,icon.svg}                # shell + theme + favicon
 
 web/src/components/
   # DB-backed cards + feed
   ContentCard.tsx NewsCard.tsx ArticleCard.tsx GifCard.tsx KineticDivider.tsx
-  BoopButton.tsx ShareButton.tsx StickerModeToggle.tsx
+  BoopButton.tsx ShareButton.tsx StickerModeToggle.tsx LiteEmbed.tsx
   # Games / interactive widgets
   CatdleBoard.tsx QuizBoard.tsx LegendCard.tsx PurrPlayer.tsx BreedPicker.tsx
   CatAgeCalculator.tsx FoodChecker.tsx BodyLanguageGuide.tsx
@@ -98,6 +100,8 @@ web/src/lib/
   foodCost.ts kittenGrowth.ts pregnancy.ts vaccinations.ts firstAid.ts
   names.ts zodiac.ts                                     # generators
   aiFoodCheck.ts                                         # AI Hub food lookup
+  shareLinks.ts og.tsx                                   # share intents + OG-card renderer
+  kv.ts boops.ts                                         # Upstash REST + boop batching (fail-soft)
   products.ts brands.ts catLinks.ts                      # affiliate + directory
   idioms.ts meaningsOfCat.ts famousCats.ts catScience.ts # /culture content
   catArt.ts catMusic.ts catScreen.ts bigCats.ts catCalendar.ts
@@ -130,7 +134,9 @@ Changing this schema is a breaking change to both halves — call it out explici
 - The `/quiz`, `/legends`, `/sounds`, `/breeds`, `/cat-years`, `/can-cats-eat`, `/body-language` tabs are **client/static, no DB** — content curated (original wording) in `lib/{quiz,legends,breeds,catAge,foods,bodyLanguage}.ts`; cat sounds are synthesised via Web Audio (no audio files). Tool tabs may fetch decorative photos from **TheCatAPI** (keyless) via the **fail-soft** `lib/catImages.ts` helper — it returns `[]` on any error so a dead API never breaks a page; pages degrade to text-only. The `/japan` (`ArticleCard`) and `/news` (`NewsCard`) cards also show a decorative `getCatImages` photo on top via the same fail-soft path (the `articles`/`news` rows carry no image yet — see PROJECT.md for the future agent-picked-image step).
 - **Design system (June 2026)**: sticker-wall × clean-maximalist hybrid in **magenta `#D1126B`/`#FF2E9B` + electric lime `#C8FF2E` + navy `#14215A`** on cream (light) / navy-first (dark). All theming flows through the CSS variables + `@theme inline` in `globals.css` — restyle via tokens, not per-page CSS. Utilities: `.sticker-card` `.sticker-panel[data-tone]` `.tape` `.sticker-chip` `.hatch` `.doodle-grid` `.kinetic-display(--duo)` `.reveal-*`. AA rules (documented in `globals.css`): lime is never text on light backgrounds; `#D1126B` is the only magenta used as body-text/links. Display font: **Bricolage Grotesque**; oversized h1/h2 clamps are intentional. Four theme states: light/dark (`.dark`) × Cat/Sleepy modes (`html[data-mode]`, unlockable via eggs) — all applied pre-paint by the no-flash script. The original cat cursors stay (`cat-cursor.svg` head = logo/favicon, `cat-paw.svg` on interactive), now in pop magenta, plus the `CursorFx` trailing ring (fine-pointer only). Still **no copyrighted characters** (the fly-by egg is original art linking to nyan.cat).
 - **Affiliate** cards (`AffiliateCard`) link to **real product pages** (22 products in `lib/products.ts`, surfaced on `/gear`, home picks, and `RelatedGear` strips) with `rel="sponsored nofollow"` + a disclosure; **not yet monetised** (no retailer tag). The `Footer` social/newsletter/sign-in items are still placeholders.
-- **SEO/GEO**: per-page `metadata` + OG/twitter copy on top pages, root JSON-LD (`WebSite` + `Organization`), ItemList on `/gear`/`/brands`/`/breeds`, FAQPage on `/can-cats-eat`, `app/sitemap.ts` + `app/robots.ts` (`/litterbox` + `/random` are noindexed via **page-level `metadata.robots`**, not robots.txt, and stay out of the sitemap). Render JSON-LD as a `<script type="application/ld+json">{string}</script>` text child (no raw-HTML injection). Never fabricate review/price data in JSON-LD. `ShareButton` (Web Share API + clipboard fallback) is the standard share affordance.
+- **SEO/GEO**: per-page `metadata` + OG/twitter copy on top pages, root JSON-LD (`WebSite` + `Organization`), ItemList on `/gear`/`/brands`/`/breeds`, FAQPage on `/can-cats-eat`, `app/sitemap.ts` + `app/robots.ts` (`/litterbox` + `/random` are noindexed via **page-level `metadata.robots`**, not robots.txt, and stay out of the sitemap). Render JSON-LD as a `<script type="application/ld+json">{string}</script>` text child (no raw-HTML injection). Never fabricate review/price data in JSON-LD. `ShareButton` (Web Share API + clipboard fallback; `menu` prop adds a popover of platform intent links built by `lib/shareLinks.ts` — pure URLs, no SDKs, UTM-tagged only on own-origin links) is the standard share affordance. OG images are **file-convention `opengraph-image.tsx`** rendered at build via the shared `lib/og.tsx` card (hardcoded design tokens, **no remote fetches** — the build must never depend on network).
+- **Official-embed data convention**: content libs (`catScreen.ts`, `catMusic.ts`, `famousCats.ts`) carry optional `youtubeId` fields — only ids verified via the keyless YouTube oEmbed endpoint to an **official channel** (studio/label/creator), recorded in a trailing comment per id. Pages render them with `LiteEmbed` (click-to-load, no third-party script until tap). No verified official upload → the entry stays link/text-only.
+- **Global boops**: `/api/boop` (clone of the food-check route pattern) backed by Upstash Redis REST via `lib/kv.ts`; env-gated (`UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN`), counts are cosmetic + anonymous, and everything fails soft to the original localStorage-only behaviour when unset. Client batching in `lib/boops.ts` (one GET per page, one POST per key per 2s).
 - **Vercel deploy:** Root Directory is `web`. Framework is pinned in `web/vercel.json` as `{"framework":"nextjs"}` — without that pin, Vercel's import detects `framework: null` and every route 404s despite a clean build. Don't remove `web/vercel.json`.
 
 ## Guardrails (non-negotiable)
@@ -140,7 +146,7 @@ Changing this schema is a breaking change to both halves — call it out explici
 - **Fail soft everywhere** — a dead feed or LLM timeout must not crash the site or the whole agent run.
 
 ## Scope discipline — do NOT build (parked)
-Auth/accounts · Docker · Meme Battle/voting · uploads/Cat of the Week · blog/Writer · Editor agent · the remaining Phase 1–4 roadmap in PROJECT.md's appendix. If a change seems to need one of these, stop and ask first. (No longer parked, owner-directed: Vercel deploy; *scaffolded, inactive* daily refresh; **Reddit + Giphy feeds** (June 2026); the interactive refactor per `cat-aggregator-interactive-refactor-reference.md`; `/gear` product links; SEO/share pass — see `README.md`.)
+Auth/accounts · Docker · Meme Battle/voting · uploads/Cat of the Week · blog/Writer · Editor agent · the remaining Phase 1–4 roadmap in PROJECT.md's appendix. If a change seems to need one of these, stop and ask first. (No longer parked, owner-directed: Vercel deploy; *scaffolded, inactive* daily refresh; **Reddit + Giphy feeds** (June 2026); the interactive refactor per `cat-aggregator-interactive-refactor-reference.md`; `/gear` product links; SEO/share pass; **engagement wave (June 2026)**: platform share intents + build-time OG images + env-gated anonymous global boop counts — see `README.md`. Auth/comments stay parked on `main`; a dormant, env-gated Clerk implementation lives on the `feat/user-interaction` branch for when traffic justifies it.)
 
 **Built beyond the original PoC:** `news` agent + `/news` News Desk (worldwide cat-news researcher via Google News); content/tool tabs `/quiz` (randomised each play), `/legends` (PD/CC Wikimedia images where licensing allows, else emoji), `/sounds`, `/breeds`, `/cat-years` (age calculator), `/can-cats-eat` (food safety checker — entries now carry real Wikimedia Commons photos and an **"Ask the AI"** lookup that calls Adesso AI Hub via `web/src/app/api/food-check/route.ts` + `lib/aiFoodCheck.ts` with Wikimedia/Pexels image lookup + Langfuse tracing; cached in-memory; rate-limited), `/body-language` (behaviour decoder) (client, no-DB; decorative photos via fail-soft TheCatAPI); the Living Feed **split into `/` (photos) and `/videos`** by `media_type`; **TikTok** embeds in `scout`; a warm light/dark theme toggle; SEO (sitemap/robots/JSON-LD); affiliate + social/newsletter **placeholders**; a **Vercel** deploy, and a **scaffolded-inactive** daily-refresh workflow (`.github/workflows/refresh.yml`) — see `README.md`. Added post-PoC at the owner's direction. (Supabase RLS existed in this era; retired with Supabase itself in June 2026.)
 

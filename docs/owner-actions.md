@@ -66,3 +66,10 @@ done, add new ones) in your PRs.
   image should be PD/CC with correct attribution; revert any wrong-subject picks by removing
   the `image`/`imageCredit`/`imageHref` fields (entries fail soft to emoji without them).
   Run `node web/scripts/find-images.mjs` to generate exact URLs for 🔲 Candidate entries.
+
+## Engagement wave (2026-06-11)
+- [ ] **Install Upstash Redis** (Vercel dashboard → Marketplace → Upstash Redis, free tier) to
+  turn on global boop counts. It auto-adds `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`
+  to the Vercel env; redeploy afterwards. Until then boops stay browser-local (by design).
+- [ ] When ready for sign-in/comments: review the dormant `feat/user-interaction` branch (Clerk,
+  env-gated off) — create a Clerk app (free tier) and set its env vars before merging.

@@ -29,7 +29,11 @@ reduced-motion fallbacks everywhere. See [`PROJECT.md`](PROJECT.md) for the spec
 news agent · Wikimedia Commons images across the content libs · 65-breed A–Z encyclopedia with
 per-breed pages · paginated `/archive` · grouped nav + ⌘K site search · litter-box discovery
 timeline · `feed.xml` RSS · Vercel Analytics · env-gated Amazon/Skimlinks affiliate plumbing ·
-46-test Playwright suite (desktop, reduced-motion and iPhone 12 mobile projects) + CI.
+53-test Playwright suite (desktop, reduced-motion and iPhone 12 mobile projects) + CI.
+**Engagement wave (2026-06-11):** share menus with platform intent links on every card/tool ·
+build-time OG images (site, per-breed, top routes) · license-verified Commons photos for 63/65
+breeds + culture/tools gaps · official YouTube embeds (click-to-load `LiteEmbed`) on
+screen/music/famous-cats pages · optional global boop counts (`/api/boop`, Upstash, fail-soft).
 Activation switches that need a human are tracked in
 [`docs/owner-actions.md`](docs/owner-actions.md); growth strategy lives in
 [`docs/marketing-plan.md`](docs/marketing-plan.md) and
