@@ -72,9 +72,9 @@ const ROUTES: SearchEntry[] = [
 function breedsEntries(): SearchEntry[] {
   return BREEDS.map((b) => ({
     title: `${b.emoji} ${b.name}`,
-    href: `/breeds#${b.name.toLowerCase().replace(/\s+/g, "-")}`,
+    href: `/breeds/${b.slug}`,
     section: "Breeds",
-    keywords: [b.name, b.origin, b.activity, b.affection, b.grooming, b.blurb].filter(Boolean) as string[],
+    keywords: [b.name, b.aka, b.origin, b.activity, b.affection, b.grooming, ...b.temperament].filter(Boolean) as string[],
   }));
 }
 
