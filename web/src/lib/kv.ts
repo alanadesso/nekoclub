@@ -1,5 +1,6 @@
 // Server-only Upstash Redis REST helpers — raw fetch, no SDK (house rule:
-// no new dependencies). Used by /api/boop for global reaction counts.
+// no new dependencies). Used by /api/boop for global reaction counts and
+// /api/comments for per-page comment lists.
 //
 // Fail-soft everywhere: every call is try/catch'd with a 3s timeout and
 // returns null on ANY failure (missing env, network, non-2xx, bad shape).
@@ -48,4 +49,26 @@ export async function kvMGet(keys: string[]): Promise<(number | null)[] | null> 
     const num = typeof v === "number" ? v : Number(v);
     return Number.isFinite(num) ? num : null;
   });
+}
+
+/**
+ * LPUSH key value, then best-effort LTRIM to the newest `maxLen` entries.
+ * Returns the new list length, or null on any failure.
+ */
+export async function kvPush(key: string, value: string, maxLen: number): Promise<number | null> {
+  const result = await kvGet(`lpush/${encodeURIComponent(key)}/${encodeURIComponent(value)}`);
+  if (typeof result !== "number" || !Number.isFinite(result)) return null;
+  // Trim is best-effort: a failed trim only delays capping, never breaks reads.
+  await kvGet(`ltrim/${encodeURIComponent(key)}/0/${Math.max(0, maxLen - 1)}`);
+  return result;
+}
+
+/**
+ * LRANGE key start stop → string entries (non-strings dropped), or null when
+ * the whole call failed.
+ */
+export async function kvRange(key: string, start: number, stop: number): Promise<string[] | null> {
+  const result = await kvGet(`lrange/${encodeURIComponent(key)}/${start}/${stop}`);
+  if (!Array.isArray(result)) return null;
+  return result.filter((v): v is string => typeof v === "string");
 }

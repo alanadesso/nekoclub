@@ -12,6 +12,9 @@ import EggProvider from "@/components/eggs/EggProvider";
 import CursorFx from "@/components/fx/CursorFx";
 import { Analytics } from "@vercel/analytics/next";
 import SearchModalRoot from "@/components/SearchModalRoot";
+import { ClerkProvider } from "@clerk/nextjs";
+import { authEnabled } from "@/lib/authConfig";
+import AuthChip from "@/components/AuthChip";
 
 // Runs before paint to set the theme class and the persisted site mode
 // (cat/sleepy — see lib/mode.ts) — no flash of the wrong theme or mode.
@@ -99,7 +102,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
+  const tree = (
     // suppressHydrationWarning: the no-flash script below sets the theme class on
     // <html> before hydration, so its className legitimately differs from SSR.
     <html lang="en" suppressHydrationWarning>
@@ -130,6 +133,8 @@ export default function RootLayout({
             <NavMenu />
 
             <div className="ml-auto flex items-center gap-1.5 shrink-0">
+              {/* Renders null until the owner enables Clerk (lib/authConfig.ts). */}
+              <AuthChip />
               <SoundToggle />
               <ThemeToggle />
             </div>
@@ -156,4 +161,8 @@ export default function RootLayout({
       </body>
     </html>
   );
+
+  // Dormant auth: with no Clerk key set (the default), return the tree exactly
+  // as it always was — ClerkProvider is never rendered, so it never initializes.
+  return authEnabled ? <ClerkProvider>{tree}</ClerkProvider> : tree;
 }
