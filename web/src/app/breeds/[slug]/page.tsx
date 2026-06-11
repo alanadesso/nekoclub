@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BREEDS } from "@/lib/breeds";
 import RelatedGear from "@/components/RelatedGear";
 import ShareButton from "@/components/ShareButton";
+import Comments from "@/components/Comments";
 
 export function generateStaticParams() {
   return BREEDS.map((b) => ({ slug: b.slug }));
@@ -266,6 +267,9 @@ export default async function BreedDetailPage({
         intro={`Recommended cat gear for ${breed.name} owners — curated by NekoClub.`}
         ids={["da-bird", "feandrea-tree", "furminator", "drinkwell-platinum"]}
       />
+
+      {/* Per-page comments — dormant (renders null) until Clerk + Upstash are configured. */}
+      <Comments pageKey={`breed:${breed.slug}`} />
 
       {/* Breadcrumb + structured data */}
       <script type="application/ld+json" suppressHydrationWarning>

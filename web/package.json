@@ -11,6 +11,7 @@
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.5.0",
     "@vercel/analytics": "^2.0.1",
     "better-sqlite3": "^12.10.0",
     "langfuse": "^3.38.20",

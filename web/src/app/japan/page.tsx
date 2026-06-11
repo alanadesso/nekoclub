@@ -4,6 +4,7 @@ import ShareButton from "@/components/ShareButton";
 import Reveal from "@/components/fx/Reveal";
 import { getCatImages } from "@/lib/catImages";
 import { getArticles } from "@/lib/db";
+import Comments from "@/components/Comments";
 
 export const metadata: Metadata = {
   title: "Japan Corner",
@@ -44,6 +45,8 @@ export default async function JapanPage() {
           </div>
         </Reveal>
       )}
+      {/* Per-page comments — dormant (renders null) until Clerk + Upstash are configured. */}
+      <Comments pageKey="japan" />
     </section>
   );
 }
